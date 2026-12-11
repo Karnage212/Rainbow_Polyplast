@@ -49,10 +49,10 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
       },
       {
         id: "alaska-28",
-        name: "Alaska Short Neck 28mm Series",
-        shortName: "Alaska Short Neck 28mm",
+        name: "26/22 Short Neck Series",
+        shortName: "26/22 Short Neck",
         image: "./assets/Alaska_28mm_Professional.jpg",
-        imageAlt: "Alaska Short Neck 28mm PET Preform",
+        imageAlt: "26/22 Short Neck PET Preform",
         imgWidth: 1536,
         imgHeight: 2048,
         variants: [
