@@ -29,6 +29,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
         }
       };
       updateMeta('description', route.description);
+      updateMeta('robots', 'index, follow');
       updateMeta('og:url', route.canonical, true);
       updateMeta('og:title', route.title, true);
       updateMeta('og:description', route.description, true);
@@ -499,10 +500,8 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
     }
     function Footer() {
       const { t } = useLanguage();
-      const location = useLocation();
-      const navigate = useNavigate();
       return html`
-        <footer style=${{ userSelect: 'none' }} onCopy=${(e) => e.preventDefault()} className="select-none bg-brand-black text-slate-300 py-24 relative overflow-hidden">
+        <footer className="bg-brand-black text-slate-300 py-24 relative overflow-hidden">
           <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-green/10 rounded-full blur-3xl pointer-events-none"></div>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -654,9 +653,10 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
     function Navbar() {
       const { t } = useLanguage();
       const [isOpen, setIsOpen] = useState(false);
+      const [productsOpen, setProductsOpen] = useState(false);
       const [scrolled, setScrolled] = useState(false);
+      const productsMenuRef = useRef(null);
       const location = useLocation();
-      const navigate = useNavigate();
 
       useEffect(() => {
         const handleScroll = () => {
@@ -666,6 +666,41 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
         return () => window.removeEventListener('scroll', handleScroll);
       }, []);
 
+      // Always close menus immediately on route change
+      useEffect(() => {
+        setProductsOpen(false);
+        setIsOpen(false);
+      }, [location.pathname, location.search]);
+
+      // Close dropdown & mobile menu on Escape or click outside
+      useEffect(() => {
+        const handleKeyDown = (e) => {
+          if (e.key === 'Escape') {
+            setProductsOpen(false);
+            setIsOpen(false);
+          }
+        };
+        const handlePointerDown = (e) => {
+          if (productsMenuRef.current && !productsMenuRef.current.contains(e.target)) {
+            setProductsOpen(false);
+          }
+        };
+        document.addEventListener('keydown', handleKeyDown);
+        document.addEventListener('mousedown', handlePointerDown);
+        return () => {
+          document.removeEventListener('keydown', handleKeyDown);
+          document.removeEventListener('mousedown', handlePointerDown);
+        };
+      }, []);
+
+      const closeProductsMenu = (e) => {
+        setProductsOpen(false);
+        if (e && e.currentTarget && typeof e.currentTarget.blur === 'function') {
+          e.currentTarget.blur();
+        }
+        window.scrollTo(0, 0);
+      };
+
       const links = [
         { path: '/', label: t("nav_home") },
         { path: '/about', label: t("nav_about") },
@@ -674,13 +709,10 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
         { path: '/manufacturing', label: "Manufacturing" }
       ];
 
-      const waText = encodeURIComponent("Hello Rainbow Polypack Team, I am interested in your PET preforms.");
-      const waLink = `https://wa.me/918735817667?text=${waText}`;
-      
       const isProductActive = location.pathname === '/products' || productGroups.some(g => g.path === location.pathname);
 
       return html`
-        <header className=${`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${scrolled ? 'bg-white/90 backdrop-blur-lg shadow-md border-b border-slate-200 py-2' : 'bg-transparent py-3'}`}>
+        <header className=${`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-lg shadow-md border-b border-slate-200 py-2' : 'bg-white/80 backdrop-blur-sm py-3'}`}>
           <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between min-h-[3.5rem] md:min-h-[4.25rem]">
             <${Link}
               to="/"
@@ -700,24 +732,40 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                   : (link.path === '/' ? location.pathname === '/' : location.pathname === link.path);
                 if (link.path === '/products') {
                   return html`
-                    <div key=${link.path} className="relative group py-2">
+                    <div
+                      key=${link.path}
+                      ref=${productsMenuRef}
+                      className="relative py-2"
+                      onMouseEnter=${() => setProductsOpen(true)}
+                      onMouseLeave=${() => setProductsOpen(false)}
+                      onBlur=${(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget)) {
+                          setProductsOpen(false);
+                        }
+                      }}
+                    >
                       <${Link}
                         to="/products"
-                        onClick=${() => window.scrollTo(0, 0)}
+                        onClick=${closeProductsMenu}
+                        aria-haspopup="menu"
+                        aria-expanded=${productsOpen}
                         className=${`relative inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wider transition-colors ${isActive ? 'text-brand-green' : 'text-slate-800 hover:text-slate-900'}`}
                       >
                         ${link.label}
-                        <svg className="w-3.5 h-3.5 opacity-70 transition-transform duration-200 group-hover:rotate-180" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7"></path></svg>
-                        <div className=${`absolute -bottom-1 left-0 h-0.5 rounded-full transition-all duration-300 ${isActive ? 'w-full bg-brand-green' : 'w-0 group-hover:w-full bg-gradient-to-r from-[#49326B] via-[#039544] to-[#fef111]'}`}></div>
+                        <svg className=${`w-3.5 h-3.5 opacity-70 transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`} aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                        <div className=${`absolute -bottom-1 left-0 h-0.5 rounded-full transition-all duration-300 ${isActive ? 'w-full bg-brand-green' : (productsOpen ? 'w-full bg-gradient-to-r from-[#49326B] via-[#039544] to-[#fef111]' : 'w-0')}`}></div>
                       <//>
-                      <div className="absolute left-0 top-full pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                      <div
+                        role="menu"
+                        className=${`absolute left-0 top-full pt-2 w-64 transition-all duration-150 z-50 ${productsOpen ? 'opacity-100 visible translate-y-0 pointer-events-auto' : 'opacity-0 invisible -translate-y-1 pointer-events-none'}`}
+                      >
                         <div className="bg-white border border-slate-200 rounded-xl shadow-2xl py-2">
                           ${productGroups.map(g => html`
-                            <${Link} key=${g.id} to=${g.path} onClick=${() => window.scrollTo(0, 0)} className="block px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-green">
+                            <${Link} role="menuitem" key=${g.id} to=${g.path} onClick=${closeProductsMenu} className="block px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-green">
                               ${g.name}
                             <//>
                           `)}
-                          <${Link} to="/products" onClick=${() => window.scrollTo(0, 0)} className="block px-4 py-2.5 mt-1 text-sm font-extrabold text-brand-black hover:bg-slate-50 hover:text-brand-green border-t border-slate-100">
+                          <${Link} role="menuitem" to="/products" onClick=${closeProductsMenu} className="block px-4 py-2.5 mt-1 text-sm font-extrabold text-brand-black hover:bg-slate-50 hover:text-brand-green border-t border-slate-100">
                             All Products
                           <//>
                         </div>
@@ -729,7 +777,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                 <${Link}
                   key=${link.path}
                   to=${link.path}
-                  onClick=${() => window.scrollTo(0, 0)}
+                  onClick=${() => { setProductsOpen(false); window.scrollTo(0, 0); }}
                   className=${`group relative text-sm font-bold uppercase tracking-wider transition-colors ${isActive ? 'text-brand-green' : 'text-slate-800 hover:text-slate-900'}`}
                 >
                   ${link.label}
@@ -738,7 +786,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
               `})}
               <${Link} 
                 to="/enquiry" 
-                onClick=${() => window.scrollTo(0, 0)}
+                onClick=${() => { setProductsOpen(false); window.scrollTo(0, 0); }}
                 className="bg-brand-green text-white rounded-lg px-6 py-2.5 font-bold text-sm tracking-wider uppercase hover:bg-white hover:text-brand-green transition-all shadow-lg shadow-brand-green/30 border border-transparent hover:border-brand-green shrink-0"
               >
                 ${t("nav_enquiry")}
@@ -749,14 +797,16 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
             <div className="flex lg:hidden items-center gap-4">
               <${Link} 
                 to="/enquiry" 
-                onClick=${() => window.scrollTo(0, 0)}
+                onClick=${() => { setIsOpen(false); window.scrollTo(0, 0); }}
                 className="bg-brand-green text-white rounded-lg px-4 py-2 font-bold text-xs tracking-wider uppercase shadow-sm"
               >
                 Enquire
               <//>
               <button
+                type="button"
                 onClick=${() => setIsOpen(!isOpen)}
                 aria-label="Toggle Menu"
+                aria-expanded=${isOpen}
                 className="text-slate-800 p-2"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -770,11 +820,15 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
         <!-- Mobile Open Menu Dropdown -->
         <${AnimatePresence}>
           ${isOpen && html`
+            <div key="mobile-backdrop" onClick=${() => setIsOpen(false)} className="fixed inset-0 z-[45] lg:hidden bg-black/20" aria-hidden="true"></div>
+          `}
+          ${isOpen && html`
             <${motion.div}
+              key="mobile-drawer"
               initial=${{ opacity: 0, y: -10 }}
               animate=${{ opacity: 1, y: 0 }}
               exit=${{ opacity: 0, y: -10 }}
-              className="fixed top-[70px] left-4 right-4 z-[50] lg:hidden bg-white border border-slate-100 rounded-xl overflow-hidden shadow-md max-h-[80vh] overflow-y-auto"
+              className="fixed top-[72px] left-4 right-4 z-[50] lg:hidden bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xl max-h-[80vh] overflow-y-auto"
             >
               <nav aria-label="Mobile" className="p-4 space-y-1">
                 ${links.map(link => {
@@ -802,6 +856,13 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                             ${g.shortName}
                           <//>
                         `)}
+                        <${Link}
+                          to="/products"
+                          onClick=${() => { setIsOpen(false); window.scrollTo(0, 0); }}
+                          className="block px-3 py-1.5 rounded-md text-xs font-extrabold text-brand-black hover:text-brand-green hover:bg-slate-50 border-t border-slate-100 mt-1 pt-2"
+                        >
+                          All Products
+                        <//>
                       </div>
                     `}
                   </div>
@@ -1204,6 +1265,18 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
       const [formData, setFormData] = useState({ name: '', company: '', email: '' });
       const [error, setError] = useState('');
 
+      useEffect(() => {
+        if (!isOpen) return;
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+        document.addEventListener('keydown', onKey);
+        return () => {
+          document.body.style.overflow = prevOverflow;
+          document.removeEventListener('keydown', onKey);
+        };
+      }, [isOpen, onClose]);
+
       if (!isOpen) return null;
 
       const handleSubmit = (e) => {
@@ -1246,7 +1319,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">${t("form_email")}</label>
                 <input type="email" value=${formData.email} onChange=${e => setFormData({...formData, email: e.target.value})} className="w-full bg-brand-white border border-slate-200 rounded-xl min-h-[44px] px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green transition-all" placeholder="john@acme.com" />
               </div>
-              <button type="submit" className="w-full bg-brand-black text-white font-extrabold text-sm min-h-[44px] py-4 rounded-xl hover:bg-brand-black transition-colors shadow-lg mt-6 flex justify-center items-center btn-gradient-sweep">
+              <button type="submit" className="w-full bg-brand-black text-white font-extrabold text-sm min-h-[44px] py-4 rounded-xl hover:bg-brand-green transition-colors shadow-lg mt-6 flex justify-center items-center btn-gradient-sweep">
                 ${t("tds_unlock")}
               </button>
             </form>
@@ -1780,9 +1853,15 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
     function EBrochure() {
       const { t } = useLanguage();
       const location = useLocation();
-      const initialProduct = useMemo(() => {
+      const defaultProduct = `${productGroups[0].shortName} - ${productGroups[0].variants[0].weight}g`;
+      const [selectedProduct, setSelectedProduct] = useState(() => {
         const params = new URLSearchParams(location.search);
-        return params.get('product') || '';
+        return params.get('product') || defaultProduct;
+      });
+      useEffect(() => {
+        const params = new URLSearchParams(location.search);
+        const paramProduct = params.get('product');
+        if (paramProduct) setSelectedProduct(paramProduct);
       }, [location.search]);
       useEffect(() => { 
         window.scrollTo(0, 0); 
@@ -1906,7 +1985,7 @@ ${message}`);
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div>
                         <label className="block text-sm font-extrabold text-brand-black mb-3">${t("product_interest")}</label>
-                        <select id="enq_product" defaultValue=${initialProduct || undefined} className="w-full px-5 py-4 bg-brand-white rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green focus:bg-white outline-none transition-all appearance-none font-bold text-brand-black shadow-sm">
+                        <select id="enq_product" value=${selectedProduct} onChange=${(e) => setSelectedProduct(e.target.value)} className="w-full px-5 py-4 bg-brand-white rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green focus:bg-white outline-none transition-all appearance-none font-bold text-brand-black shadow-sm">
                           ${productGroups.map(group => group.variants.map(v => html`
                             <option key=${`${group.id}-${v.weight}`}>${group.shortName} - ${v.weight}g</option>
                           `))}
@@ -2263,6 +2342,34 @@ ${message}`);
       `;
     }
 
+    function NotFoundPage() {
+      useEffect(() => {
+        window.scrollTo(0, 0);
+        document.title = 'Page Not Found | Rainbow Polypack';
+        let tag = document.querySelector('meta[name="robots"]');
+        if (!tag) {
+          tag = document.createElement('meta');
+          tag.setAttribute('name', 'robots');
+          document.head.appendChild(tag);
+        }
+        tag.setAttribute('content', 'noindex, follow');
+      }, []);
+      return html`
+        <div className="pt-40 pb-24 min-h-[70vh] bg-brand-white flex items-center justify-center px-6">
+          <div className="max-w-xl text-center">
+            <p className="text-6xl font-black text-brand-green mb-4">404</p>
+            <h1 className="text-3xl md:text-4xl font-black text-brand-black mb-4">Page Not Found</h1>
+            <p className="text-slate-600 text-base md:text-lg mb-8">The page you are looking for does not exist or has moved.</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <${Link} to="/" className="px-6 py-3 bg-brand-green text-white rounded-lg font-bold text-sm hover:bg-brand-black transition-colors">Go Home<//>
+              <${Link} to="/products" className="px-6 py-3 bg-white border border-slate-200 text-slate-800 rounded-lg font-bold text-sm hover:border-brand-green hover:text-brand-green transition-colors">All Products<//>
+              <${Link} to="/ctc-29-21mm-preforms" className="px-6 py-3 bg-white border border-slate-200 text-slate-800 rounded-lg font-bold text-sm hover:border-brand-green hover:text-brand-green transition-colors">CTC 29/21mm Preforms<//>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function App() {
       const RouterComponent = window.location.protocol === 'file:' ? HashRouter : BrowserRouter;
       const waText = encodeURIComponent("Hello Rainbow Polypack Team, I am interested in requesting samples/quotation for your PET preforms.");
@@ -2290,6 +2397,7 @@ ${message}`);
                   <${Route} path="/quote" element=${html`<${Navigate} to="/enquiry" replace />`} />
                   <${Route} path="/privacy" element=${html`<${PrivacyPolicy} />`} />
                   <${Route} path="/terms" element=${html`<${TermsOfService} />`} />
+                  <${Route} path="*" element=${html`<${NotFoundPage} />`} />
                 <//>
               <//>
             </main>
