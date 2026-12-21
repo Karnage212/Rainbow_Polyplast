@@ -601,27 +601,46 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
       const rafRef = useRef(null);
       
       useEffect(() => {
+        const isDesktopFinePointer = () =>
+          window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches;
+
         const moveCursor = (e) => {
+          if (!isDesktopFinePointer()) {
+            setIsVisible(false);
+            return;
+          }
           if (rafRef.current) cancelAnimationFrame(rafRef.current);
           rafRef.current = requestAnimationFrame(() => {
             cursorX.set(e.clientX);
             cursorY.set(e.clientY);
-            if (!isVisible) setIsVisible(true);
+            setIsVisible(true);
           });
-          setIsHovering(!!e.target.closest('a, button, select, input, .cursor-pointer'));
+          setIsHovering(!!e.target?.closest?.('a, button, select, input, .cursor-pointer'));
         };
         const handleMouseLeave = () => setIsVisible(false);
-        const handleMouseEnter = () => setIsVisible(true);
-        window.addEventListener('mousemove', moveCursor);
+        const handleMouseEnter = () => {
+          if (isDesktopFinePointer()) setIsVisible(true);
+        };
+        const handleResize = () => {
+          if (!isDesktopFinePointer()) {
+            setIsVisible(false);
+            setIsHovering(false);
+          }
+        };
+        window.addEventListener('pointermove', moveCursor, { passive: true });
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('blur', handleMouseLeave);
         document.documentElement.addEventListener('mouseleave', handleMouseLeave);
         document.documentElement.addEventListener('mouseenter', handleMouseEnter);
         return () => {
-          window.removeEventListener('mousemove', moveCursor);
+          window.removeEventListener('pointermove', moveCursor);
+          window.removeEventListener('resize', handleResize);
+          window.removeEventListener('blur', handleMouseLeave);
           document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
           document.documentElement.removeEventListener('mouseenter', handleMouseEnter);
           if (rafRef.current) cancelAnimationFrame(rafRef.current);
         };
-      }, [isVisible]);
+      }, []);
       
       return html`
         <div className="hidden lg:block pointer-events-none z-[100] fixed inset-0">
