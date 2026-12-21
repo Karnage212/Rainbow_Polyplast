@@ -4,9 +4,8 @@
   Technical SEO & Performance Optimized
   
   IMPORTANT NOTE FOR DEPLOYMENT / INDEXING:
-  Ensure that `sitemap.xml` and `robots.txt` files are located in the root 
-  directory (e.g. /sitemap.xml and /robots.txt) for Google Search Console
-  and search engine crawlers.
+  `sitemap.xml`, `robots.txt`, `llms.txt`, and `google317317fd6013afa1.html`
+  are stored in `public/` so Vite copies them directly into `dist/`.
   ========================================================================
 -->
 <!DOCTYPE html>
@@ -14,41 +13,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rainbow Polypack | Premium PET Preform Manufacturers</title>
-  <meta name="description" content="Rainbow Polypack - Premium PET Preform manufacturers in Chhatral, Gujarat. Specializing in high-performance CTC 29/21mm preforms utilizing advanced 100% Hot Runner Moulds.">
-  <meta name="keywords" content="Rainbow Polypack, Rainbow Poly, Rainbow plastics, Rainbow PET, CTC 29/21mm preform, 29/21mm neck preform, CTC 29/21mm PET preform, CTC 29/21 beverage preform, 29/21mm water bottle preform, lightweight water preform, lightweight PET preforms, rPET preform manufacturers, rPET preform suppliers, recycled PET preforms, rPET blends, sustainable PET packaging, eco-friendly PET preforms, rPET preforms India, sustainable packaging solutions, PET preform manufacturers India, PET preform supplier, PET preform manufacturing company, beverage packaging preforms, plastic bottle preforms, PET packaging solutions, B2B PET preforms, recycled plastic preform, high quality PET preforms, water bottle preform manufacturers, preform manufacturing India">
+  <title>CTC 29/21mm PET Preform Manufacturer Ahmedabad, Gujarat | Rainbow Polypack</title>
+  <meta name="description" content="PET preform manufacturer in Chhatral, Kalol near Ahmedabad, Gujarat. CTC 29/21mm (15g, 24g, 26g), 26/22 short neck, wide-mouth SKUs &amp; HDPE caps.">
+  <meta name="keywords" content="Rainbow Polypack, CTC 29/21mm PET preform, 29/21mm neck preform, PET preform manufacturers Ahmedabad, PET preform manufacturers Gujarat, PET preform supplier Chhatral, Kalol, Gandhinagar, edible oil PET preforms, 26/22 short neck preform, 82mm wide-mouth preform, 73mm wide-mouth preform, CTC 29/21mm HDPE caps, hot runner PET preforms, rPET preforms India">
   
   <link rel="canonical" href="https://www.rainbowpolypack.com/">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
   <link rel="alternate" type="text/markdown" title="LLM Context" href="/llms.txt">
 
   <!-- Preconnect & DNS-Prefetch Resource Hints -->
-  <link rel="preconnect" href="https://esm.sh" crossorigin>
-  <link rel="dns-prefetch" href="https://esm.sh">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
 
   <!-- LCP Asset Preloads -->
-  <link rel="preload" as="image" href="./assets/logo_assets/svg/polypack-logo-transparent-bg.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="./assets/frames/preform_mould_frames_1080p_webp/fram00001.webp" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="/assets/frames/preform_mould_frames_1080p_webp/fram00001.webp" media="(max-width: 767px)">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.rainbowpolypack.com/">
-  <meta property="og:title" content="Rainbow Polypack | Premium PET Preform Manufacturers">
-  <meta property="og:description" content="Rainbow Polypack - Premium PET Preform manufacturers in Chhatral, Gujarat. Specializing in high-performance CTC 29/21mm preforms utilizing advanced 100% Hot Runner Moulds.">
-  <meta property="og:image" content="https://www.rainbowpolypack.com/assets/logo_assets/PNG/FINAL%20LOGO.png">
+  <meta property="og:title" content="CTC 29/21mm PET Preform Manufacturer Ahmedabad, Gujarat | Rainbow Polypack">
+  <meta property="og:description" content="PET preform manufacturer in Chhatral, Kalol near Ahmedabad, Gujarat. CTC 29/21mm (15g, 24g, 26g), 26/22 short neck, wide-mouth SKUs &amp; HDPE caps.">
+  <meta property="og:image" content="https://www.rainbowpolypack.com/assets/optimized/og-logo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://www.rainbowpolypack.com/">
-  <meta property="twitter:title" content="Rainbow Polypack | Premium PET Preform Manufacturers">
-  <meta property="twitter:description" content="Rainbow Polypack - Premium PET Preform manufacturers in Chhatral, Gujarat. Specializing in high-performance CTC 29/21mm preforms utilizing advanced 100% Hot Runner Moulds.">
-  <meta property="twitter:image" content="https://www.rainbowpolypack.com/assets/logo_assets/PNG/FINAL%20LOGO.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.rainbowpolypack.com/">
+  <meta name="twitter:title" content="CTC 29/21mm PET Preform Manufacturer Ahmedabad, Gujarat | Rainbow Polypack">
+  <meta name="twitter:description" content="PET preform manufacturer in Chhatral, Kalol near Ahmedabad, Gujarat. CTC 29/21mm (15g, 24g, 26g), 26/22 short neck, wide-mouth SKUs &amp; HDPE caps.">
+  <meta name="twitter:image" content="https://www.rainbowpolypack.com/assets/optimized/og-logo.png">
 
   <!-- Schema.org WebSite, Sitelinks & Organization Structured Data -->
   <script type="application/ld+json">
@@ -66,46 +62,53 @@
           "Rainbow Polyplast",
           "Rainbow Polypack Ahmedabad"
         ],
-        "description": "Leading PET Preform manufacturers in Chhatral and Ahmedabad, Gujarat. High-performance CTC 29/21mm preforms with 100% Hot Runner Moulds.",
+        "description": "PET preform manufacturer in Chhatral, Kalol, Gandhinagar and Ahmedabad, Gujarat, offering CTC 29/21mm preforms and packaging closures.",
         "publisher": {
           "@id": "https://www.rainbowpolypack.com/#organization"
         },
-        "inLanguage": "en-US",
+        "inLanguage": "en-IN",
         "hasPart": [
           {
             "@type": "WebPage",
-            "@id": "https://www.rainbowpolypack.com/#about",
+            "@id": "https://www.rainbowpolypack.com/about#webpage",
             "url": "https://www.rainbowpolypack.com/about",
             "name": "About Us",
-            "description": "Learn about Rainbow Polypack's manufacturing plant in Chhatral GIDC, Gujarat, backed by the Rainbow Group's 35+ year multi-sector heritage, and zero-defect engineering."
+            "description": "Rainbow Group's 35+ year heritage behind Rainbow Polypack in Chhatral, Kalol near Ahmedabad, Gujarat."
           },
           {
             "@type": "WebPage",
-            "@id": "https://www.rainbowpolypack.com/#products",
+            "@id": "https://www.rainbowpolypack.com/products#webpage",
             "url": "https://www.rainbowpolypack.com/products",
             "name": "Products",
-            "description": "Browse 15g, 24g, and 26g CTC 29/21mm neck finish PET preforms engineered for edible oils, sauces, vinegar, and liquids."
+            "description": "PET preforms by neck finish: CTC 29/21mm, 26/22 short neck, 73mm and 82mm wide-mouth, plus 3.2g HDPE caps."
           },
           {
             "@type": "WebPage",
-            "@id": "https://www.rainbowpolypack.com/#sustainability",
+            "@id": "https://www.rainbowpolypack.com/sustainability#webpage",
             "url": "https://www.rainbowpolypack.com/sustainability",
             "name": "Sustainability",
-            "description": "Discover our circular packaging commitments, EPR regulatory compliance, and on-demand food-grade rPET processing."
+            "description": "0% runner waste with 100% hot runner moulds and made-to-order food-grade rPET blends for India's FY 2025-26 to 2028-29 EPR schedule."
           },
           {
             "@type": "WebPage",
-            "@id": "https://www.rainbowpolypack.com/#manufacturing",
+            "@id": "https://www.rainbowpolypack.com/manufacturing#webpage",
             "url": "https://www.rainbowpolypack.com/manufacturing",
             "name": "Manufacturing",
-            "description": "A cinematic look into our 3-step precision engineering process, from virgin resin to flawless preforms."
+            "description": "100% hot runner moulds with polariscope and thickness checks for consistent virgin PET preforms."
           },
           {
             "@type": "WebPage",
-            "@id": "https://www.rainbowpolypack.com/#enquiry",
+            "@id": "https://www.rainbowpolypack.com/enquiry#webpage",
             "url": "https://www.rainbowpolypack.com/enquiry",
-            "name": "Enquiry & Technical Quote",
-            "description": "Submit an RFQ, request physical trial sample kits, and download official PET preform Technical Data Sheets (TDS)."
+            "name": "Enquiry",
+            "description": "Request a quote or 48-hour CTC 29/21mm trial sample box from our Chhatral, Gujarat plant."
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.rainbowpolypack.com/ctc-29-21mm-preforms#webpage",
+            "url": "https://www.rainbowpolypack.com/ctc-29-21mm-preforms",
+            "name": "CTC 29/21mm Preforms",
+            "description": "CTC 29/21mm PET preforms in 15g, 24g, and 26g weights for edible oils, syrups, honey, and soy sauce."
           }
         ]
       },
@@ -118,35 +121,35 @@
             "@type": "SiteNavigationElement",
             "position": 1,
             "name": "About Us",
-            "description": "Corporate overview, management experience, zero-defect manufacturing, and plant facility in Chhatral GIDC.",
+            "description": "Rainbow Group's 35+ year heritage behind Rainbow Polypack in Chhatral, Kalol near Ahmedabad, Gujarat.",
             "url": "https://www.rainbowpolypack.com/about"
           },
           {
             "@type": "SiteNavigationElement",
             "position": 2,
             "name": "Products",
-            "description": "High-performance CTC 29/21mm preform catalogue (15g, 24g, 26g) for edible oil and FMCG packaging.",
+            "description": "PET preforms by neck finish: CTC 29/21mm, 26/22 short neck, 73mm and 82mm wide-mouth, plus 3.2g HDPE caps.",
             "url": "https://www.rainbowpolypack.com/products"
           },
           {
             "@type": "SiteNavigationElement",
             "position": 3,
             "name": "Sustainability",
-            "description": "Circular economy packaging, Extended Producer Responsibility (EPR) mandates, and food-grade rPET capabilities.",
+            "description": "0% runner waste with 100% hot runner moulds and made-to-order food-grade rPET blends for India's FY 2025-26 to 2028-29 EPR schedule.",
             "url": "https://www.rainbowpolypack.com/sustainability"
           },
           {
             "@type": "SiteNavigationElement",
             "position": 4,
             "name": "Manufacturing",
-            "description": "A cinematic look into our 3-step precision engineering process, from virgin resin to flawless preforms.",
+            "description": "100% hot runner moulds with polariscope and thickness checks for consistent virgin PET preforms.",
             "url": "https://www.rainbowpolypack.com/manufacturing"
           },
           {
             "@type": "SiteNavigationElement",
             "position": 5,
             "name": "Enquiry",
-            "description": "Submit technical RFQ, request physical trial sample kits, and download PET preform technical brochures.",
+            "description": "Request a quote or 48-hour CTC 29/21mm trial sample box from our Chhatral, Gujarat plant.",
             "url": "https://www.rainbowpolypack.com/enquiry"
           }
         ]
@@ -155,39 +158,96 @@
         "@type": ["Organization", "LocalBusiness", "Manufacturer"],
         "@id": "https://www.rainbowpolypack.com/#organization",
         "name": "Rainbow Polypack",
+        "legalName": "Rainbow Polypack",
         "alternateName": [
           "Rainbow Poly Pack",
           "Rainbow Polypack Gujarat",
-          "Rainbow Polyplast"
+          "Rainbow Polyplast",
+          "Rainbow Polypack Ahmedabad"
         ],
         "url": "https://www.rainbowpolypack.com/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://www.rainbowpolypack.com/assets/logo_assets/PNG/icon-rp.png",
+          "url": "https://www.rainbowpolypack.com/assets/optimized/icon-rp-512.png",
           "width": 512,
           "height": 512
         },
-        "image": "https://www.rainbowpolypack.com/assets/logo_assets/PNG/icon-rp.png",
-        "description": "Premium PET Preform manufacturers based in Chhatral and Ahmedabad, Gujarat.",
+        "image": "https://www.rainbowpolypack.com/assets/optimized/og-logo.png",
+        "description": "PET preform manufacturer in Chhatral, Kalol, Gandhinagar near Ahmedabad, Gujarat, offering CTC 29/21mm preforms and packaging closures.",
         "telephone": "+91 87358 17667",
-        "email": "contact@rainbowpolypack.com",
-        "address": [
-          {
+        "email": "info@rainbowpolypack.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol",
+          "addressLocality": "Gandhinagar",
+          "addressRegion": "Gujarat",
+          "postalCode": "382729",
+          "addressCountry": "IN"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "Rainbow Polypack Head Office",
+          "address": {
             "@type": "PostalAddress",
+            "streetAddress": "A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev",
             "addressLocality": "Ahmedabad",
             "addressRegion": "Gujarat",
             "postalCode": "380054",
-            "addressCountry": "IN",
-            "streetAddress": "A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev"
-          },
-          {
-            "@type": "PostalAddress",
-            "addressLocality": "Chhatral",
-            "addressRegion": "Gujarat",
-            "addressCountry": "IN",
-            "streetAddress": "GIDC Industrial Estate, Gandhinagar Highway"
+            "addressCountry": "IN"
           }
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Ahmedabad" },
+          { "@type": "City", "name": "Chhatral" },
+          { "@type": "City", "name": "Kalol" },
+          { "@type": "City", "name": "Gandhinagar" },
+          { "@type": "State", "name": "Gujarat" },
+          { "@type": "Country", "name": "India" }
         ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+91 87358 17667",
+          "email": "info@rainbowpolypack.com",
+          "areaServed": "IN",
+          "availableLanguage": ["English"]
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Rainbow Polypack PET Preforms and HDPE Caps",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "url": "https://www.rainbowpolypack.com/ctc-29-21mm-preforms",
+              "name": "CTC 29/21mm PET Preforms (15g, 24g, 26g)"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "url": "https://www.rainbowpolypack.com/26-22-short-neck-preforms",
+              "name": "26/22 Short Neck PET Preforms (6.6g, 10.2g)"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "url": "https://www.rainbowpolypack.com/82mm-wide-mouth-preforms",
+              "name": "82mm Wide-Mouth PET Preforms (60g)"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "url": "https://www.rainbowpolypack.com/73mm-wide-mouth-preforms",
+              "name": "73mm Wide-Mouth PET Preforms (26g, 29g, 34g)"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "url": "https://www.rainbowpolypack.com/ctc-29-21mm-hdpe-caps",
+              "name": "CTC 29/21mm HDPE Caps & Closures (3.2g)"
+            }
+          ]
+        },
         "sameAs": [
           "https://www.linkedin.com/company/rainbow-polypack/",
           "https://www.instagram.com/rainbowpolypack/",
@@ -197,9 +257,9 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/png" href="./assets/logo_assets/PNG/icon-rp.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/logo_assets/PNG/icon-rp.png">
-  <link rel="apple-touch-icon" href="./assets/logo_assets/PNG/icon-rp.png">
+  <link rel="icon" type="image/png" href="/assets/optimized/icon-rp-512.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/optimized/icon-rp-512.png">
+  <link rel="apple-touch-icon" href="/assets/optimized/icon-rp-512.png">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap"></noscript>

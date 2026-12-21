@@ -1,0 +1,790 @@
+/**
+ * Single source of truth for route metadata, canonicals, Open Graph / Twitter tags,
+ * JSON-LD structured data, and lightweight static HTML fallback content for prerendering.
+ */
+
+export const SITE_ORIGIN = 'https://www.rainbowpolypack.com';
+
+export const LOGO_URL = `${SITE_ORIGIN}/assets/optimized/icon-rp-512.png`;
+export const LOGO_WIDTH = 512;
+export const LOGO_HEIGHT = 512;
+export const OG_IMAGE = `${SITE_ORIGIN}/assets/optimized/og-logo.png`;
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+
+export const COMPANY_INFO = {
+  name: 'Rainbow Polypack',
+  legalName: 'Rainbow Polypack',
+  alternateName: [
+    'Rainbow Poly Pack',
+    'Rainbow Polypack Gujarat',
+    'Rainbow Polyplast',
+    'Rainbow Polypack Ahmedabad',
+  ],
+  email: 'info@rainbowpolypack.com',
+  telephone: '+91 87358 17667',
+  headOffice: {
+    streetAddress: 'A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev',
+    addressLocality: 'Ahmedabad',
+    addressRegion: 'Gujarat',
+    postalCode: '380054',
+    addressCountry: 'IN',
+    full: 'A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev, Ahmedabad-380054, Gujarat',
+  },
+  factory: {
+    streetAddress:
+      'Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol',
+    addressLocality: 'Gandhinagar',
+    addressRegion: 'Gujarat',
+    postalCode: '382729',
+    addressCountry: 'IN',
+    full: 'Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729',
+  },
+  areaServed: ['Ahmedabad', 'Chhatral', 'Kalol', 'Gandhinagar', 'Gujarat', 'India'],
+  sameAs: [
+    'https://www.linkedin.com/company/rainbow-polypack/',
+    'https://www.instagram.com/rainbowpolypack/',
+    'https://x.com/Rainbowpolypack',
+  ],
+};
+
+// Sitelinks navigation preserved in exact order for Google sitelinks / ItemList schema.
+export const SITELINKS_NAV = [
+  {
+    name: 'About Us',
+    path: '/about',
+    description:
+      "Rainbow Group's 35+ year heritage behind Rainbow Polypack in Chhatral, Kalol near Ahmedabad, Gujarat.",
+  },
+  {
+    name: 'Products',
+    path: '/products',
+    description:
+      'PET preforms by neck finish: CTC 29/21mm, 26/22 short neck, 73mm and 82mm wide-mouth, plus 3.2g HDPE caps.',
+  },
+  {
+    name: 'Sustainability',
+    path: '/sustainability',
+    description:
+      "0% runner waste with 100% hot runner moulds and made-to-order food-grade rPET blends for India's FY 2025-26 to 2028-29 EPR schedule.",
+  },
+  {
+    name: 'Manufacturing',
+    path: '/manufacturing',
+    description:
+      '100% hot runner moulds with polariscope and thickness checks for consistent virgin PET preforms.',
+  },
+  {
+    name: 'Enquiry',
+    path: '/enquiry',
+    description:
+      'Request a quote or 48-hour CTC 29/21mm trial sample box from our Chhatral, Gujarat plant.',
+  },
+];
+
+// Primary navigation links rendered inside prerendered fallback HTML.
+export const PRERENDER_NAV_LINKS = [
+  { label: 'Home', path: '/' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Products', path: '/products' },
+  { label: 'CTC 29/21mm Preforms', path: '/ctc-29-21mm-preforms' },
+  { label: 'Sustainability', path: '/sustainability' },
+  { label: 'Manufacturing', path: '/manufacturing' },
+  { label: 'Enquiry', path: '/enquiry' },
+];
+
+export const SEO_ROUTES = [
+  {
+    path: '/',
+    pageType: 'WebPage',
+    title: 'CTC 29/21mm PET Preform Manufacturer Ahmedabad, Gujarat | Rainbow Polypack',
+    description:
+      'PET preform manufacturer in Chhatral, Kalol near Ahmedabad, Gujarat. CTC 29/21mm (15g, 24g, 26g), 26/22 short neck, wide-mouth SKUs & HDPE caps.',
+    canonical: `${SITE_ORIGIN}/`,
+    priority: '1.0',
+    changefreq: 'weekly',
+    h1: 'Premium PET Preform Manufacturing',
+    fallbackSummary:
+      'High-performance CTC 29/21mm PET preforms and packaging closures supplied from Chhatral, Kalol near Ahmedabad for edible oil, viscous liquid, and water bottling across Gujarat and India.',
+    specs: [
+      'CTC 29/21mm PET Preforms: 15g, 24g, 26g',
+      'Other series: 26/22 short neck (6.6g, 10.2g), 82mm (60g), 73mm (26g, 29g, 34g), and 3.2g CTC 29/21mm HDPE caps',
+      'Polariscope, thickness, and routine visual checks',
+      'Trial Sample Box: 5 pcs each of 15g, 24g, 26g CTC 29/21mm preforms dispatched in 48 hours',
+    ],
+    breadcrumbs: [],
+    faqs: [
+      {
+        question: 'What is your minimum order quantity (MOQ)?',
+        answer:
+          'MOQ varies by neck finish, weight, resin selection, and delivery city. Call +91 87358 17667 or email info@rainbowpolypack.com with your SKU and requirement for current pack quantities and pricing.',
+      },
+      {
+        question: 'Which weights do you offer in CTC 29/21mm PET preforms?',
+        answer:
+          '15g for 250ml to 500ml bottles, 24g for 1000ml (1L) bottles, and 26g for premium 1000ml (1L) bottles. All three suit edible oils, syrups, honey, and soy sauce and pair with our 3.2g HDPE caps.',
+      },
+      {
+        question: 'Where are you located and which areas do you serve?',
+        answer:
+          'Our factory is at Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729, with our head office in Bodakdev, Ahmedabad. We supply across Gujarat and pan-India.',
+      },
+      {
+        question: 'How quickly can I get samples for line trials?',
+        answer:
+          'Our Trial Sample Box holds 5 pieces each of the 15g, 24g, and 26g CTC 29/21mm preforms and dispatches within 48 hours from Chhatral, Gujarat. For other neck sizes or caps, mention the SKU in your enquiry.',
+      },
+    ],
+    productSchema: null,
+  },
+  {
+    path: '/ctc-29-21mm-preforms',
+    pageType: 'WebPage',
+    title: 'CTC 29/21mm PET Preform Manufacturer | Rainbow Polypack',
+    description:
+      '15g, 24g & 26g CTC 29/21mm PET preforms for edible oil, syrup, honey & soy sauce bottles. 100% virgin hot runner PET from Gujarat. 48-hr samples.',
+    canonical: `${SITE_ORIGIN}/ctc-29-21mm-preforms`,
+    priority: '0.95',
+    changefreq: 'weekly',
+    h1: 'CTC 29/21mm PET Preforms',
+    fallbackSummary:
+      'Hot runner CTC 29/21mm PET preforms in 15g, 24g, and 26g for edible oils, syrups, honey, and soy sauce bottles. Dispatched from Chhatral, Kalol near Ahmedabad with 48-hour trial samples.',
+    specs: [
+      '15g: 250ml to 500ml (Edible Oils, Syrups, Honey, Soy Sauce)',
+      '24g: 1000ml / 1L (Edible Oils, Syrups, Honey, Soy Sauce)',
+      '26g: 1000ml / 1L premium (Edible Oils, Syrups, Honey, Soy Sauce)',
+      '100% Virgin PET on 100% Hot Runner Moulds (rPET blends on request)',
+      'Polariscope, thickness, and routine visual checks',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+      { name: 'CTC 29/21mm Preforms', path: '/ctc-29-21mm-preforms' },
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between 24g and 26g CTC 29/21mm preforms?',
+        answer:
+          'Both suit 1000ml (1L) bottles. The 24g preform balances cost and rigidity for standard 1L lines, while the 26g preform gives a firmer, heavier feel for premium packs.',
+      },
+      {
+        question: 'Do you supply matching caps for CTC 29/21mm preforms?',
+        answer:
+          'Yes. We supply 3.2g HDPE caps sized for the CTC 29/21mm neck finish so you can coordinate both items in one order.',
+      },
+      {
+        question: 'What checks are done before dispatch?',
+        answer:
+          'Batches undergo polariscope inspection, thickness checks, and standard visual checks before packing.',
+      },
+      {
+        question: 'How do I get samples or enquire about rPET blends?',
+        answer:
+          "Our Trial Sample Box (5 pcs each of 15g, 24g, and 26g) dispatches within 48 hours from Chhatral, Gujarat. Made-to-order food-grade rPET blends can also be discussed for FY 2025-26 to 2028-29 EPR requirements.",
+      },
+    ],
+    productSchema: {
+      name: 'CTC 29/21mm PET Preforms (15g, 24g, 26g)',
+      description:
+        'Hot runner CTC 29/21mm PET preforms in 15g, 24g, and 26g weights for edible oils, syrups, honey, and soy sauce bottles.',
+      image: `${SITE_ORIGIN}/assets/optimized/ctc-neck-image.webp`,
+      category: 'PET Preforms',
+      material: '100% Virgin PET (rPET blends on request)',
+      properties: [
+        { name: 'Neck Finish', value: 'CTC 29/21mm' },
+        { name: 'Available Weights', value: '15g, 24g, 26g' },
+        { name: 'Bottle Capacities', value: '250ml to 500ml (15g), 1000ml / 1L (24g, 26g)' },
+        { name: 'Applications', value: 'Edible Oils, Syrups, Honey, Soy Sauce' },
+        { name: 'Tooling', value: '100% Hot Runner Moulds' },
+      ],
+    },
+  },
+  {
+    path: '/products',
+    pageType: 'CollectionPage',
+    title: 'Products | Rainbow Polypack',
+    description:
+      'Explore PET preforms by neck finish: CTC 29/21mm (15g, 24g, 26g), 26/22 short neck, 73mm & 82mm wide-mouth, plus 3.2g HDPE caps.',
+    canonical: `${SITE_ORIGIN}/products`,
+    priority: '0.9',
+    changefreq: 'weekly',
+    h1: 'PET Preforms & HDPE Caps',
+    fallbackSummary:
+      'Explore our PET preform range by neck finish, along with matching 3.2g HDPE caps for CTC 29/21mm bottles.',
+    specs: [
+      'CTC 29/21mm PET Preforms: 15g, 24g, 26g',
+      '26/22 Short Neck PET Preforms: 6.6g, 10.2g',
+      '82mm Wide-Mouth PET Preforms: 60g',
+      '73mm Wide-Mouth PET Preforms: 26g, 29g, 34g',
+      'CTC 29/21mm HDPE Caps & Closures: 3.2g',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+    ],
+    faqs: [],
+    productSchema: null,
+  },
+  {
+    path: '/about',
+    pageType: 'AboutPage',
+    title: 'About Us | Rainbow Polypack',
+    description:
+      "Rainbow Group's 35+ year heritage behind Rainbow Polypack in Chhatral, Kalol near Ahmedabad, Gujarat.",
+    canonical: `${SITE_ORIGIN}/about`,
+    priority: '0.85',
+    changefreq: 'monthly',
+    h1: '35+ Years of Rainbow Group Heritage in Polymer Packaging',
+    fallbackSummary:
+      "Rainbow Polypack builds on the Rainbow Group's 35+ year heritage across spice and commodity exports, confectionery manufacturing, and polymer packaging. Operating from Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729 with our head office in Bodakdev, Ahmedabad.",
+    specs: [
+      'Head Office: A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev, Ahmedabad-380054, Gujarat',
+      'Factory: Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'About Us', path: '/about' },
+    ],
+    faqs: [],
+    productSchema: null,
+  },
+  {
+    path: '/manufacturing',
+    pageType: 'WebPage',
+    title: 'Manufacturing | Rainbow Polypack',
+    description:
+      '100% hot runner moulds with polariscope and thickness checks for consistent virgin PET preforms from Chhatral, Gujarat.',
+    canonical: `${SITE_ORIGIN}/manufacturing`,
+    priority: '0.85',
+    changefreq: 'monthly',
+    h1: 'Manufacturing Process & Quality Checks',
+    fallbackSummary:
+      'Standard virgin PET preforms run on 100% hot runner moulds, supported by polariscope and thickness checks before dispatch.',
+    specs: [
+      '100% Hot Runner Moulds (0% runner waste)',
+      'Polariscope stress inspection',
+      'Wall-thickness and routine visual checks',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Manufacturing', path: '/manufacturing' },
+    ],
+    faqs: [],
+    productSchema: null,
+  },
+  {
+    path: '/sustainability',
+    pageType: 'WebPage',
+    title: 'Sustainability | Rainbow Polypack',
+    description:
+      "0% runner waste with 100% hot runner moulds and made-to-order food-grade rPET blends for India's FY 2025-26 to 2028-29 EPR schedule.",
+    canonical: `${SITE_ORIGIN}/sustainability`,
+    priority: '0.8',
+    changefreq: 'monthly',
+    h1: '0% Runner Waste & Food-Grade rPET Readiness',
+    fallbackSummary:
+      "We reduce moulding scrap with 100% hot runner moulds and offer made-to-order food-grade rPET blends for India's FY 2025-26 to 2028-29 EPR timeline.",
+    specs: [
+      '0% runner waste on 100% hot runner moulds',
+      'Made-to-order food-grade rPET blends on request',
+      'Support for FY 2025-26 to 2028-29 EPR planning',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Sustainability', path: '/sustainability' },
+    ],
+    faqs: [],
+    productSchema: null,
+  },
+  {
+    path: '/26-22-short-neck-preforms',
+    pageType: 'WebPage',
+    title: '26/22 Short Neck PET Preforms (6.6g, 10.2g) | Rainbow Polypack',
+    description:
+      'Lightweight 6.6g & 10.2g 26/22 short neck PET preforms for 150ml to 500ml water bottles, supplied across Gujarat and India.',
+    canonical: `${SITE_ORIGIN}/26-22-short-neck-preforms`,
+    priority: '0.8',
+    changefreq: 'monthly',
+    h1: '26/22 Short Neck PET Preforms',
+    fallbackSummary:
+      'Lightweight 6.6g and 10.2g 26/22 short neck PET preforms for small-pack drinking water bottles, supplied across Gujarat and India.',
+    specs: [
+      '6.6g: 150ml to 250ml drinking water bottles',
+      '10.2g: 250ml to 500ml drinking water bottles',
+      '100% Virgin PET (rPET blends on request)',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+      { name: '26/22 Short Neck Preforms', path: '/26-22-short-neck-preforms' },
+    ],
+    faqs: [
+      {
+        question: 'Which water bottle sizes match 6.6g and 10.2g preforms?',
+        answer:
+          '6.6g fits 150ml to 250ml drinking water bottles, and 10.2g fits 250ml to 500ml bottles.',
+      },
+      {
+        question: 'How can I request pricing or samples?',
+        answer:
+          'Share your required weight (6.6g or 10.2g), monthly volume, and delivery city via our Enquiry page or WhatsApp.',
+      },
+      {
+        question: 'Are food-grade rPET blends available?',
+        answer:
+          'Made-to-order food-grade rPET blends can be reviewed on request. Share your specs with our team to check lead time.',
+      },
+    ],
+    productSchema: {
+      name: '26/22 Short Neck PET Preforms (6.6g, 10.2g)',
+      description:
+        'Lightweight 6.6g and 10.2g 26/22 short neck PET preforms for 150ml to 500ml drinking water bottles.',
+      image: `${SITE_ORIGIN}/assets/optimized/26-22-short-neck-preform.webp`,
+      category: 'PET Preforms',
+      material: '100% Virgin PET (rPET blends on request)',
+      properties: [
+        { name: 'Neck Finish', value: '26/22 Short Neck' },
+        { name: 'Available Weights', value: '6.6g, 10.2g' },
+        { name: 'Bottle Capacities', value: '150ml to 250ml (6.6g), 250ml to 500ml (10.2g)' },
+        { name: 'Application', value: 'Water' },
+      ],
+    },
+  },
+  {
+    path: '/82mm-wide-mouth-preforms',
+    pageType: 'WebPage',
+    title: '82mm Wide-Mouth PET Preform (60g) | Rainbow Polypack',
+    description:
+      '60g 82mm wide-mouth PET preforms supplied through Rainbow Polypack. Share container specs to confirm application fit.',
+    canonical: `${SITE_ORIGIN}/82mm-wide-mouth-preforms`,
+    priority: '0.75',
+    changefreq: 'monthly',
+    h1: '82mm Wide-Mouth PET Preforms',
+    fallbackSummary:
+      '60g 82mm wide-mouth PET preforms supplied through Rainbow Polypack. Share your container specs to confirm application fit.',
+    specs: [
+      'Neck Finish: 82mm Wide-Mouth',
+      'Weight: 60g',
+      'Usage: On Request (consult our team)',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+      { name: '82mm Wide-Mouth Preforms', path: '/82mm-wide-mouth-preforms' },
+    ],
+    faqs: [
+      {
+        question: 'Which container sizes fit the 60g 82mm preform?',
+        answer:
+          'Usage is listed as On Request because fitment depends on your specific mould design and closure. Share your container specs so our team can confirm.',
+      },
+      {
+        question: 'What should I include in an enquiry?',
+        answer:
+          'Include your target container dimensions, intended fill product, closure details, estimated volume, and delivery city.',
+      },
+      {
+        question: 'Do you supply across Gujarat and other states?',
+        answer: 'Yes. We coordinate supply from Ahmedabad and Chhatral across Gujarat and pan-India.',
+      },
+    ],
+    productSchema: {
+      name: '82mm Wide-Mouth PET Preforms (60g)',
+      description: '60g 82mm wide-mouth PET preform supplied by Rainbow Polypack. Usage on request.',
+      image: `${SITE_ORIGIN}/assets/optimized/82mm-wide-mouth-preform.webp`,
+      category: 'Wide-Mouth PET Preforms',
+      material: '100% Virgin PET',
+      properties: [
+        { name: 'Neck Finish', value: '82mm Wide-Mouth' },
+        { name: 'Available Weight', value: '60g' },
+        { name: 'Usage', value: 'On Request' },
+      ],
+    },
+  },
+  {
+    path: '/73mm-wide-mouth-preforms',
+    pageType: 'WebPage',
+    title: '73mm Wide-Mouth PET Preforms (26g, 29g, 34g) | Rainbow Polypack',
+    description:
+      '73mm wide-mouth PET preforms in 26g, 29g & 34g supplied through Rainbow Polypack. Consult our team for usage fit.',
+    canonical: `${SITE_ORIGIN}/73mm-wide-mouth-preforms`,
+    priority: '0.75',
+    changefreq: 'monthly',
+    h1: '73mm Wide-Mouth PET Preforms',
+    fallbackSummary:
+      '73mm wide-mouth PET preforms available in 26g, 29g, and 34g weights. Consult our team to match the right weight to your container.',
+    specs: [
+      'Neck Finish: 73mm Wide-Mouth',
+      'Weights: 26g, 29g, 34g',
+      'Usage: On Request (consult our team)',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+      { name: '73mm Wide-Mouth Preforms', path: '/73mm-wide-mouth-preforms' },
+    ],
+    faqs: [
+      {
+        question: 'How do I pick between 26g, 29g, and 34g?',
+        answer:
+          'Share your mould design and required container strength with our team so we can recommend the most suitable weight for trial.',
+      },
+      {
+        question: 'Are fixed bottle capacities listed for 73mm preforms?',
+        answer:
+          'No. Usage is listed as On Request so every buyer confirms fit against their actual tooling before ordering.',
+      },
+      {
+        question: 'Can I request food-grade rPET blends?',
+        answer:
+          'Yes, made-to-order food-grade rPET blends can be discussed on request depending on resin availability and order volume.',
+      },
+    ],
+    productSchema: {
+      name: '73mm Wide-Mouth PET Preforms (26g, 29g, 34g)',
+      description:
+        '73mm wide-mouth PET preforms in 26g, 29g, and 34g weights supplied by Rainbow Polypack. Usage on request.',
+      image: `${SITE_ORIGIN}/assets/optimized/73mm-wide-mouth-preform.webp`,
+      category: 'Wide-Mouth PET Preforms',
+      material: '100% Virgin PET',
+      properties: [
+        { name: 'Neck Finish', value: '73mm Wide-Mouth' },
+        { name: 'Available Weights', value: '26g, 29g, 34g' },
+        { name: 'Usage', value: 'On Request' },
+      ],
+    },
+  },
+  {
+    path: '/ctc-29-21mm-hdpe-caps',
+    pageType: 'WebPage',
+    title: 'CTC 29/21mm HDPE Caps & Closures (3.2g) | Rainbow Polypack',
+    description:
+      '3.2g HDPE caps sized for CTC 29/21mm PET preforms, suited for edible oils, syrups, honey & soy sauce bottles.',
+    canonical: `${SITE_ORIGIN}/ctc-29-21mm-hdpe-caps`,
+    priority: '0.8',
+    changefreq: 'monthly',
+    h1: 'CTC 29/21mm HDPE Caps & Closures',
+    fallbackSummary:
+      '3.2g HDPE caps sized for CTC 29/21mm PET preforms, suited for edible oils, syrups, honey, and soy sauce bottles.',
+    specs: [
+      'Compatibility: CTC 29/21mm (15g, 24g, 26g)',
+      'Weight: 3.2g',
+      'Applications: Edible Oils, Syrups, Honey, Soy Sauce',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+      { name: 'CTC 29/21mm HDPE Caps', path: '/ctc-29-21mm-hdpe-caps' },
+    ],
+    faqs: [
+      {
+        question: 'Which preforms fit these 3.2g HDPE caps?',
+        answer:
+          'They fit our CTC 29/21mm neck finish preforms in 15g (250ml to 500ml), 24g (1L), and 26g (1L premium).',
+      },
+      {
+        question: 'Can I order caps together with preforms?',
+        answer:
+          'Yes. Mention your required cap quantity alongside your preform enquiry for combined coordination.',
+      },
+      {
+        question: 'What should we check during trial?',
+        answer:
+          'Apply the cap on your blown bottle using your production capping line and verify fit and sealing with your target fill liquid.',
+      },
+    ],
+    productSchema: {
+      name: 'CTC 29/21mm HDPE Caps & Closures (3.2g)',
+      description:
+        '3.2g HDPE caps and closures sized for CTC 29/21mm PET bottles across edible oils, syrups, honey, and soy sauce.',
+      image: `${SITE_ORIGIN}/assets/optimized/ctc-29-21mm-hdpe-cap.webp`,
+      category: 'HDPE Caps & Closures',
+      material: 'HDPE',
+      properties: [
+        { name: 'Neck Finish Compatibility', value: 'CTC 29/21mm' },
+        { name: 'Weight', value: '3.2g' },
+        { name: 'Applications', value: 'Edible Oils, Syrups, Honey, Soy Sauce' },
+      ],
+    },
+  },
+  {
+    path: '/enquiry',
+    pageType: 'ContactPage',
+    title: 'Request Quote & Sample Box | Rainbow Polypack',
+    description:
+      'Request a quote or 48-hour CTC 29/21mm trial sample box from our Chhatral, Gujarat plant. Call +91 87358 17667.',
+    canonical: `${SITE_ORIGIN}/enquiry`,
+    priority: '0.85',
+    changefreq: 'monthly',
+    h1: 'Request a Quote or Trial Sample Box',
+    fallbackSummary:
+      'Share your neck finish, weight, and delivery city for pricing, or request our CTC 29/21mm Trial Sample Box (5 pcs each of 15g, 24g, and 26g). Email info@rainbowpolypack.com or call +91 87358 17667.',
+    specs: [
+      'Email: info@rainbowpolypack.com',
+      'Phone: +91 87358 17667',
+      'Factory: Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729',
+      'Head Office: A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev, Ahmedabad-380054, Gujarat',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Enquiry', path: '/enquiry' },
+    ],
+    faqs: [],
+    productSchema: null,
+  },
+  {
+    path: '/privacy',
+    pageType: 'WebPage',
+    title: 'Privacy Policy | Rainbow Polypack',
+    description:
+      'How Rainbow Polypack handles enquiry, quote, sample request, and business contact details shared on rainbowpolypack.com.',
+    canonical: `${SITE_ORIGIN}/privacy`,
+    priority: '0.3',
+    changefreq: 'yearly',
+    h1: 'Privacy Policy',
+    fallbackSummary:
+      'This policy explains how Rainbow Polypack collects, uses, and protects enquiry details submitted through rainbowpolypack.com. Contact info@rainbowpolypack.com with questions.',
+    specs: [],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Privacy Policy', path: '/privacy' },
+    ],
+    faqs: [],
+    productSchema: null,
+  },
+  {
+    path: '/terms',
+    pageType: 'WebPage',
+    title: 'Terms of Service | Rainbow Polypack',
+    description:
+      'Terms governing website use, sample requests, and B2B enquiries with Rainbow Polypack, Gujarat.',
+    canonical: `${SITE_ORIGIN}/terms`,
+    priority: '0.3',
+    changefreq: 'yearly',
+    h1: 'Terms of Service',
+    fallbackSummary:
+      'Commercial terms covering quotations, orders, and product enquiries with Rainbow Polypack.',
+    specs: [],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Terms of Service', path: '/terms' },
+    ],
+    faqs: [],
+    productSchema: null,
+  },
+];
+
+export const SEO_ROUTES_BY_PATH = Object.fromEntries(
+  SEO_ROUTES.map((route) => [route.path, route]),
+);
+
+const PRODUCT_CATALOG_ROUTES = SEO_ROUTES.filter((route) => route.productSchema !== null);
+
+export function buildGraphForRoute(route) {
+  const organizationId = `${SITE_ORIGIN}/#organization`;
+  const websiteId = `${SITE_ORIGIN}/#website`;
+  const navId = `${SITE_ORIGIN}/#sitenavigation`;
+  const pageId = `${route.canonical}#webpage`;
+  const breadcrumbId = `${route.canonical}#breadcrumb`;
+
+  const hasPartItems = [
+    ...SITELINKS_NAV.map((item) => ({
+      '@type': 'WebPage',
+      '@id': `${SITE_ORIGIN}${item.path}#webpage`,
+      url: `${SITE_ORIGIN}${item.path}`,
+      name: item.name,
+      description: item.description,
+    })),
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_ORIGIN}/ctc-29-21mm-preforms#webpage`,
+      url: `${SITE_ORIGIN}/ctc-29-21mm-preforms`,
+      name: 'CTC 29/21mm Preforms',
+      description:
+        'CTC 29/21mm PET preforms in 15g, 24g, and 26g weights for edible oils, syrups, honey, and soy sauce.',
+    },
+  ];
+
+  const organizationNode = {
+    '@type': ['Organization', 'LocalBusiness', 'Manufacturer'],
+    '@id': organizationId,
+    name: COMPANY_INFO.name,
+    legalName: COMPANY_INFO.legalName,
+    alternateName: COMPANY_INFO.alternateName,
+    url: `${SITE_ORIGIN}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: LOGO_URL,
+      width: LOGO_WIDTH,
+      height: LOGO_HEIGHT,
+    },
+    image: OG_IMAGE,
+    description:
+      'PET preform manufacturer in Chhatral, Kalol, Gandhinagar near Ahmedabad, Gujarat, offering CTC 29/21mm preforms and packaging closures.',
+    telephone: COMPANY_INFO.telephone,
+    email: COMPANY_INFO.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: COMPANY_INFO.factory.streetAddress,
+      addressLocality: COMPANY_INFO.factory.addressLocality,
+      addressRegion: COMPANY_INFO.factory.addressRegion,
+      postalCode: COMPANY_INFO.factory.postalCode,
+      addressCountry: COMPANY_INFO.factory.addressCountry,
+    },
+    location: {
+      '@type': 'Place',
+      name: 'Rainbow Polypack Head Office',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: COMPANY_INFO.headOffice.streetAddress,
+        addressLocality: COMPANY_INFO.headOffice.addressLocality,
+        addressRegion: COMPANY_INFO.headOffice.addressRegion,
+        postalCode: COMPANY_INFO.headOffice.postalCode,
+        addressCountry: COMPANY_INFO.headOffice.addressCountry,
+      },
+    },
+    areaServed: [
+      { '@type': 'City', name: 'Ahmedabad' },
+      { '@type': 'City', name: 'Chhatral' },
+      { '@type': 'City', name: 'Kalol' },
+      { '@type': 'City', name: 'Gandhinagar' },
+      { '@type': 'State', name: 'Gujarat' },
+      { '@type': 'Country', name: 'India' },
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: COMPANY_INFO.telephone,
+      email: COMPANY_INFO.email,
+      areaServed: 'IN',
+      availableLanguage: ['English'],
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Rainbow Polypack PET Preforms and HDPE Caps',
+      itemListElement: PRODUCT_CATALOG_ROUTES.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: item.canonical,
+        name: item.productSchema.name,
+      })),
+    },
+    sameAs: COMPANY_INFO.sameAs,
+  };
+
+  const websiteNode = {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: `${SITE_ORIGIN}/`,
+    name: COMPANY_INFO.name,
+    alternateName: COMPANY_INFO.alternateName,
+    description:
+      'PET preform manufacturer in Chhatral, Kalol, Gandhinagar and Ahmedabad, Gujarat, offering CTC 29/21mm preforms and packaging closures.',
+    publisher: { '@id': organizationId },
+    inLanguage: 'en-IN',
+    hasPart: hasPartItems,
+  };
+
+  const siteNavigationNode = {
+    '@type': 'ItemList',
+    '@id': navId,
+    name: 'Rainbow Polypack Navigation',
+    itemListElement: SITELINKS_NAV.map((item, idx) => ({
+      '@type': 'SiteNavigationElement',
+      position: idx + 1,
+      name: item.name,
+      description: item.description,
+      url: `${SITE_ORIGIN}${item.path}`,
+    })),
+  };
+
+  const webPageNode = {
+    '@type': route.pageType || 'WebPage',
+    '@id': pageId,
+    url: route.canonical,
+    name: route.title,
+    description: route.description,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': organizationId },
+    inLanguage: 'en-IN',
+  };
+
+  if (route.breadcrumbs && route.breadcrumbs.length > 0) {
+    webPageNode.breadcrumb = { '@id': breadcrumbId };
+  }
+
+  const graph = [websiteNode, siteNavigationNode, organizationNode, webPageNode];
+
+  if (route.breadcrumbs && route.breadcrumbs.length > 0) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: route.breadcrumbs.map((crumb, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: crumb.name,
+        item: crumb.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${crumb.path}`,
+      })),
+    });
+  }
+
+  if (route.productSchema) {
+    const productId = `${route.canonical}#product`;
+    webPageNode.mainEntity = { '@id': productId };
+    graph.push({
+      '@type': 'Product',
+      '@id': productId,
+      name: route.productSchema.name,
+      description: route.productSchema.description,
+      image: route.productSchema.image,
+      category: route.productSchema.category,
+      material: route.productSchema.material,
+      url: route.canonical,
+      brand: {
+        '@type': 'Brand',
+        name: COMPANY_INFO.name,
+      },
+      additionalProperty: route.productSchema.properties.map((prop) => ({
+        '@type': 'PropertyValue',
+        name: prop.name,
+        value: prop.value,
+      })),
+    });
+  }
+
+  if (route.path === '/products') {
+    const listId = `${route.canonical}#productlist`;
+    webPageNode.mainEntity = { '@id': listId };
+    graph.push({
+      '@type': 'ItemList',
+      '@id': listId,
+      name: 'Rainbow Polypack Product Catalog',
+      itemListElement: PRODUCT_CATALOG_ROUTES.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.productSchema.name,
+        url: item.canonical,
+      })),
+    });
+  }
+
+  if (route.faqs && route.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${route.canonical}#faq`,
+      mainEntity: route.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
