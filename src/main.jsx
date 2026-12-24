@@ -563,7 +563,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                     <div className="flex flex-col">
                       <span className="text-white font-bold text-sm mb-1 tracking-wide">Manufacturing Unit</span>
                       <a href="https://www.google.com/maps/search/?api=1&query=Dharti+Apollo+Industrial+Park+Chhatral+Kalol+Gandhinagar+Gujarat+382729" target="_blank" rel="noopener noreferrer" className="text-sm group-hover:text-white transition-colors leading-relaxed text-slate-300">
-                        Plot No. B-1/1, New Block/Survey No. 1411,<br/>Dharti Apollo Industrial Park, Chhatral, Kalol,<br/>Gandhinagar, Gujarat - 382729
+                        Plot No. B-1/1,<br/>Dharti Apollo Industrial Park, Chhatral,<br/>Gandhinagar, Gujarat - 382729
                       </a>
                     </div>
                   </li>
@@ -1808,8 +1808,8 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                     <div>
                       <h4 className="text-xl font-black mb-2 text-brand-black">Manufacturing Unit</h4>
                       <p className="text-xs text-slate-600 font-bold tracking-wide uppercase leading-relaxed">
-                        Plot No. B-1/1, New Block/Survey No. 1411,<br/>
-                        Dharti Apollo Industrial Park, Chhatral, Kalol,<br/>
+                        Plot No. B-1/1,<br/>
+                        Dharti Apollo Industrial Park, Chhatral,<br/>
                         Gandhinagar, Gujarat - 382729
                       </p>
                     </div>

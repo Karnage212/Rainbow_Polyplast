@@ -116,7 +116,7 @@ export const SITE_COPY = {
     hero_desc:
       'Hot runner PET preforms and matching closures supplied from Chhatral, Kalol near Ahmedabad, Gujarat for edible oil, liquid, and drinking water bottling.',
     footer_desc:
-      'PET preform manufacturer at Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729. Serving Ahmedabad, Gujarat, and pan-India.',
+      'PET preform manufacturer at Plot No. B-1/1, Dharti Apollo Industrial Park, Chhatral, Gandhinagar, Gujarat - 382729. Serving Ahmedabad, Gujarat, and pan-India.',
     anatomy_img_alt:
       'Rainbow Polypack PET preform showing neck finish, support ring, wall profile, and base geometry',
   },

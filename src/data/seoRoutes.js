@@ -33,12 +33,12 @@ export const COMPANY_INFO = {
   },
   factory: {
     streetAddress:
-      'Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol',
+      'Plot No. B-1/1, Dharti Apollo Industrial Park, Chhatral',
     addressLocality: 'Gandhinagar',
     addressRegion: 'Gujarat',
     postalCode: '382729',
     addressCountry: 'IN',
-    full: 'Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729',
+    full: 'Plot No. B-1/1, Dharti Apollo Industrial Park, Chhatral, Gandhinagar, Gujarat - 382729',
   },
   areaServed: ['Ahmedabad', 'Chhatral', 'Kalol', 'Gandhinagar', 'Gujarat', 'India'],
   sameAs: [
@@ -239,7 +239,7 @@ export const SEO_ROUTES = [
       "Rainbow Polypack builds on the Rainbow Group's 35+ year heritage across spice and commodity exports, confectionery manufacturing, and polymer packaging. Operating from Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729 with our head office in Bodakdev, Ahmedabad.",
     specs: [
       'Head Office: A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev, Ahmedabad-380054, Gujarat',
-      'Factory: Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729',
+      'Factory: Plot No. B-1/1, Dharti Apollo Industrial Park, Chhatral, Gandhinagar, Gujarat - 382729',
     ],
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -522,7 +522,7 @@ export const SEO_ROUTES = [
     specs: [
       'Email: info@rainbowpolypack.com',
       'Phone: +91 87358 17667',
-      'Factory: Plot No. B-1/1, New Block/Survey No. 1411, Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729',
+      'Factory: Plot No. B-1/1, Dharti Apollo Industrial Park, Chhatral, Gandhinagar, Gujarat - 382729',
       'Head Office: A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev, Ahmedabad-380054, Gujarat',
     ],
     breadcrumbs: [
