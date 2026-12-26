@@ -1181,6 +1181,28 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
       `;
     }
 
+    function FaqSection({ title = 'Frequently Asked Questions', items }) {
+      if (!items || items.length === 0) return null;
+      return html`
+        <section className="mt-12 md:mt-16 max-w-4xl mx-auto w-full">
+          <h2 className="text-2xl md:text-3xl font-black text-brand-black mb-6 tracking-tight text-center">${title}</h2>
+          <div className="space-y-3">
+            ${items.map((item, idx) => html`
+              <details key=${idx} open=${idx === 0} className="group bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <summary className="px-6 py-4 cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-slate-900 text-base md:text-lg">
+                  <span>${item.q}</span>
+                  <svg className="w-5 h-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div className="px-6 pb-5 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-3">
+                  ${item.a}
+                </div>
+              </details>
+            `)}
+          </div>
+        </section>
+      `;
+    }
+
     function ProductsPage() {
       const { t } = useLanguage();
       const [expandedId, setExpandedId] = useState(null);
@@ -1344,6 +1366,8 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                 </button>
               </div>
             </div>
+
+            <${FaqSection} title="PET Preform Buyer FAQs" items=${SITE_COPY.products.faqs} />
           </div>
         </div>
       `;
@@ -2003,7 +2027,7 @@ ${message}`);
                     <div className="relative h-64 md:h-full min-h-[250px] w-full flex items-center justify-center mix-blend-multiply mt-6 md:mt-0">
                       <img 
                         src="/assets/optimized/rpet-recycling.webp" 
-                        alt="rPET Recycling Process" 
+                        alt="Food-grade rPET recycling process for recycled PET bottle preforms in India" 
                         width="1376"
                         height="768"
                         loading="lazy"
@@ -2044,6 +2068,14 @@ ${message}`);
                 <//>
               </div>
             <//>
+
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <${Link} to="/ctc-29-21mm-preforms" className="px-5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-800 hover:border-brand-green hover:text-brand-green transition-colors">CTC 29/21mm Oil Bottle Preforms<//>
+              <${Link} to="/26-22-short-neck-preforms" className="px-5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-800 hover:border-brand-green hover:text-brand-green transition-colors">26/22 Water Bottle Preforms<//>
+              <${Link} to="/products" className="px-5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-800 hover:border-brand-green hover:text-brand-green transition-colors">All Products<//>
+            </div>
+
+            <${FaqSection} title="rPET & EPR FAQs" items=${SITE_COPY.sustainability.faqs} />
           </div>
         </div>
       `;
@@ -2164,6 +2196,8 @@ ${message}`);
                 <${Link} to="/products" className="px-6 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-lg font-bold text-sm hover:border-brand-green hover:text-brand-green transition-colors">All Products<//>
               </div>
             </div>
+
+            <${FaqSection} title="Manufacturing & Quality FAQs" items=${SITE_COPY.manufacturing.faqs} />
           </div>
         </div>
       `;

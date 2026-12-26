@@ -198,17 +198,59 @@ export const SITE_COPY = {
         cta: 'View details',
       },
     ],
+    faqs: [
+      {
+        q: 'How do I choose the right PET preform weight for my bottle?',
+        a: 'Preform weight depends on bottle capacity, required wall strength, and neck finish. In our CTC 29/21mm oil preform range, 15g suits 250ml to 500ml bottles while 22.5g, 24g, and 26g suit 1000ml (1L) bottles.',
+      },
+      {
+        q: 'Which neck finish fits edible oil versus drinking water bottles?',
+        a: 'CTC 29/21mm preforms are built for edible oils, syrups, honey, and soy sauce, while 26/22 short neck preforms (6.6g and 10.2g) are lightweight options for small-pack drinking water bottles.',
+      },
+      {
+        q: 'Do you supply matching caps along with PET preforms?',
+        a: 'Yes. We supply 3.2g HDPE oil bottle caps sized for CTC 29/21mm PET preforms so you can source preforms and closures together.',
+      },
+    ],
   },
   about: {
     h1: '35+ Years of Rainbow Group Heritage in Polymer Packaging',
   },
   manufacturing: {
     h1: 'Manufacturing Process & Quality Checks',
-    lead: 'Standard virgin PET preforms run on 100% hot runner moulds, supported by polariscope and thickness checks before dispatch.',
+    lead: 'Standard virgin PET preforms are injection moulded on 100% hot runner moulds for ISBM stretch blow moulding, supported by polariscope and thickness checks before dispatch.',
+    faqs: [
+      {
+        q: 'What is the difference between hot runner and cold runner PET preforms?',
+        a: 'Hot runner moulds keep molten resin inside heated channels right to the gate, eliminating solid runner scrap (0% runner waste) and supporting cleaner gate finishes and steadier clarity than cold runner systems.',
+      },
+      {
+        q: 'What is a PET preform used for?',
+        a: 'A PET preform is an injection moulded test-tube-shaped intermediate part that bottlers reheat and stretch blow mould (ISBM) into finished plastic bottles for edible oil, drinking water, syrups, honey, and other liquids.',
+      },
+      {
+        q: 'What quality checks are performed before dispatch?',
+        a: 'Batches undergo polariscope inspection, wall-thickness checks, and routine visual checks before packing.',
+      },
+    ],
   },
   sustainability: {
     h1: '0% Runner Waste & Food-Grade rPET Readiness',
-    lead: "We reduce moulding scrap with 100% hot runner moulds and offer made-to-order food-grade rPET blends for India's FY 2025-26 to 2028-29 EPR timeline.",
+    lead: "We reduce moulding scrap with 100% hot runner moulds and offer made-to-order food-grade recycled PET (rPET) preform blends for India's FY 2025-26 to 2028-29 EPR timeline.",
+    faqs: [
+      {
+        q: "Do you supply recycled PET (rPET) preforms for India's EPR targets?",
+        a: 'Yes, we offer made-to-order food-grade rPET preform blends for brands planning around the phased Plastic Waste Management EPR rollout from FY 2025-26 through 2028-29. Availability and lead times are confirmed per batch.',
+      },
+      {
+        q: 'Can rPET blends be used for food and edible oil bottles?',
+        a: 'Food-contact applications require food-grade certified recycled PET resin that meets applicable regulatory requirements. We review resin sourcing and blend suitability with your team upfront before scheduling production.',
+      },
+      {
+        q: 'Are rPET preforms kept in stock as a standing catalog item?',
+        a: 'Our standing catalog runs on 100% virgin PET for consistent optical clarity and supply stability. Food-grade rPET blends are run as made-to-order production batches aligned with your volume and resin availability.',
+      },
+    ],
   },
   enquiry: {
     h1: 'Request a Quote or Trial Sample Box',
@@ -254,6 +296,10 @@ export const NECK_PAGES = {
       { label: 'Sample Box', value: '5 pcs each of 15g, 22.5g, 24g, 26g dispatched in 48 hours' },
     ],
     faqs: [
+      {
+        q: 'What does CTC 29/21mm mean?',
+        a: '29/21mm refers to the neck finish geometry: approximately 29mm outer diameter and 21mm inner opening, paired with CTC closure threading built for smooth pouring of cooking oils and viscous liquids.',
+      },
       {
         q: 'Can these be used as 1 litre and 500ml edible oil bottle preforms?',
         a: 'Yes. 15g suits 250ml to 500ml bottles while 22.5g, 24g, and 26g suit 1000ml (1L) bottles for groundnut, sunflower, mustard, cottonseed, and other cooking or edible oils, as well as syrups, honey, and soy sauce.',

@@ -21,6 +21,7 @@ export const COMPANY_INFO = {
     'Rainbow Polyplast',
     'Rainbow Polypack Ahmedabad',
     'Rainbow PET',
+    'Rainbow Poly',
   ],
   email: 'info@rainbowpolypack.com',
   telephone: '+91 87358 17667',
@@ -46,12 +47,15 @@ export const COMPANY_INFO = {
     'Chhatral',
     'Kalol',
     'Gandhinagar',
+    'Santej',
     'Sanand',
     'Mehsana',
     'Kadi',
+    'Palanpur',
     'Surat',
     'Vadodara',
     'Rajkot',
+    'Vapi',
     'Gujarat',
     'India',
   ],
@@ -183,6 +187,11 @@ export const SEO_ROUTES = [
     ],
     faqs: [
       {
+        question: 'What does CTC 29/21mm mean?',
+        answer:
+          '29/21mm refers to the neck finish geometry: approximately 29mm outer diameter and 21mm inner opening, paired with CTC closure threading built for smooth pouring of cooking oils and viscous liquids.',
+      },
+      {
         question: 'Can these be used as 1 litre and 500ml edible oil bottle preforms?',
         answer:
           'Yes. 15g suits 250ml to 500ml bottles while 22.5g, 24g, and 26g suit 1000ml (1L) bottles for groundnut, sunflower, mustard, cottonseed, and other cooking or edible oils, as well as syrups, honey, and soy sauce.',
@@ -247,7 +256,23 @@ export const SEO_ROUTES = [
       { name: 'Home', path: '/' },
       { name: 'Products', path: '/products' },
     ],
-    faqs: [],
+    faqs: [
+      {
+        question: 'How do I choose the right PET preform weight for my bottle?',
+        answer:
+          'Preform weight depends on bottle capacity, required wall strength, and neck finish. In our CTC 29/21mm oil preform range, 15g suits 250ml to 500ml bottles while 22.5g, 24g, and 26g suit 1000ml (1L) bottles.',
+      },
+      {
+        question: 'Which neck finish fits edible oil versus drinking water bottles?',
+        answer:
+          'CTC 29/21mm preforms are built for edible oils, syrups, honey, and soy sauce, while 26/22 short neck preforms (6.6g and 10.2g) are lightweight options for small-pack drinking water bottles.',
+      },
+      {
+        question: 'Do you supply matching caps along with PET preforms?',
+        answer:
+          'Yes. We supply 3.2g HDPE oil bottle caps sized for CTC 29/21mm PET preforms so you can source preforms and closures together.',
+      },
+    ],
     productSchema: null,
   },
   {
@@ -278,13 +303,13 @@ export const SEO_ROUTES = [
     pageType: 'WebPage',
     title: 'Manufacturing | Rainbow Polypack',
     description:
-      '100% hot runner moulds with polariscope and thickness checks for consistent virgin PET preforms from Chhatral, Gujarat.',
+      'Hot runner injection moulded PET preform manufacturing in Chhatral, Gujarat with polariscope & thickness checks for oil and water bottle preforms.',
     canonical: `${SITE_ORIGIN}/manufacturing`,
     priority: '0.85',
     changefreq: 'monthly',
     h1: 'Manufacturing Process & Quality Checks',
     fallbackSummary:
-      'Standard virgin PET preforms run on 100% hot runner moulds, supported by polariscope and thickness checks before dispatch.',
+      'Standard virgin PET preforms are injection moulded on 100% hot runner moulds for ISBM stretch blow moulding, supported by polariscope and thickness checks before dispatch.',
     specs: [
       '100% Hot Runner Moulds (0% runner waste)',
       'Polariscope stress inspection',
@@ -294,7 +319,23 @@ export const SEO_ROUTES = [
       { name: 'Home', path: '/' },
       { name: 'Manufacturing', path: '/manufacturing' },
     ],
-    faqs: [],
+    faqs: [
+      {
+        question: 'What is the difference between hot runner and cold runner PET preforms?',
+        answer:
+          'Hot runner moulds keep molten resin inside heated channels right to the gate, eliminating solid runner scrap (0% runner waste) and supporting cleaner gate finishes and steadier clarity than cold runner systems.',
+      },
+      {
+        question: 'What is a PET preform used for?',
+        answer:
+          'A PET preform is an injection moulded test-tube-shaped intermediate part that bottlers reheat and stretch blow mould (ISBM) into finished plastic bottles for edible oil, drinking water, syrups, honey, and other liquids.',
+      },
+      {
+        question: 'What quality checks are performed before dispatch?',
+        answer:
+          'Batches undergo polariscope inspection, wall-thickness checks, and routine visual checks before packing.',
+      },
+    ],
     productSchema: null,
   },
   {
@@ -302,13 +343,13 @@ export const SEO_ROUTES = [
     pageType: 'WebPage',
     title: 'Sustainability | Rainbow Polypack',
     description:
-      "0% runner waste with 100% hot runner moulds and made-to-order food-grade rPET blends for India's FY 2025-26 to 2028-29 EPR schedule.",
+      '0% runner waste hot runner PET moulding & made-to-order food-grade rPET preform blends supporting India FY 2025-26 to 2028-29 EPR requirements.',
     canonical: `${SITE_ORIGIN}/sustainability`,
     priority: '0.8',
     changefreq: 'monthly',
     h1: '0% Runner Waste & Food-Grade rPET Readiness',
     fallbackSummary:
-      "We reduce moulding scrap with 100% hot runner moulds and offer made-to-order food-grade rPET blends for India's FY 2025-26 to 2028-29 EPR timeline.",
+      "We reduce moulding scrap with 100% hot runner moulds and supply made-to-order food-grade recycled PET (rPET) preform blends for India's FY 2025-26 to 2028-29 EPR timeline.",
     specs: [
       '0% runner waste on 100% hot runner moulds',
       'Made-to-order food-grade rPET blends on request',
@@ -318,7 +359,23 @@ export const SEO_ROUTES = [
       { name: 'Home', path: '/' },
       { name: 'Sustainability', path: '/sustainability' },
     ],
-    faqs: [],
+    faqs: [
+      {
+        question: "Do you supply recycled PET (rPET) preforms for India's EPR targets?",
+        answer:
+          'Yes, we offer made-to-order food-grade rPET preform blends for brands planning around the phased Plastic Waste Management EPR rollout from FY 2025-26 through 2028-29. Availability and lead times are confirmed per batch.',
+      },
+      {
+        question: 'Can rPET blends be used for food and edible oil bottles?',
+        answer:
+          'Food-contact applications require food-grade certified recycled PET resin that meets applicable regulatory requirements. We review resin sourcing and blend suitability with your team upfront before scheduling production.',
+      },
+      {
+        question: 'Are rPET preforms kept in stock as a standing catalog item?',
+        answer:
+          'Our standing catalog runs on 100% virgin PET for consistent optical clarity and supply stability. Food-grade rPET blends are run as made-to-order production batches aligned with your volume and resin availability.',
+      },
+    ],
     productSchema: null,
   },
   {
@@ -380,7 +437,7 @@ export const SEO_ROUTES = [
     pageType: 'WebPage',
     title: '82mm Wide-Mouth PET Preform (60g) | Rainbow Polypack',
     description:
-      '60g 82mm wide-mouth PET preforms supplied through Rainbow Polypack. Share container specs to confirm application fit.',
+      '60g 82mm wide-mouth clear PET preforms supplied in Ahmedabad, Gujarat & pan-India. Share container specs to confirm fit and bulk pricing.',
     canonical: `${SITE_ORIGIN}/82mm-wide-mouth-preforms`,
     priority: '0.75',
     changefreq: 'monthly',
@@ -431,7 +488,7 @@ export const SEO_ROUTES = [
     pageType: 'WebPage',
     title: '73mm Wide-Mouth PET Preforms (26g, 29g, 34g) | Rainbow Polypack',
     description:
-      '73mm wide-mouth PET preforms in 26g, 29g & 34g supplied through Rainbow Polypack. Consult our team for usage fit.',
+      '73mm wide-mouth PET preforms in 26g, 29g & 34g supplied from Gujarat across India. Request bulk quotes and container fitment review.',
     canonical: `${SITE_ORIGIN}/73mm-wide-mouth-preforms`,
     priority: '0.75',
     changefreq: 'monthly',
@@ -537,7 +594,7 @@ export const SEO_ROUTES = [
     pageType: 'ContactPage',
     title: 'Request Quote & Sample Box | Rainbow Polypack',
     description:
-      'Request a quote or 48-hour CTC 29/21mm trial sample box from our Chhatral, Gujarat plant. Call +91 87358 17667.',
+      'Get wholesale PET preform pricing or a 48-hour CTC 29/21mm oil preform sample box from Chhatral, Gujarat. Call +91 87358 17667.',
     canonical: `${SITE_ORIGIN}/enquiry`,
     priority: '0.85',
     changefreq: 'monthly',
@@ -673,30 +730,56 @@ export function buildGraphForRoute(route) {
       { '@type': 'City', name: 'Chhatral' },
       { '@type': 'City', name: 'Kalol' },
       { '@type': 'City', name: 'Gandhinagar' },
+      { '@type': 'City', name: 'Santej' },
       { '@type': 'City', name: 'Sanand' },
       { '@type': 'City', name: 'Mehsana' },
       { '@type': 'City', name: 'Kadi' },
+      { '@type': 'City', name: 'Palanpur' },
       { '@type': 'City', name: 'Surat' },
       { '@type': 'City', name: 'Vadodara' },
       { '@type': 'City', name: 'Rajkot' },
+      { '@type': 'City', name: 'Vapi' },
       { '@type': 'State', name: 'Gujarat' },
       { '@type': 'Country', name: 'India' },
     ],
     knowsAbout: [
+      'PET preforms',
       'CTC 29/21mm PET preforms',
+      '29/21 neck preforms',
       'Oil bottle preforms',
       'Edible oil PET preforms',
+      'Cooking oil bottle preforms',
+      'Vegetable oil bottle preforms',
+      'Groundnut oil bottle preforms',
+      'Sunflower oil bottle preforms',
+      'Mustard oil bottle preforms',
+      'Cottonseed oil bottle preforms',
       '1 litre oil bottle preforms',
       '500ml oil bottle preforms',
+      '250ml oil bottle preforms',
+      'Syrup bottle preforms',
+      'Honey bottle preforms',
+      'Soy sauce bottle preforms',
       'PET bottle preforms',
       'Plastic bottle preforms',
+      'Clear virgin PET preforms',
+      'Bulk PET preforms',
+      'Wholesale PET preforms',
+      'Injection moulded PET preforms',
+      'ISBM PET preforms',
       'Water bottle preforms',
+      'Mineral water bottle preforms',
+      'Drinking water bottle preforms',
       '26/22 short neck PET preforms',
       '73mm wide-mouth PET preforms',
       '82mm wide-mouth PET preforms',
+      'Wide-mouth PET preforms',
       'HDPE oil bottle caps',
       'CTC 29/21mm HDPE caps',
+      'rPET preforms',
       'Food-grade rPET preforms',
+      'Recycled PET bottle preforms',
+      'EPR ready rPET blends',
       'Hot runner PET preform moulding',
     ],
     contactPoint: {
