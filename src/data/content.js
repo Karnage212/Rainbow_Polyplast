@@ -37,7 +37,7 @@ export const PRODUCT_GROUPS = [
     isFlagship: true,
     variants: [
       { weight: '15', usage: '250ml to 500ml', apps: 'Edible Oils, Syrups, Honey, Soy Sauce' },
-      { weight: '22.5', usage: 'On Request', apps: 'Edible Oils, Syrups, Honey, Soy Sauce' },
+      { weight: '22.5', usage: '1000ml (1L)', apps: 'Edible Oils, Syrups, Honey, Soy Sauce' },
       { weight: '24', usage: '1000ml (1L)', apps: 'Edible Oils, Syrups, Honey, Soy Sauce' },
       { weight: '26', usage: '1000ml (1L) premium', apps: 'Edible Oils, Syrups, Honey, Soy Sauce' },
     ],
@@ -145,7 +145,7 @@ export const SITE_COPY = {
       },
       {
         q: 'Which weights do you offer in CTC 29/21mm PET preforms?',
-        a: '15g for 250ml to 500ml bottles, 22.5g (usage confirmed on request), 24g for 1000ml (1L) bottles, and 26g for premium 1000ml (1L) bottles. All four suit edible oils, syrups, honey, and soy sauce and pair with our 3.2g HDPE caps.',
+        a: '15g for 250ml to 500ml bottles, 22.5g and 24g for 1000ml (1L) bottles, and 26g for premium 1000ml (1L) bottles. All four suit edible oils, syrups, honey, and soy sauce and pair with our 3.2g HDPE caps.',
       },
       {
         q: 'Where are you located and which areas do you serve?',
@@ -223,7 +223,7 @@ export const NECK_PAGES = {
       {
         heading: 'Designed for Edible Oil and Viscous Liquids',
         paragraphs: [
-          'The CTC 29/21mm neck finish is built for edible oils, syrups, honey, and soy sauce. Our range covers 15g for 250ml to 500ml retail bottles, 22.5g for lightweight requirements (usage confirmed on request), 24g for standard 1000ml (1L) packs, and 26g for extra wall margin on premium 1L bottles.',
+          'The CTC 29/21mm neck finish is built for edible oils, syrups, honey, and soy sauce. Our range covers 15g for 250ml to 500ml retail bottles, 22.5g and 24g for 1000ml (1L) packs, and 26g for extra wall margin on premium 1L bottles.',
           'All standard CTC 29/21mm lots use 100% virgin PET on 100% hot runner moulds, eliminating runner scrap and supporting clear, consistent bottles across long runs.',
         ],
       },
@@ -243,7 +243,7 @@ export const NECK_PAGES = {
     ],
     specs: [
       { label: 'Neck Finish', value: 'CTC 29/21mm' },
-      { label: 'Weights', value: '15g (250ml to 500ml), 22.5g (on request), 24g (1L), 26g (1L premium)' },
+      { label: 'Weights', value: '15g (250ml to 500ml), 22.5g (1L), 24g (1L), 26g (1L premium)' },
       { label: 'Applications', value: 'Edible Oils, Syrups, Honey, Soy Sauce' },
       { label: 'Resin & Tooling', value: '100% Virgin PET, 100% Hot Runner Moulds (rPET on request)' },
       { label: 'Quality Checks', value: 'Polariscope, thickness, and routine visual checks' },
@@ -514,7 +514,7 @@ export const NECK_PAGES = {
     faqs: [
       {
         q: 'Which preforms fit these 3.2g HDPE caps?',
-        a: 'They fit our CTC 29/21mm neck finish preforms in 15g (250ml to 500ml), 22.5g (on request), 24g (1L), and 26g (1L premium).',
+        a: 'They fit our CTC 29/21mm neck finish preforms in 15g (250ml to 500ml), 22.5g (1L), 24g (1L), and 26g (1L premium).',
       },
       {
         q: 'Can I order caps together with preforms?',

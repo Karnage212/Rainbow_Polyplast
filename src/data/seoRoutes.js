@@ -122,7 +122,7 @@ export const SEO_ROUTES = [
       {
         question: 'Which weights do you offer in CTC 29/21mm PET preforms?',
         answer:
-          '15g for 250ml to 500ml bottles, 22.5g (usage confirmed on request), 24g for 1000ml (1L) bottles, and 26g for premium 1000ml (1L) bottles. All four suit edible oils, syrups, honey, and soy sauce and pair with our 3.2g HDPE caps.',
+          '15g for 250ml to 500ml bottles, 22.5g and 24g for 1000ml (1L) bottles, and 26g for premium 1000ml (1L) bottles. All four suit edible oils, syrups, honey, and soy sauce and pair with our 3.2g HDPE caps.',
       },
       {
         question: 'Where are you located and which areas do you serve?',
@@ -151,7 +151,7 @@ export const SEO_ROUTES = [
       'Hot runner CTC 29/21mm PET preforms in 15g, 22.5g, 24g, and 26g for edible oils, syrups, honey, and soy sauce bottles. Dispatched from Chhatral, Kalol near Ahmedabad with 48-hour trial samples.',
     specs: [
       '15g: 250ml to 500ml (Edible Oils, Syrups, Honey, Soy Sauce)',
-      '22.5g: On Request (Edible Oils, Syrups, Honey, Soy Sauce)',
+      '22.5g: 1000ml / 1L (Edible Oils, Syrups, Honey, Soy Sauce)',
       '24g: 1000ml / 1L (Edible Oils, Syrups, Honey, Soy Sauce)',
       '26g: 1000ml / 1L premium (Edible Oils, Syrups, Honey, Soy Sauce)',
       '100% Virgin PET on 100% Hot Runner Moulds (rPET blends on request)',
@@ -194,7 +194,7 @@ export const SEO_ROUTES = [
       properties: [
         { name: 'Neck Finish', value: 'CTC 29/21mm' },
         { name: 'Available Weights', value: '15g, 22.5g, 24g, 26g' },
-        { name: 'Bottle Capacities', value: '250ml to 500ml (15g), On Request (22.5g), 1000ml / 1L (24g, 26g)' },
+        { name: 'Bottle Capacities', value: '250ml to 500ml (15g), 1000ml / 1L (22.5g, 24g, 26g)' },
         { name: 'Applications', value: 'Edible Oils, Syrups, Honey, Soy Sauce' },
         { name: 'Tooling', value: '100% Hot Runner Moulds' },
       ],
@@ -481,7 +481,7 @@ export const SEO_ROUTES = [
       {
         question: 'Which preforms fit these 3.2g HDPE caps?',
         answer:
-          'They fit our CTC 29/21mm neck finish preforms in 15g (250ml to 500ml), 22.5g (on request), 24g (1L), and 26g (1L premium).',
+          'They fit our CTC 29/21mm neck finish preforms in 15g (250ml to 500ml), 22.5g (1L), 24g (1L), and 26g (1L premium).',
       },
       {
         question: 'Can I order caps together with preforms?',
