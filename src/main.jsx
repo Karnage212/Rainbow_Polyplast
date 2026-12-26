@@ -290,7 +290,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
           <${motion.div}
             ref=${ref}
             style=${style}
-            className=${"relative z-10 bg-white/70 backdrop-blur-xl shadow-[0_8px_32px_rgba(11,11,12,0.08)] border border-white/40 overflow-hidden h-full " + className.replace('h-full', '')}
+            className=${"relative z-10 bg-white/85 backdrop-blur-sm shadow-[0_8px_32px_rgba(11,11,12,0.08)] border border-white/40 overflow-hidden h-full " + className.replace('h-full', '')}
           >
             <div
               className="absolute inset-0 pointer-events-none transition-opacity duration-300 z-0 rounded-[inherit]"
@@ -545,7 +545,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
       const isProductActive = location.pathname === '/products' || productGroups.some(g => g.path === location.pathname);
 
       return html`
-        <header className=${`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-lg shadow-md border-b border-slate-200 py-2' : 'bg-white/80 backdrop-blur-sm py-3'}`}>
+        <header className=${`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-sm shadow-md border-b border-slate-200 py-2' : 'bg-white/90 py-3'}`}>
           <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between min-h-[3.5rem] md:min-h-[4.25rem]">
             <${Link}
               to="/"
@@ -783,38 +783,28 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
       return html`
         <div className="bg-slate-50 w-full font-sans text-slate-900">
           
-          <!-- Clean & Airy Hero Section -->
+          <!-- Clean & Airy Hero Section (immediate first-paint visibility for LCP) -->
           <div className="relative pt-32 pb-16 md:pt-40 md:pb-40 px-6 max-w-7xl mx-auto text-center flex flex-col items-center justify-center min-h-[50vh] z-10">
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-800 tracking-tight mb-8 leading-[1.1] drop-shadow-sm">
-              <${TypewriterReveal} text=${SITE_COPY.home.h1Line1} delay=${0.15} />
+              ${SITE_COPY.home.h1Line1}
               <br className="hidden md:block" />
-              <${TypewriterReveal} text=${" " + SITE_COPY.home.h1Line2} delay=${0.35} />
+              ${" " + SITE_COPY.home.h1Line2}
             </h1>
-            <${motion.p} 
-              initial=${{ opacity: 0 }}
-              animate=${{ opacity: 1 }}
-              transition=${{ duration: 0.8, delay: 0.4 }}
-              className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-12 font-medium leading-relaxed"
-            >
+            <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-12 font-medium leading-relaxed">
               ${SITE_COPY.home.lead}
-            <//>
-            <${motion.div} 
-              initial=${{ opacity: 0, y: 20 }}
-              animate=${{ opacity: 1, y: 0 }}
-              transition=${{ duration: 0.8, delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center"
-            >
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">
               <${motion.div} whileHover=${{ scale: 1.05 }} whileTap=${{ scale: 0.95 }} className="w-full sm:w-auto">
                 <${Link} to="/enquiry" className="px-8 py-4 bg-brand-green text-white rounded-lg font-bold text-base hover:bg-white hover:text-brand-green transition-all shadow-lg shadow-brand-green/30 border border-transparent hover:border-brand-green flex items-center justify-center w-full h-full">
                   Request a Technical Quote
                 <//>
               <//>
               <${motion.div} whileHover=${{ scale: 1.05 }} whileTap=${{ scale: 0.95 }} className="w-full sm:w-auto">
-                <${Link} to="/ctc-29-21mm-preforms" className="px-8 py-4 bg-white/80 backdrop-blur-sm text-slate-800 border border-slate-200 rounded-lg font-bold text-base hover:bg-white transition-all shadow-sm flex items-center justify-center cursor-pointer w-full h-full">
+                <${Link} to="/ctc-29-21mm-preforms" className="px-8 py-4 bg-white/90 text-slate-800 border border-slate-200 rounded-lg font-bold text-base hover:bg-white transition-all shadow-sm flex items-center justify-center cursor-pointer w-full h-full">
                   Explore CTC 29/21mm
                 <//>
               <//>
-            <//>
+            </div>
           </div>
 
           <!-- Cinematic Immersive Parallax Video Transition -->
@@ -825,7 +815,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
             >
               <video 
                 ref=${mobileVideoRef}
-                src=${shouldLoadVideo ? "/assets/mobile-bg.mp4" : undefined}
+                src=${shouldLoadVideo ? "/assets/optimized/mobile-bg.mp4" : undefined}
                 muted 
                 autoPlay 
                 loop 
@@ -846,7 +836,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
             <!-- KPI Enterprise Ribbon -->
             <div className="absolute bottom-0 left-0 right-0 z-20 w-full">
               <div className="max-w-7xl mx-auto px-6 pb-8 md:pb-12">
-                <div className="bg-black/45 backdrop-blur-xl border border-white/15 rounded-2xl p-6 flex flex-wrap justify-center md:justify-between items-center shadow-2xl gap-4">
+                <div className="bg-black/65 backdrop-blur-sm border border-white/15 rounded-2xl p-6 flex flex-wrap justify-center md:justify-between items-center shadow-2xl gap-4">
                   <div className="flex-1 min-w-[150px] text-center md:text-left border-r border-white/10 last:border-0 px-4 md:pl-0 md:pr-4 transition-all duration-300 hover:scale-105 cursor-default group">
                     <p className="text-white font-black text-xl md:text-2xl drop-shadow-md group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]">100%</p>
                     <p className="text-slate-100 text-xs uppercase tracking-widest font-bold drop-shadow-sm">Virgin PET</p>
@@ -908,7 +898,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                     transition=${{ duration: 0.6, ease: "easeOut" }}
                     className="relative md:absolute md:top-[10%] md:left-[15%] z-20 w-full md:w-72 md:pointer-events-auto"
                   >
-                    <div className="bg-white/90 backdrop-blur-xl shadow-2xl rounded-2xl p-6 border-l-4 border-brand-green transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] cursor-default">
+                    <div className="bg-white/95 backdrop-blur-sm shadow-2xl rounded-2xl p-6 border-l-4 border-brand-green transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] cursor-default">
                       <p className="font-bold text-lg md:text-xl mb-1 text-slate-900">Precision Threading</p>
                       <p className="text-sm text-slate-700">Flawless sealing and capping consistency.</p>
                     </div>
@@ -922,7 +912,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                     transition=${{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
                     className="relative md:absolute md:top-[45%] md:right-[15%] z-20 w-full md:w-72 md:pointer-events-auto"
                   >
-                    <div className="bg-white/90 backdrop-blur-xl shadow-2xl rounded-2xl p-6 border-l-4 border-brand-yellow transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] cursor-default">
+                    <div className="bg-white/95 backdrop-blur-sm shadow-2xl rounded-2xl p-6 border-l-4 border-brand-yellow transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] cursor-default">
                       <p className="font-bold text-lg md:text-xl mb-1 text-slate-900">100% Virgin PET</p>
                       <p className="text-sm text-slate-700">Clear finish for food and beverage packaging.</p>
                     </div>
@@ -936,7 +926,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                     transition=${{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
                     className="relative md:absolute md:bottom-[10%] md:left-[15%] z-20 w-full md:w-72 md:pointer-events-auto"
                   >
-                    <div className="bg-white/90 backdrop-blur-xl shadow-2xl rounded-2xl p-6 border-l-4 border-brand-red transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] cursor-default">
+                    <div className="bg-white/95 backdrop-blur-sm shadow-2xl rounded-2xl p-6 border-l-4 border-brand-red transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] cursor-default">
                       <p className="font-bold text-lg md:text-xl mb-1 text-slate-900">Clean Gate Finish</p>
                       <p className="text-sm text-slate-700">Hot runner injection for consistent clarity.</p>
                     </div>
@@ -1822,7 +1812,7 @@ ${message}`);
               <${SectionHeaderReveal}><h1 className="text-4xl md:text-5xl font-black text-brand-black tracking-tight">${SITE_COPY.enquiry.h1}</h1><//>
               <p className="text-lg md:text-xl text-slate-700 max-w-2xl mx-auto font-medium">${SITE_COPY.enquiry.lead}</p>
             <//>
-            <${motion.div} variants=${childVariants} className="bg-white/90 backdrop-blur-xl rounded-xl shadow-md border border-slate-200 overflow-hidden relative">
+            <${motion.div} variants=${childVariants} className="bg-white/95 backdrop-blur-sm rounded-xl shadow-md border border-slate-200 overflow-hidden relative">
               <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-black to-brand-green"></div>
               <div className="p-10 md:p-14">
                 ${!submitted ? html`

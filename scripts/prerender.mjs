@@ -292,13 +292,22 @@ function writeImageSitemap() {
 function pruneUnusedDistAssets() {
   const distAssetsDir = path.join(distDir, 'assets');
   const keepPaths = new Set([
-    path.join(distAssetsDir, 'mobile-bg.mp4'),
     path.join(distAssetsDir, 'frames', 'preform_mould_frames_1080p_webp', 'fram00001.webp'),
   ]);
   const keepDirs = new Set([path.join(distAssetsDir, 'optimized')]);
+  const pruneOptimized = new Set(['logo-full.png']);
 
   let removedBytes = 0;
   let removedCount = 0;
+
+  for (const name of pruneOptimized) {
+    const p = path.join(distAssetsDir, 'optimized', name);
+    if (fs.existsSync(p)) {
+      removedBytes += fs.statSync(p).size;
+      fs.unlinkSync(p);
+      removedCount += 1;
+    }
+  }
 
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
