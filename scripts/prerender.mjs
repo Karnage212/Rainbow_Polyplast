@@ -164,6 +164,17 @@ function buildRouteHtml(template, route) {
     `<script type="application/ld+json">\n${jsonLd}\n  </script>`,
     'script[type="application/ld+json"]',
   );
+  const lcpPreload = route.productSchema?.image
+    ? `\n  <link rel="preload" as="image" href="${escapeHtml(route.productSchema.image.replace('https://www.rainbowpolypack.com', ''))}" fetchpriority="high">`
+    : '';
+  out = replaceOrThrow(
+    out,
+    /<link\s+rel="preload"\s+as="image"\s+href="\/assets\/frames\/preform_mould_frames_1080p_webp\/fram00001\.webp"\s*\/?>/i,
+    route.path === '/'
+      ? '<link rel="preload" as="image" href="/assets/frames/preform_mould_frames_1080p_webp/fram00001.webp">'
+      : lcpPreload.trim(),
+    'LCP preload link',
+  );
   out = replaceOrThrow(
     out,
     /<div\s+id="root">[\s\S]*?<\/div>/i,
@@ -196,6 +207,47 @@ function main() {
   }
 
   console.log(`[prerender] Completed ${count} canonical routes.`);
+  pruneUnusedDistAssets();
+}
+
+/**
+ * Removes unreferenced legacy/raw media from dist/assets/ only (originals in
+ * public/assets/ remain untouched) so deployments stay lean and fast.
+ */
+function pruneUnusedDistAssets() {
+  const distAssetsDir = path.join(distDir, 'assets');
+  const keepPaths = new Set([
+    path.join(distAssetsDir, 'mobile-bg.mp4'),
+    path.join(distAssetsDir, 'frames', 'preform_mould_frames_1080p_webp', 'fram00001.webp'),
+  ]);
+  const keepDirs = new Set([path.join(distAssetsDir, 'optimized')]);
+
+  let removedBytes = 0;
+  let removedCount = 0;
+
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (keepDirs.has(full)) continue;
+        walk(full);
+        if (fs.readdirSync(full).length === 0) fs.rmdirSync(full);
+        continue;
+      }
+      // Always keep Vite build chunks (top-level .js / .css files in dist/assets/)
+      if (dir === distAssetsDir && (entry.name.endsWith('.js') || entry.name.endsWith('.css'))) {
+        continue;
+      }
+      if (keepPaths.has(full)) continue;
+      removedBytes += fs.statSync(full).size;
+      fs.unlinkSync(full);
+      removedCount += 1;
+    }
+  }
+
+  walk(distAssetsDir);
+  const savedMB = (removedBytes / (1024 * 1024)).toFixed(2);
+  console.log(`[prune] Removed ${removedCount} unreferenced files (${savedMB} MB) from dist/assets/`);
 }
 
 main();

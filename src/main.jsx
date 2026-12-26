@@ -1,7 +1,7 @@
 import './index.css';
 import React, { useEffect, useState, useRef, useMemo, createContext, useContext } from 'react';
     import { createRoot } from 'react-dom/client';
-    import { useScroll, useTransform, motion, useMotionValueEvent, AnimatePresence, useSpring, useMotionValue } from 'framer-motion';
+    import { useScroll, useTransform, motion, MotionConfig, AnimatePresence, useSpring, useMotionValue } from 'framer-motion';
     import { BrowserRouter, HashRouter, Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
     import htm from 'htm';
     import { PRODUCT_GROUPS, SITE_COPY, NECK_PAGES } from './data/content.js';
@@ -187,7 +187,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
         <${motion.div}
           initial=${{ opacity: 0, y: 15 }}
           whileInView=${{ opacity: 1, y: 0 }}
-          viewport=${{ once: false, amount: 0.2 }}
+          viewport=${{ once: true, amount: 0.2 }}
           transition=${{ duration: 0.6, delay: delay, ease: "easeOut" }}
           className=${className}
         >
@@ -215,7 +215,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
 
       return html`
         <div className="relative mb-6 flex flex-col items-center justify-center overflow-visible">
-          <${motion.div} variants=${container} initial="hidden" whileInView="visible" viewport=${{ once: false, amount: 0.2 }} className="absolute inset-0 flex items-center justify-center gap-2 pointer-events-none z-0 mt-6">
+          <${motion.div} variants=${container} initial="hidden" whileInView="visible" viewport=${{ once: true, amount: 0.2 }} className="absolute inset-0 flex items-center justify-center gap-2 pointer-events-none z-0 mt-6">
             ${[1,2,3,4,5].map(i => html`
               <${motion.div} key=${i} variants=${tile} className="w-5 h-5 opacity-15 border-2 border-brand-green/50 rounded-sm" />
             `)}
@@ -231,85 +231,16 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
       const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (isReduced) return html`<span>${text}</span>`;
 
-      const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-          opacity: 1,
-          transition: { staggerChildren: 0.01, delayChildren: delay }
-        }
-      };
-
-      const charVariants = {
-        hidden: { opacity: 0, y: 15 },
-        visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 400, damping: 15 } }
-      };
-
       return html`
         <${motion.span}
-          variants=${containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport=${{ once: false, amount: 0.5 }}
+          initial=${{ opacity: 0, y: 12 }}
+          whileInView=${{ opacity: 1, y: 0 }}
+          viewport=${{ once: true, amount: 0.3 }}
+          transition=${{ duration: 0.45, delay, ease: "easeOut" }}
           className="inline-block"
         >
-          ${text.split(" ").map((word, wordIndex, arr) => html`
-            <span className="inline-block whitespace-nowrap" key=${wordIndex}>
-              ${word.split("").map((char, charIndex) => html`
-                <${motion.span}
-                  key=${charIndex}
-                  variants=${charVariants}
-                  className="inline-block"
-                >
-                  ${char}
-                </${motion.span}>
-              `)}
-              ${wordIndex < arr.length - 1 ? html`
-                <${motion.span} variants=${charVariants} className="inline-block whitespace-pre">\u00A0</${motion.span}>
-              ` : null}
-            </span>
-          `)}
+          ${text}
         </${motion.span}>
-      `;
-    }
-
-    function TiltRow({ children, className }) {
-      const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const x = useMotionValue(0);
-      const y = useMotionValue(0);
-      const rotateX = useTransform(y, [-50, 50], [2, -2]);
-      const rotateY = useTransform(x, [-200, 200], [-2, 2]);
-      const rafRef = useRef(null);
-
-      const handleMouseMove = (e) => {
-        if (isReduced || window.matchMedia('(hover: none)').matches) return;
-        const target = e.currentTarget;
-        const clientX = e.clientX;
-        const clientY = e.clientY;
-        if (rafRef.current) cancelAnimationFrame(rafRef.current);
-        rafRef.current = requestAnimationFrame(() => {
-          const rect = target.getBoundingClientRect();
-          const centerX = rect.left + rect.width / 2;
-          const centerY = rect.top + rect.height / 2;
-          x.set(clientX - centerX);
-          y.set(clientY - centerY);
-        });
-      };
-
-      const handleMouseLeave = () => {
-        x.set(0);
-        y.set(0);
-      };
-
-      return html`
-        <${motion.tr}
-          className=${className}
-          style=${isReduced ? {} : { rotateX, rotateY, transformPerspective: 1000 }}
-          onMouseMove=${handleMouseMove}
-          onMouseLeave=${handleMouseLeave}
-          transition=${{ type: "spring", stiffness: 400, damping: 30 }}
-        >
-          ${children}
-        <//>
       `;
     }
 
@@ -371,130 +302,6 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
               ${children}
             </div>
           <//>
-        </div>
-      `;
-    }
-    function QCAccordion() {
-      const { t } = useLanguage();
-      const [activeIndex, setActiveIndex] = useState(0);
-      const items = [
-        {
-          title: t("qc_optical_title"),
-          content: t("qc_optical_desc")
-        },
-        {
-          title: t("qc_dim_title"),
-          content: t("qc_dim_desc")
-        },
-        {
-          title: t("qc_structural_title"),
-          content: t("qc_structural_desc")
-        }
-      ];
-      return html`
-        <${RevealText} className="w-full max-w-3xl mx-auto space-y-4">
-          ${items.map((item, index) => html`
-            <div key=${index} className=${"rounded-lg border overflow-hidden transition-all duration-300 " + (activeIndex === index ? "bg-brand-white border-brand-black/30 shadow-md" : "bg-white border-slate-200 shadow-sm hover:shadow-md")}>
-              <${motion.button}
-                whileTap=${{ scale: 0.98 }}
-                onClick=${() => setActiveIndex(activeIndex === index ? -1 : index)}
-                className="w-full px-8 py-6 text-left flex justify-between items-center focus:outline-none"
-              >
-                <span className="text-lg font-black text-brand-black">${item.title}</span>
-                <div className=${"w-8 h-8 rounded-full border flex items-center justify-center transition-colors " + (activeIndex === index ? "bg-brand-black border-brand-black text-white" : "border-slate-300 text-slate-700 group-hover:border-brand-black")}>
-                  <svg className=${"w-5 h-5 transition-transform duration-300 " + (activeIndex === index ? "rotate-180" : "rotate-0")} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                </div>
-              <//>
-              <${AnimatePresence}>
-                ${activeIndex === index && html`
-                  <${motion.div}
-                    initial=${{ height: 0, opacity: 0 }}
-                    animate=${{ height: "auto", opacity: 1 }}
-                    exit=${{ height: 0, opacity: 0 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-8 pb-6 text-slate-600 font-medium leading-relaxed border-t border-slate-100 pt-4">
-                      ${item.content}
-                    </div>
-                  <//>
-                `}
-              <//>
-            </div>
-          `)}
-        <//>
-      `;
-    }
-    function StartupAgility() {
-      const { t } = useLanguage();
-      const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
-      };
-      const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } }
-      };
-      return html`
-        <div className="bg-brand-white py-32 border-y border-slate-200 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_rgba(112,164,67,0.05),_transparent_50%)] pointer-events-none"></div>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="text-center mb-16">
-              <${RevealText}><span className="inline-block bg-brand-black text-white px-4 py-1.5 rounded-full text-xs font-extrabold mb-4 uppercase tracking-widest font-mono shadow-lg">${t("why_partner")}</span><//>
-              <${SectionHeaderReveal}><h2 className="text-4xl md:text-5xl font-black text-brand-black tracking-tight">${t("startup_agility_title")}</h2><//>
-              <${RevealText} delay=${0.1}><p className="text-lg text-slate-700 max-w-2xl mx-auto font-medium leading-relaxed">
-                ${t("startup_agility_desc")}
-              </p><//>
-            </div>
-            <${motion.div}
-              variants=${containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport=${{ once: false, amount: 0.2 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32"
-            >
-              <${motion.div} variants=${itemVariants} className="h-full">
-                <${TiltCard} className="p-8 rounded-xl border border-slate-200 shadow-md h-full hover:border-brand-green/30">
-                  <div className="w-14 h-14 bg-brand-green/10 text-brand-green rounded-lg flex items-center justify-center mb-6 border border-brand-green/20">
-                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                  </div>
-                  <h3 className="text-xl font-black text-brand-black mb-3">${t("dispatch_title")}</h3>
-                  <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                    ${t("dispatch_desc")}
-                  </p>
-                <//>
-              <//>
-              <${motion.div} variants=${itemVariants} className="h-full">
-                <${TiltCard} className="p-8 rounded-xl border border-slate-200 shadow-md h-full hover:border-brand-green/30">
-                  <div className="w-14 h-14 bg-brand-green/10 text-brand-green rounded-lg flex items-center justify-center mb-6 border border-brand-green/20">
-                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                  </div>
-                  <h3 className="text-xl font-black text-brand-black mb-3">${t("moq_title")}</h3>
-                  <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                    ${t("moq_desc")}
-                  </p>
-                <//>
-              <//>
-              <${motion.div} variants=${itemVariants} className="h-full">
-                <${TiltCard} className="p-8 rounded-xl border border-slate-200 shadow-md h-full hover:border-brand-green/30">
-                  <div className="w-14 h-14 bg-brand-green/10 text-brand-green rounded-lg flex items-center justify-center mb-6 border border-brand-green/20">
-                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
-                  </div>
-                  <h3 className="text-xl font-black text-brand-black mb-3">${t("consultation_title")}</h3>
-                  <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                    ${t("consultation_desc")}
-                  </p>
-                <//>
-              <//>
-            <//>
-            <div className="text-center mb-16">
-              <${RevealText}><span className="inline-block bg-brand-black text-white px-4 py-1.5 rounded-full text-xs font-extrabold mb-4 uppercase tracking-widest font-mono shadow-lg">${t("qc_commitment")}</span><//>
-              <${SectionHeaderReveal}><h2 className="text-4xl md:text-5xl font-black text-brand-black tracking-tight">${t("qc_protocol_title")}</h2><//>
-              <${RevealText} delay=${0.1}><p className="text-lg text-slate-700 max-w-2xl mx-auto font-medium leading-relaxed mb-12">
-                ${t("qc_protocol_desc")}
-              </p><//>
-            </div>
-            <${QCAccordion} />
-          </div>
         </div>
       `;
     }
@@ -896,6 +703,8 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
     function Home() {
       const { t } = useLanguage();
       const mobileVideoRef = useRef(null);
+      const videoSectionRef = useRef(null);
+      const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
       const { scrollY } = useScroll();
       const videoParallax = useTransform(scrollY, [0, 1000], ['0%', '15%']);
       const [openGroupId, setOpenGroupId] = useState(null);
@@ -908,38 +717,61 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
         updateSEO("/");
       }, []);
 
-      const features = [
-        {
-          id: 1,
-          title: "Rigorous Quality Assurance",
-          desc: "Our preforms are manufactured under stringent quality control protocols, ensuring every batch meets the precise dimensional tolerances required for high-speed blowing lines.",
-          icon: html`<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
-        },
-        {
-          id: 2,
-          title: "100% Hot Runner Tooling",
-          desc: "We utilize advanced hot runner moulds for gate-vestige elimination and optimal optical clarity, removing the risks associated with cold-runner recycled defects.",
-          icon: html`<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>`
-        },
-        {
-          id: 3,
-          title: "High-Precision Tolerances",
-          desc: "Guaranteed weight variances of ±0.15g per preform. Our injection molding infrastructure provides identical wall distribution for uniform stretching.",
-          icon: html`<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>`
-        },
-        {
-          id: 4,
-          title: "Streamlined Supply Chain",
-          desc: "Experience direct-to-manufacturer procurement. Our flat organizational structure means faster quotation turnarounds and priority production queueing.",
-          icon: html`<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>`
-        },
-        {
-          id: 5,
-          title: "The B2B Standard",
-          desc: "Trusted by leading FMCG and edible oil brands across India. We deliver commercial-scale preform volumes without compromising on consistency.",
-          icon: html`<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>`
+      useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+        if (reduced || saveData) return;
+
+        let observer;
+        let idleId;
+        const startObserving = () => {
+          const el = videoSectionRef.current;
+          if (!el || !('IntersectionObserver' in window)) {
+            setShouldLoadVideo(true);
+            return;
+          }
+          observer = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                setShouldLoadVideo(true);
+                observer.disconnect();
+              }
+            },
+            { rootMargin: '400px 0px' }
+          );
+          observer.observe(el);
+        };
+
+        const schedule = () => {
+          if ('requestIdleCallback' in window) {
+            idleId = window.requestIdleCallback(startObserving, { timeout: 1500 });
+          } else {
+            idleId = window.setTimeout(startObserving, 150);
+          }
+        };
+
+        if (document.readyState === 'complete') {
+          schedule();
+        } else {
+          window.addEventListener('load', schedule, { once: true });
         }
-      ];
+
+        return () => {
+          window.removeEventListener('load', schedule);
+          if (observer) observer.disconnect();
+          if (idleId !== undefined) {
+            if ('cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+            else window.clearTimeout(idleId);
+          }
+        };
+      }, []);
+
+      useEffect(() => {
+        if (shouldLoadVideo && mobileVideoRef.current) {
+          mobileVideoRef.current.play().catch(() => {});
+        }
+      }, [shouldLoadVideo]);
 
       return html`
         <div className="bg-slate-50 w-full font-sans text-slate-900">
@@ -979,14 +811,14 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
           </div>
 
           <!-- Cinematic Immersive Parallax Video Transition -->
-          <div className="relative w-full min-h-screen overflow-hidden">
+          <div ref=${videoSectionRef} className="relative w-full min-h-screen overflow-hidden">
             <${motion.div} 
               style=${{ y: videoParallax, transform: 'translateZ(0)' }}
               className="absolute inset-0 w-full h-full will-change-transform"
             >
               <video 
                 ref=${mobileVideoRef}
-                src="/assets/mobile-bg.mp4" 
+                src=${shouldLoadVideo ? "/assets/mobile-bg.mp4" : undefined}
                 muted 
                 autoPlay 
                 loop 
@@ -994,7 +826,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                 disablePictureInPicture
                 preload="none"
                 poster="/assets/frames/preform_mould_frames_1080p_webp/fram00001.webp"
-                fetchpriority="high"
+                aria-hidden="true"
                 className="w-full h-full object-cover"
                 style=${{ pointerEvents: 'none' }}
               ></video>
@@ -1030,8 +862,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
           </div>
 
           <!-- Interactive Showcase: Anatomy of Precision -->
-          <!-- Interactive Showcase: Anatomy of Precision -->
-          <div className="bg-slate-50 w-full py-24 md:py-32 relative overflow-hidden">
+          <div className="cv-auto bg-slate-50 w-full py-24 md:py-32 relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 relative z-10">
               <div className="text-center mb-16 md:mb-24">
                 <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight"><${TypewriterReveal} text="Anatomy of Precision" /></h2>
@@ -1039,8 +870,11 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
               </div>
               
               <div className="relative max-w-6xl mx-auto flex flex-col md:flex-row md:justify-center md:items-center mt-12 md:mt-24 mb-12 md:mb-24 min-h-[70vh] md:min-h-[85vh]">
-                <!-- Rainbow Haze Glow -->
-                <div className="absolute inset-0 bg-gradient-to-r from-[#49326B] via-[#039544] to-[#fef111] blur-3xl opacity-20 animate-pulse rounded-full w-3/4 h-3/4 m-auto pointer-events-none"></div>
+                <!-- Lightweight Radial Rainbow Glow -->
+                <div
+                  className="absolute inset-0 w-full h-full pointer-events-none opacity-25"
+                  style=${{ background: 'radial-gradient(circle at 42% 50%, rgba(73,50,107,0.75) 0%, rgba(3,149,68,0.65) 28%, rgba(254,241,17,0.35) 50%, transparent 72%)' }}
+                ></div>
                 
                 <${motion.div} 
                   className="relative z-10 h-[75vh] md:h-[85vh] w-auto mb-4 md:mb-0 origin-center will-change-transform flex justify-center items-center pointer-events-none" 
@@ -1063,7 +897,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                   <${motion.div} 
                     initial=${{ opacity: 0, y: 30 }}
                     whileInView=${{ opacity: 1, y: 0 }}
-                    viewport=${{ once: false, amount: 0.3 }}
+                    viewport=${{ once: true, amount: 0.3 }}
                     transition=${{ duration: 0.6, ease: "easeOut" }}
                     className="relative md:absolute md:top-[10%] md:left-[15%] z-20 w-full md:w-72 md:pointer-events-auto"
                   >
@@ -1077,7 +911,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                   <${motion.div} 
                     initial=${{ opacity: 0, y: 30 }}
                     whileInView=${{ opacity: 1, y: 0 }}
-                    viewport=${{ once: false, amount: 0.3 }}
+                    viewport=${{ once: true, amount: 0.3 }}
                     transition=${{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
                     className="relative md:absolute md:top-[45%] md:right-[15%] z-20 w-full md:w-72 md:pointer-events-auto"
                   >
@@ -1091,7 +925,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                   <${motion.div} 
                     initial=${{ opacity: 0, y: 30 }}
                     whileInView=${{ opacity: 1, y: 0 }}
-                    viewport=${{ once: false, amount: 0.3 }}
+                    viewport=${{ once: true, amount: 0.3 }}
                     transition=${{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
                     className="relative md:absolute md:bottom-[10%] md:left-[15%] z-20 w-full md:w-72 md:pointer-events-auto"
                   >
@@ -1106,7 +940,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
           </div>
 
           <!-- Our Core Portfolio -->
-          <div className="bg-white w-full py-16 md:py-24 relative overflow-hidden">
+          <div className="cv-auto bg-white w-full py-16 md:py-24 relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 relative z-10">
               <div className="text-center mb-16">
                 <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight"><${TypewriterReveal} text="Our Core Portfolio" /></h2>
@@ -1328,15 +1162,15 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
             <form onSubmit=${handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">${t("form_name")}</label>
-                <input type="text" value=${formData.name} onChange=${e => setFormData({...formData, name: e.target.value})} className="w-full bg-brand-white border border-slate-200 rounded-xl min-h-[44px] px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green transition-all" placeholder="John Doe" />
+                <input type="text" autoComplete="name" value=${formData.name} onChange=${e => setFormData({...formData, name: e.target.value})} className="w-full bg-brand-white border border-slate-200 rounded-xl min-h-[44px] px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green transition-all" placeholder="John Doe" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">${t("form_company")}</label>
-                <input type="text" value=${formData.company} onChange=${e => setFormData({...formData, company: e.target.value})} className="w-full bg-brand-white border border-slate-200 rounded-xl min-h-[44px] px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green transition-all" placeholder="Acme Corp" />
+                <input type="text" autoComplete="organization" value=${formData.company} onChange=${e => setFormData({...formData, company: e.target.value})} className="w-full bg-brand-white border border-slate-200 rounded-xl min-h-[44px] px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green transition-all" placeholder="Acme Corp" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">${t("form_email")}</label>
-                <input type="email" value=${formData.email} onChange=${e => setFormData({...formData, email: e.target.value})} className="w-full bg-brand-white border border-slate-200 rounded-xl min-h-[44px] px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green transition-all" placeholder="john@acme.com" />
+                <input type="email" autoComplete="email" value=${formData.email} onChange=${e => setFormData({...formData, email: e.target.value})} className="w-full bg-brand-white border border-slate-200 rounded-xl min-h-[44px] px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green transition-all" placeholder="john@acme.com" />
               </div>
               <button type="submit" className="w-full bg-brand-black text-white font-extrabold text-sm min-h-[44px] py-4 rounded-xl hover:bg-brand-green transition-colors shadow-lg mt-6 flex justify-center items-center btn-gradient-sweep">
                 ${t("tds_unlock")}
@@ -1585,6 +1419,8 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                     alt=${currentImage.alt}
                     width=${currentImage.width}
                     height=${currentImage.height}
+                    loading="eager"
+                    fetchpriority="high"
                     className="w-full h-full object-contain rounded-lg"
                     onError=${(e) => { e.target.onerror = null; e.target.style.display = 'none'; }}
                   />
@@ -1744,7 +1580,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
               variants=${containerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport=${{ once: false, amount: 0.1 }}
+              viewport=${{ once: true, amount: 0.1 }}
               className="flex flex-col items-center text-center"
             >
               <${motion.div}
@@ -1963,17 +1799,17 @@ ${message}`);
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div>
                         <label className="block text-sm font-extrabold text-brand-black mb-3">${t("form_name")} <span className="text-brand-green">*</span></label>
-                        <input id="enq_name" type="text" required className="w-full px-5 py-4 bg-brand-white rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green focus:bg-white outline-none transition-all font-bold text-brand-black shadow-sm focus-gradient-ring" />
+                        <input id="enq_name" type="text" autoComplete="name" required className="w-full px-5 py-4 bg-brand-white rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green focus:bg-white outline-none transition-all font-bold text-brand-black shadow-sm focus-gradient-ring" />
                       </div>
                       <div>
                         <label className="block text-sm font-extrabold text-brand-black mb-3">${t("form_email")} <span className="text-brand-green">*</span></label>
-                        <input id="enq_email" type="email" inputMode="email" required className="w-full px-5 py-4 bg-brand-white rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green focus:bg-white outline-none transition-all font-bold text-brand-black shadow-sm focus-gradient-ring" />
+                        <input id="enq_email" type="email" inputMode="email" autoComplete="email" required className="w-full px-5 py-4 bg-brand-white rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green focus:bg-white outline-none transition-all font-bold text-brand-black shadow-sm focus-gradient-ring" />
                       </div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div>
                         <label className="block text-sm font-extrabold text-brand-black mb-3">${t("form_company")} <span className="text-brand-green">*</span></label>
-                        <input id="enq_company" type="text" required className="w-full px-5 py-4 bg-brand-white rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green focus:bg-white outline-none transition-all font-bold text-brand-black shadow-sm focus-gradient-ring" />
+                        <input id="enq_company" type="text" autoComplete="organization" required className="w-full px-5 py-4 bg-brand-white rounded-lg border border-slate-200 focus:ring-2 focus:ring-brand-green/50 focus:border-brand-green focus:bg-white outline-none transition-all font-bold text-brand-black shadow-sm focus-gradient-ring" />
                       </div>
                       <div>
                         <label className="block text-sm font-extrabold text-brand-black mb-3">${t("form_state")} <span className="text-brand-green">*</span></label>
@@ -2105,34 +1941,6 @@ ${message}`);
 
     
     
-    function GlobalScrollObserver() {
-      const location = useLocation();
-      useEffect(() => {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('revealed');
-            } else {
-              entry.target.classList.remove('revealed');
-            }
-          });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        
-        setTimeout(() => {
-          document.querySelectorAll('h1:not(.no-reveal), h2:not(.no-reveal), h3:not(.no-reveal), h4:not(.no-reveal), p:not(.no-reveal)').forEach((el) => {
-            if (!el.closest('#home-cinematic-scroll') && !el.classList.contains('scroll-reveal')) {
-              el.classList.add('scroll-reveal');
-              observer.observe(el);
-            }
-          });
-        }, 500);
-
-        return () => observer.disconnect();
-      }, [location.pathname]);
-
-      return null;
-    }
-
     function Sustainability() {
       const { t } = useLanguage();
       useEffect(() => { 
@@ -2161,7 +1969,7 @@ ${message}`);
               </p>
             </div>
 
-            <${motion.div} variants=${containerVariants} initial="hidden" whileInView="visible" viewport=${{ once: false, amount: 0.1 }} className="space-y-12 md:space-y-16 mb-20">
+            <${motion.div} variants=${containerVariants} initial="hidden" whileInView="visible" viewport=${{ once: true, amount: 0.1 }} className="space-y-12 md:space-y-16 mb-20">
               
               <${motion.div} variants=${itemVariants} className="max-w-4xl mx-auto">
                 <h2 className="text-3xl font-black text-brand-black mb-6">India's Recycled-Content Mandate Is Rolling Out in Phases</h2>
@@ -2223,7 +2031,7 @@ ${message}`);
 
             <//>
 
-            <${motion.div} variants=${itemVariants} initial="hidden" whileInView="visible" viewport=${{ once: false, amount: 0.2 }} className="bg-brand-black text-white rounded-xl p-10 md:p-14 shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between">
+            <${motion.div} variants=${itemVariants} initial="hidden" whileInView="visible" viewport=${{ once: true, amount: 0.2 }} className="bg-brand-black text-white rounded-xl p-10 md:p-14 shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between">
               <div className="relative z-10 max-w-2xl">
                 <h3 className="text-3xl font-black mb-4">Have an EPR deadline coming up, or need to discuss an rPET production run?</h3>
                 <p className="text-slate-300 font-medium text-lg">Talk to our engineering team about resin options, compliance timing, and lead times before you commit to a batch.</p>
@@ -2394,12 +2202,13 @@ ${message}`);
       const waText = encodeURIComponent("Hello Rainbow Polypack Team, I am interested in requesting samples/quotation for your PET preforms.");
       const waLink = `https://wa.me/918735817667?text=${waText}`;
       return html`
-        <${RouterComponent}>
-          <div className="flex flex-col min-h-screen selection:bg-brand-green/20 selection:text-brand-black">
-            <${CustomCursor} />
-            <${Navbar} />
-            <main className="flex-grow">
-              <${AnimatePresence} mode="wait">
+        <${MotionConfig} reducedMotion="user">
+          <${RouterComponent}>
+            <a href="#main-content" className="skip-link">Skip to main content</a>
+            <div className="flex flex-col min-h-screen selection:bg-brand-green/20 selection:text-brand-black">
+              <${CustomCursor} />
+              <${Navbar} />
+              <main id="main-content" className="flex-grow">
                 <${Routes}>
                   <${Route} path="/" element=${html`<${Home} />`} />
                   <${Route} path="/products" element=${html`<${ProductsPage} />`} />
@@ -2418,15 +2227,15 @@ ${message}`);
                   <${Route} path="/terms" element=${html`<${TermsOfService} />`} />
                   <${Route} path="*" element=${html`<${NotFoundPage} />`} />
                 <//>
+              </main>
+              <${Footer} />
+              <${MagneticButton} aria-label="Contact us on WhatsApp" onClick=${() => window.open(waLink, '_blank', 'noopener,noreferrer')} className="fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] group border border-[#25D366]/20 cursor-pointer">
+                <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                </svg>
               <//>
-            </main>
-            <${Footer} />
-            <${MagneticButton} aria-label="Contact us on WhatsApp" onClick=${() => window.open(waLink, '_blank', 'noopener,noreferrer')} className="fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] group border border-[#25D366]/20 cursor-pointer">
-              <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-              </svg>
-            <//>
-          </div>
+            </div>
+          <//>
         <//>
       `;
     }
