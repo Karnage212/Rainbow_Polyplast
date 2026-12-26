@@ -124,12 +124,12 @@ export const SITE_COPY = {
   home: {
     h1Line1: 'Premium PET Preform',
     h1Line2: 'Manufacturing',
-    lead: 'High-performance CTC 29/21mm PET preforms and packaging closures supplied from Chhatral, Kalol near Ahmedabad for edible oil, viscous liquid, and water bottling across Gujarat and India.',
+    lead: 'High-performance CTC 29/21mm oil bottle PET preforms, water bottle preforms, and matching HDPE caps supplied from Chhatral, Kalol near Ahmedabad across Gujarat and India.',
     gujaratSection: {
       heading: 'Supplying Ahmedabad, Gujarat and Pan-India',
       paragraphs: [
-        'With our manufacturing unit in Dharti Apollo Industrial Park, Chhatral, Kalol (Gandhinagar district) and head office in Bodakdev, Ahmedabad, we support bottling lines across Ahmedabad, Gandhinagar, Surat, Vadodara, Rajkot, and nationwide.',
-        'Our core CTC 29/21mm range covers 15g, 22.5g, 24g, and 26g weights with matching 3.2g HDPE caps, alongside 26/22 short neck water preforms and 73mm and 82mm wide-mouth options.',
+        'With our manufacturing unit in Dharti Apollo Industrial Park, Chhatral, Gandhinagar (near Kalol and Ahmedabad) and head office in Bodakdev, Ahmedabad, we supply bottling lines across Ahmedabad, Gandhinagar, Sanand, Mehsana, Kadi, Surat, Vadodara, Rajkot, and nationwide.',
+        'Our core CTC 29/21mm oil bottle preform range covers 15g, 22.5g, 24g, and 26g weights with matching 3.2g HDPE oil bottle caps, alongside 26/22 short neck water bottle preforms and 73mm and 82mm wide-mouth options.',
       ],
       links: [
         { path: '/ctc-29-21mm-preforms', label: 'CTC 29/21mm Preforms' },
@@ -144,12 +144,16 @@ export const SITE_COPY = {
         a: 'MOQ varies by neck finish, weight, resin selection, and delivery city. Call +91 87358 17667 or email info@rainbowpolypack.com with your SKU and requirement for current pack quantities and pricing.',
       },
       {
-        q: 'Which weights do you offer in CTC 29/21mm PET preforms?',
-        a: '15g for 250ml to 500ml bottles, 22.5g and 24g for 1000ml (1L) bottles, and 26g for premium 1000ml (1L) bottles. All four suit edible oils, syrups, honey, and soy sauce and pair with our 3.2g HDPE caps.',
+        q: 'Which weights do you offer in CTC 29/21mm oil bottle PET preforms?',
+        a: '15g for 250ml to 500ml bottles, 22.5g and 24g for 1000ml (1L) bottles, and 26g for premium 1000ml (1L) bottles. All four suit cooking and edible oils, syrups, honey, and soy sauce and pair with our 3.2g HDPE caps.',
+      },
+      {
+        q: 'Are these suitable as 500ml and 1 litre cooking oil bottle preforms?',
+        a: 'Yes. Our CTC 29/21mm oil preforms are widely used for 250ml, 500ml, and 1 litre (1L) edible and cooking oil bottles including groundnut, sunflower, mustard, and cottonseed oil, paired with matching 3.2g HDPE oil bottle caps.',
       },
       {
         q: 'Where are you located and which areas do you serve?',
-        a: 'Our factory is at Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729, with our head office in Bodakdev, Ahmedabad. We supply across Gujarat and pan-India.',
+        a: 'Our factory is at Dharti Apollo Industrial Park, Chhatral, Gandhinagar, Gujarat - 382729, with our head office in Bodakdev, Ahmedabad. We supply across Ahmedabad, Gandhinagar, Kalol, Sanand, Mehsana, Kadi, Surat, Vadodara, Rajkot, and pan-India.',
       },
       {
         q: 'How quickly can I get samples for line trials?',
@@ -217,14 +221,14 @@ export const NECK_PAGES = {
     groupId: 'ctc-29-21',
     path: '/ctc-29-21mm-preforms',
     h1: 'CTC 29/21mm PET Preforms',
-    lead: 'Hot runner CTC 29/21mm PET preforms in 15g, 22.5g, 24g, and 26g for edible oils, syrups, honey, and soy sauce bottles. Dispatched from Chhatral, Kalol near Ahmedabad with 48-hour trial samples.',
+    lead: 'Hot runner CTC 29/21mm oil bottle PET preforms in 15g, 22.5g, 24g, and 26g for cooking and edible oil, syrup, honey, and soy sauce bottles. Dispatched from Chhatral near Ahmedabad with 48-hour trial samples.',
     imageAlt: 'Clear virgin CTC 29/21mm PET preforms in 15g, 22.5g, 24g, and 26g weights',
     sections: [
       {
         heading: 'Designed for Edible Oil and Viscous Liquids',
         paragraphs: [
-          'The CTC 29/21mm neck finish is built for edible oils, syrups, honey, and soy sauce. Our range covers 15g for 250ml to 500ml retail bottles, 22.5g and 24g for 1000ml (1L) packs, and 26g for extra wall margin on premium 1L bottles.',
-          'All standard CTC 29/21mm lots use 100% virgin PET on 100% hot runner moulds, eliminating runner scrap and supporting clear, consistent bottles across long runs.',
+          'The CTC 29/21mm neck finish is built for oil bottle preforms across cooking and edible oils (groundnut, sunflower, mustard, and cottonseed oil), syrups, honey, and soy sauce. Our range covers 15g for 250ml to 500ml retail bottles, 22.5g and 24g for 1000ml (1L) packs, and 26g for extra wall margin on premium 1L bottles.',
+          'All standard CTC 29/21mm plastic bottle preforms use 100% virgin PET on 100% hot runner moulds, eliminating runner scrap and supporting clear, consistent bottles across long runs.',
         ],
       },
       {
@@ -250,6 +254,10 @@ export const NECK_PAGES = {
       { label: 'Sample Box', value: '5 pcs each of 15g, 22.5g, 24g, 26g dispatched in 48 hours' },
     ],
     faqs: [
+      {
+        q: 'Can these be used as 1 litre and 500ml edible oil bottle preforms?',
+        a: 'Yes. 15g suits 250ml to 500ml bottles while 22.5g, 24g, and 26g suit 1000ml (1L) bottles for groundnut, sunflower, mustard, cottonseed, and other cooking or edible oils, as well as syrups, honey, and soy sauce.',
+      },
       {
         q: 'What is the difference between 24g and 26g CTC 29/21mm preforms?',
         a: 'Both suit 1000ml (1L) bottles. The 24g preform balances cost and rigidity for standard 1L lines, while the 26g preform gives a firmer, heavier feel for premium packs.',
@@ -294,7 +302,7 @@ export const NECK_PAGES = {
     groupId: '26-22-short-neck',
     path: '/26-22-short-neck-preforms',
     h1: '26/22 Short Neck PET Preforms',
-    lead: 'Lightweight 6.6g and 10.2g 26/22 short neck PET preforms for small-pack drinking water bottles, supplied across Gujarat and India.',
+    lead: 'Lightweight 6.6g and 10.2g 26/22 short neck water bottle PET preforms for small-pack drinking water bottles, supplied across Gujarat and India.',
     imageAlt: 'Clear 26/22 short neck PET preforms in 6.6g and 10.2g weights for water bottles',
     sections: [
       {
@@ -487,7 +495,7 @@ export const NECK_PAGES = {
     groupId: 'ctc-29-21-cap',
     path: '/ctc-29-21mm-hdpe-caps',
     h1: 'CTC 29/21mm HDPE Caps & Closures',
-    lead: '3.2g HDPE caps sized for CTC 29/21mm PET preforms, suited for edible oils, syrups, honey, and soy sauce bottles.',
+    lead: '3.2g HDPE oil bottle caps sized for CTC 29/21mm PET preforms, suited for 500ml and 1L edible oil, syrup, honey, and soy sauce bottles.',
     imageAlt: '3.2g HDPE caps and closures for CTC 29/21mm PET bottles',
     sections: [
       {
