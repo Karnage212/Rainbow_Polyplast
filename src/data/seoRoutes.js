@@ -63,6 +63,8 @@ export const COMPANY_INFO = {
     'https://www.linkedin.com/company/rainbow-polypack/',
     'https://www.instagram.com/rainbowpolypack/',
     'https://x.com/Rainbowpolypack',
+    'https://share.google/04f4z2t1hMWEV6C8B',
+    'https://www.justdial.com/Ahmedabad/Rainbow-Polypack-Pvt-Ltd-Bodakdev/079PXX79-XX79-260926085825-W6P9_BZDET',
   ],
 };
 
@@ -654,6 +656,167 @@ export const SEO_ROUTES = [
     faqs: [],
     productSchema: null,
   },
+  {
+    path: '/edible-oil-pet-preforms',
+    pageType: 'WebPage',
+    title: 'Edible & Cooking Oil Bottle PET Preforms Guide | Rainbow Polypack',
+    description:
+      'Choose 15g, 22.5g, 24g or 26g CTC 29/21mm oil bottle PET preforms for 250ml, 500ml & 1L cooking oil bottles with matched 3.2g HDPE caps in Gujarat.',
+    canonical: `${SITE_ORIGIN}/edible-oil-pet-preforms`,
+    priority: '0.88',
+    changefreq: 'monthly',
+    h1: 'Edible & Cooking Oil Bottle PET Preforms Guide',
+    fallbackSummary:
+      'Choose the right CTC 29/21mm oil bottle preform weight (15g, 22.5g, 24g, or 26g) for 250ml, 500ml, and 1 litre cooking oil, syrup, honey, and soy sauce bottles across Gujarat and India.',
+    specs: [
+      '15g CTC 29/21mm: 250ml to 500ml edible oil, syrup, honey, soy sauce bottles',
+      '22.5g & 24g CTC 29/21mm: 1000ml (1L) cooking and edible oil bottles',
+      '26g CTC 29/21mm: 1000ml (1L) premium edible oil bottles',
+      'Matched 3.2g HDPE oil bottle caps',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+      { name: 'Edible Oil PET Preforms Guide', path: '/edible-oil-pet-preforms' },
+    ],
+    faqs: [
+      {
+        question: 'Which preform weight is used for a 1 litre cooking oil bottle?',
+        answer:
+          'In our CTC 29/21mm oil bottle preform range, 22.5g, 24g, and 26g all serve 1000ml (1L) edible and cooking oil bottles. 22.5g targets lighter packs, 24g is the balanced standard, and 26g gives a firmer premium wall feel.',
+      },
+      {
+        question: 'Can the 15g CTC 29/21mm preform be used for 500ml oil bottles?',
+        answer:
+          'Yes. The 15g CTC 29/21mm preform is sized for 250ml to 500ml bottles across edible oils, syrups, honey, and soy sauce.',
+      },
+      {
+        question: 'What oils are compatible with virgin PET CTC 29/21mm preforms?',
+        answer:
+          'Common applications include groundnut oil, sunflower oil, mustard oil, cottonseed oil, and blended cooking oils. We always recommend testing with your target oil and closure during line trials.',
+      },
+      {
+        question: 'Do you supply matching caps for CTC 29/21mm oil bottles?',
+        answer:
+          'Yes. We offer 3.2g HDPE caps sized for the CTC 29/21mm neck finish so you can coordinate both items together.',
+      },
+    ],
+    productSchema: null,
+    lcpImage: '/assets/optimized/ctc-neck-image.webp',
+    article: {
+      headline: 'Edible & Cooking Oil Bottle PET Preforms Guide',
+      image: `${SITE_ORIGIN}/assets/optimized/ctc-neck-image.webp`,
+      imageTitle: 'CTC 29/21mm clear virgin PET preforms for edible and cooking oil bottles',
+      dateModified: '2026-12-26',
+    },
+  },
+  {
+    path: '/rpet-preforms-india',
+    pageType: 'WebPage',
+    title: 'rPET Preforms & India EPR Guide (FY25 to FY29) | Rainbow Polypack',
+    description:
+      'Guide to recycled PET (rPET) preforms, virgin vs rPET blends & India FY 2025-26 to 2028-29 EPR planning for Gujarat and pan-India packaging buyers.',
+    canonical: `${SITE_ORIGIN}/rpet-preforms-india`,
+    priority: '0.85',
+    changefreq: 'monthly',
+    h1: 'rPET Preforms & India EPR Guide (FY 2025-26 to 2028-29)',
+    fallbackSummary:
+      'Practical overview of recycled PET (rPET) preforms, virgin vs. rPET trade-offs, and how brands across Gujarat and India can plan made-to-order food-grade rPET batches around phased EPR rules.',
+    specs: [
+      'Standing catalog: 100% virgin PET on 100% hot runner moulds',
+      'Made-to-order: Food-grade rPET preform blends on request',
+      'Covers FY 2025-26 to 2028-29 phased EPR planning notes',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Sustainability', path: '/sustainability' },
+      { name: 'rPET & EPR Guide', path: '/rpet-preforms-india' },
+    ],
+    faqs: [
+      {
+        question: 'Does Rainbow Polypack supply food-grade rPET preforms in Gujarat and India?',
+        answer:
+          'Yes, we can run made-to-order food-grade rPET preform blends on request. Resin sourcing, minimum order quantity, and lead times are confirmed upfront for each batch.',
+      },
+      {
+        question: 'Should I switch completely from virgin PET to rPET right away?',
+        answer:
+          'Most brands transition in phases as food-grade recycled resin availability stabilizes and EPR targets step up. Reviewing blend options early helps avoid last-minute scheduling delays.',
+      },
+      {
+        question: 'How is quality checked on preform batches?',
+        answer:
+          'Batches undergo polariscope inspection, wall-thickness checks, and routine visual verification before packing.',
+      },
+      {
+        question: 'Are exact EPR percentages fixed on this page?',
+        answer:
+          'No. MoEFCC, CPCB, and FSSAI update rules and timelines periodically, so confirm exact current obligations with your compliance team.',
+      },
+    ],
+    productSchema: null,
+    lcpImage: '/assets/optimized/rpet-recycling.webp',
+    article: {
+      headline: 'rPET Preforms & India EPR Guide (FY 2025-26 to 2028-29)',
+      image: `${SITE_ORIGIN}/assets/optimized/rpet-recycling.webp`,
+      imageTitle: 'Food-grade rPET recycling workflow for recycled PET bottle preforms in India',
+      dateModified: '2026-12-26',
+    },
+  },
+  {
+    path: '/pet-preform-weight-guide',
+    pageType: 'WebPage',
+    title: 'PET Preform Weight & Neck Size Guide | Rainbow Polypack',
+    description:
+      'Compare CTC 29/21mm, 26/22 short neck, 73mm & 82mm PET preform weights, learn how neck codes work, and review a 5-point ISBM line trial checklist.',
+    canonical: `${SITE_ORIGIN}/pet-preform-weight-guide`,
+    priority: '0.85',
+    changefreq: 'monthly',
+    h1: 'PET Preform Weight & Neck Size Selection Guide',
+    fallbackSummary:
+      'Compare neck finishes, preform weights, and bottle applications across our catalog, learn how to read neck codes like 29/21mm and 26/22, and run a smooth ISBM line trial.',
+    specs: [
+      'CTC 29/21mm: 15g, 22.5g, 24g, 26g (edible oils, syrups, honey, soy sauce)',
+      '26/22 Short Neck: 6.6g, 10.2g (packaged drinking water)',
+      '73mm Wide-Mouth: 26g, 29g, 34g (usage on request)',
+      '82mm Wide-Mouth: 60g (usage on request)',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+      { name: 'PET Preform Weight Guide', path: '/pet-preform-weight-guide' },
+    ],
+    faqs: [
+      {
+        question: 'How do I choose between lighter and heavier preform weights for the same bottle size?',
+        answer:
+          'Lighter weights (such as 22.5g vs. 24g or 26g for 1L oil bottles) reduce resin usage per bottle, while heavier weights provide firmer walls and a sturdier hand-feel. Always test both on your blow mould and retail handling chain.',
+      },
+      {
+        question: 'Can I use a water bottle preform for edible oil?',
+        answer:
+          'Typically no. Water bottles generally use lighter short-neck finishes like 26/22, while edible oil bottles use wider pouring necks such as CTC 29/21mm with matched closures and heavier bottle weights.',
+      },
+      {
+        question: 'Are fixed bottle sizes listed for 73mm and 82mm wide-mouth preforms?',
+        answer:
+          'No. Usage is confirmed on request after reviewing your blow-mould cavity drawing, closure, and end application.',
+      },
+      {
+        question: 'Where do you dispatch trial samples from?',
+        answer:
+          'We dispatch from Chhatral, Gandhinagar (near Kalol and Ahmedabad), Gujarat, with 48-hour dispatch on the CTC 29/21mm Trial Sample Box.',
+      },
+    ],
+    productSchema: null,
+    lcpImage: '/assets/optimized/pet-preform-hero.webp',
+    article: {
+      headline: 'PET Preform Weight & Neck Size Selection Guide',
+      image: `${SITE_ORIGIN}/assets/optimized/pet-preform-hero.webp`,
+      imageTitle: 'Clear PET preform showing neck finish, wall profile, and base geometry',
+      dateModified: '2026-12-26',
+    },
+  },
 ];
 
 export const SEO_ROUTES_BY_PATH = Object.fromEntries(
@@ -868,6 +1031,21 @@ export function buildGraphForRoute(route) {
       '@type': 'ImageObject',
       url: route.productSchema.image,
     };
+  }
+
+  if (route.article) {
+    graph.push({
+      '@type': 'TechArticle',
+      '@id': `${route.canonical}#article`,
+      headline: route.article.headline,
+      description: route.description,
+      image: route.article.image,
+      dateModified: route.article.dateModified,
+      author: { '@id': organizationId },
+      publisher: { '@id': organizationId },
+      mainEntityOfPage: { '@id': pageId },
+      inLanguage: 'en-IN',
+    });
   }
 
   if (route.path === '/products') {

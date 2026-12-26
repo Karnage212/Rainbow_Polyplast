@@ -1,16 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.rainbowpolypack.com/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/pet-preform-hero.webp</image:loc>
+      <image:title>Rainbow Polypack PET preform anatomy and precision neck finish</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/ctc-neck-image.webp</image:loc>
+      <image:title>CTC 29/21mm oil bottle PET preforms by Rainbow Polypack</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.rainbowpolypack.com/ctc-29-21mm-preforms</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/ctc-neck-image.webp</image:loc>
+      <image:title>CTC 29/21mm PET Preforms (15g, 22.5g, 24g, 26g)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/ctc-29-21mm-15g-preform.webp</image:loc>
+      <image:title>15g CTC 29/21mm PET preform for 250ml to 500ml bottles</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/ctc-29-21mm-series.webp</image:loc>
+      <image:title>CTC 29/21mm PET preform range by Rainbow Polypack</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.rainbowpolypack.com/products</loc>
@@ -35,30 +56,50 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/rpet-recycling.webp</image:loc>
+      <image:title>Food-grade rPET recycling process for recycled PET bottle preforms in India</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.rainbowpolypack.com/26-22-short-neck-preforms</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/26-22-short-neck-preform.webp</image:loc>
+      <image:title>26/22 Short Neck PET Preforms (6.6g, 10.2g)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.rainbowpolypack.com/82mm-wide-mouth-preforms</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/82mm-wide-mouth-preform.webp</image:loc>
+      <image:title>82mm Wide-Mouth PET Preforms (60g)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.rainbowpolypack.com/73mm-wide-mouth-preforms</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/73mm-wide-mouth-preform.webp</image:loc>
+      <image:title>73mm Wide-Mouth PET Preforms (26g, 29g, 34g)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.rainbowpolypack.com/ctc-29-21mm-hdpe-caps</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/ctc-29-21mm-hdpe-cap.webp</image:loc>
+      <image:title>CTC 29/21mm HDPE Caps &amp; Closures (3.2g)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.rainbowpolypack.com/enquiry</loc>
@@ -77,5 +118,35 @@
     <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.rainbowpolypack.com/edible-oil-pet-preforms</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/ctc-neck-image.webp</image:loc>
+      <image:title>CTC 29/21mm clear virgin PET preforms for edible and cooking oil bottles</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.rainbowpolypack.com/rpet-preforms-india</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/rpet-recycling.webp</image:loc>
+      <image:title>Food-grade rPET recycling workflow for recycled PET bottle preforms in India</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.rainbowpolypack.com/pet-preform-weight-guide</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/pet-preform-hero.webp</image:loc>
+      <image:title>Clear PET preform showing neck finish, wall profile, and base geometry</image:title>
+    </image:image>
   </url>
 </urlset>

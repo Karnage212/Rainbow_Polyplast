@@ -5,6 +5,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
     import { BrowserRouter, HashRouter, Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
     import htm from 'htm';
     import { PRODUCT_GROUPS, SITE_COPY, NECK_PAGES } from './data/content.js';
+    import { GUIDE_PAGES } from './data/guides.js';
     import { SEO_ROUTES_BY_PATH, buildGraphForRoute } from './data/seoRoutes.js';
     const html = htm.bind(React.createElement);
 
@@ -351,6 +352,12 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                   <li><${Link} to="/82mm-wide-mouth-preforms" className="hover:text-brand-green transition-colors">82mm Wide-Mouth Preforms<//></li>
                   <li><${Link} to="/73mm-wide-mouth-preforms" className="hover:text-brand-green transition-colors">73mm Wide-Mouth Preforms<//></li>
                   <li><${Link} to="/ctc-29-21mm-hdpe-caps" className="hover:text-brand-green transition-colors">CTC 29/21mm HDPE Caps<//></li>
+                </ul>
+                <h3 className="text-sm font-extrabold text-white uppercase tracking-wider mt-7 mb-3">Guides</h3>
+                <ul className="space-y-2 text-sm font-medium text-slate-300">
+                  <li><${Link} to="/edible-oil-pet-preforms" className="hover:text-brand-green transition-colors">Edible Oil Preforms Guide<//></li>
+                  <li><${Link} to="/rpet-preforms-india" className="hover:text-brand-green transition-colors">rPET & EPR Guide<//></li>
+                  <li><${Link} to="/pet-preform-weight-guide" className="hover:text-brand-green transition-colors">Preform Weight & Neck Guide<//></li>
                 </ul>
               </div>
               <div className="md:col-span-3">
@@ -2070,6 +2077,7 @@ ${message}`);
             <//>
 
             <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <${Link} to="/rpet-preforms-india" className="px-5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-800 hover:border-brand-green hover:text-brand-green transition-colors">rPET & EPR Guide<//>
               <${Link} to="/ctc-29-21mm-preforms" className="px-5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-800 hover:border-brand-green hover:text-brand-green transition-colors">CTC 29/21mm Oil Bottle Preforms<//>
               <${Link} to="/26-22-short-neck-preforms" className="px-5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-800 hover:border-brand-green hover:text-brand-green transition-colors">26/22 Water Bottle Preforms<//>
               <${Link} to="/products" className="px-5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-800 hover:border-brand-green hover:text-brand-green transition-colors">All Products<//>
@@ -2203,6 +2211,108 @@ ${message}`);
       `;
     }
 
+    function GuidePage({ slug }) {
+      const guide = GUIDE_PAGES[slug];
+      useEffect(() => {
+        window.scrollTo(0, 0);
+        updateSEO(guide.path);
+      }, [slug, guide.path]);
+
+      return html`
+        <div className="pt-28 pb-20 md:pt-36 bg-brand-white min-h-screen">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb" className="text-sm text-slate-600 mb-6 flex flex-wrap items-center gap-2 font-medium">
+              <${Link} to="/" className="hover:text-brand-green transition-colors">Home<//>
+              <span aria-hidden="true">/</span>
+              <${Link} to="/products" className="hover:text-brand-green transition-colors">Products<//>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" className="text-slate-900 font-bold">${guide.h1}</span>
+            </nav>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+              <div className="lg:col-span-7">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-black tracking-tight leading-[1.12] mb-5">${guide.h1}</h1>
+                <p className="text-base md:text-lg text-slate-700 leading-relaxed font-medium mb-7">${guide.lead}</p>
+                <div className="flex flex-wrap gap-3">
+                  <${Link} to="/enquiry" className="px-7 py-3.5 bg-brand-green text-white rounded-lg font-bold text-sm hover:bg-brand-black transition-colors shadow-lg shadow-brand-green/20">Request a Quote<//>
+                  <${Link} to="/ctc-29-21mm-preforms" className="px-6 py-3.5 bg-white border border-slate-200 text-slate-800 rounded-lg font-bold text-sm hover:border-brand-green hover:text-brand-green transition-colors">CTC 29/21mm Preforms<//>
+                </div>
+              </div>
+              <div className="lg:col-span-5">
+                <div className="bg-slate-100 rounded-2xl border border-slate-200 p-5 flex items-center justify-center h-64 sm:h-72 shadow-inner">
+                  <img
+                    src=${guide.image}
+                    alt=${guide.imageAlt}
+                    width=${guide.imageWidth}
+                    height=${guide.imageHeight}
+                    loading="eager"
+                    fetchpriority="high"
+                    className="w-full h-full object-contain rounded-lg"
+                    onError=${(e) => { e.target.onerror = null; e.target.style.display = 'none'; }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <section className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 md:p-8 mb-12">
+              <h2 className="text-2xl font-black text-brand-black mb-5 tracking-tight">${guide.tableHeading}</h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+                      ${guide.tableHeaders.map((h, i) => html`<th key=${i} className="py-3 px-3 font-extrabold">${h}</th>`)}
+                    </tr>
+                  </thead>
+                  <tbody className="text-sm md:text-base">
+                    ${guide.tableRows.map((row, rIdx) => html`
+                      <tr key=${rIdx} className="border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors">
+                        ${row.map((cell, cIdx) => html`<td key=${cIdx} className=${cIdx === 0 ? 'py-3.5 px-3 font-black text-brand-black' : 'py-3.5 px-3 text-slate-700'}>${cell}</td>`)}
+                      </tr>
+                    `)}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <div className="space-y-10 mb-12">
+              ${guide.sections.map((section, idx) => html`
+                <section key=${idx}>
+                  <h2 className="text-2xl md:text-3xl font-black text-brand-black mb-4 tracking-tight">${section.heading}</h2>
+                  <div className="space-y-4 text-slate-700 text-base leading-relaxed font-medium">
+                    ${section.paragraphs.map((p, pIdx) => html`<p key=${pIdx}>${p}</p>`)}
+                  </div>
+                </section>
+              `)}
+            </div>
+
+            <div className="bg-brand-black text-white rounded-2xl p-8 md:p-10 mb-12 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-black mb-2">${guide.ctaHeading}</h2>
+                <p className="text-slate-300 text-base font-medium">${guide.ctaBody}</p>
+              </div>
+              <${Link} to="/enquiry" className="px-7 py-3.5 bg-brand-green text-white rounded-lg font-bold text-sm hover:bg-white hover:text-brand-green transition-colors shrink-0">
+                Enquire Now
+              <//>
+            </div>
+
+            <section className="mb-12">
+              <h2 className="text-xl font-black text-brand-black mb-5">Related Pages</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${guide.relatedLinks.map((link) => html`
+                  <${Link} key=${link.path} to=${link.path} className="bg-white border border-slate-200 rounded-xl p-5 hover:border-brand-green transition-colors shadow-sm block">
+                    <p className="font-black text-slate-900 mb-1">${link.label}</p>
+                    <p className="text-sm text-slate-600">${link.note}</p>
+                  <//>
+                `)}
+              </div>
+            </section>
+
+            <${FaqSection} title="Frequently Asked Questions" items=${guide.faqs} />
+          </div>
+        </div>
+      `;
+    }
+
     function NotFoundPage() {
       useEffect(() => {
         window.scrollTo(0, 0);
@@ -2251,6 +2361,9 @@ ${message}`);
                   <${Route} path="/82mm-wide-mouth-preforms" element=${html`<${NeckCategoryPage} slug="82mm-wide-mouth-preforms" />`} />
                   <${Route} path="/73mm-wide-mouth-preforms" element=${html`<${NeckCategoryPage} slug="73mm-wide-mouth-preforms" />`} />
                   <${Route} path="/ctc-29-21mm-hdpe-caps" element=${html`<${NeckCategoryPage} slug="ctc-29-21mm-hdpe-caps" />`} />
+                  <${Route} path="/edible-oil-pet-preforms" element=${html`<${GuidePage} slug="edible-oil-pet-preforms" />`} />
+                  <${Route} path="/rpet-preforms-india" element=${html`<${GuidePage} slug="rpet-preforms-india" />`} />
+                  <${Route} path="/pet-preform-weight-guide" element=${html`<${GuidePage} slug="pet-preform-weight-guide" />`} />
                   <${Route} path="/manufacturing" element=${html`<${ManufacturingPage} />`} />
                   <${Route} path="/about" element=${html`<${AboutUs} />`} />
                   <${Route} path="/sustainability" element=${html`<${Sustainability} />`} />

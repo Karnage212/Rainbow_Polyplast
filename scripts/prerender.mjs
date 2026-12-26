@@ -164,15 +164,19 @@ function buildRouteHtml(template, route) {
     `<script type="application/ld+json">\n${jsonLd}\n  </script>`,
     'script[type="application/ld+json"]',
   );
-  const lcpPreload = route.productSchema?.image
-    ? `\n  <link rel="preload" as="image" href="${escapeHtml(route.productSchema.image.replace('https://www.rainbowpolypack.com', ''))}" fetchpriority="high">`
+  const preloadPath =
+    route.productSchema?.image?.replace('https://www.rainbowpolypack.com', '') ||
+    route.lcpImage ||
+    '';
+  const lcpPreload = preloadPath
+    ? `<link rel="preload" as="image" href="${escapeHtml(preloadPath)}" fetchpriority="high">`
     : '';
   out = replaceOrThrow(
     out,
     /<link\s+rel="preload"\s+as="image"\s+href="\/assets\/frames\/preform_mould_frames_1080p_webp\/fram00001\.webp"\s*\/?>/i,
     route.path === '/'
       ? '<link rel="preload" as="image" href="/assets/frames/preform_mould_frames_1080p_webp/fram00001.webp">'
-      : lcpPreload.trim(),
+      : lcpPreload,
     'LCP preload link',
   );
   out = replaceOrThrow(
@@ -207,7 +211,78 @@ function main() {
   }
 
   console.log(`[prerender] Completed ${count} canonical routes.`);
+  writeImageSitemap();
   pruneUnusedDistAssets();
+}
+
+/**
+ * Generates sitemap.xml with Google Image Sitemap entries directly from SEO_ROUTES
+ * so URLs, lastmod dates, and product/guide images never go out of sync.
+ */
+function writeImageSitemap() {
+  const extraImages = {
+    '/': [
+      {
+        loc: 'https://www.rainbowpolypack.com/assets/optimized/pet-preform-hero.webp',
+        title: 'Rainbow Polypack PET preform anatomy and precision neck finish',
+      },
+      {
+        loc: 'https://www.rainbowpolypack.com/assets/optimized/ctc-neck-image.webp',
+        title: 'CTC 29/21mm oil bottle PET preforms by Rainbow Polypack',
+      },
+    ],
+    '/ctc-29-21mm-preforms': [
+      {
+        loc: 'https://www.rainbowpolypack.com/assets/optimized/ctc-29-21mm-15g-preform.webp',
+        title: '15g CTC 29/21mm PET preform for 250ml to 500ml bottles',
+      },
+      {
+        loc: 'https://www.rainbowpolypack.com/assets/optimized/ctc-29-21mm-series.webp',
+        title: 'CTC 29/21mm PET preform range by Rainbow Polypack',
+      },
+    ],
+    '/sustainability': [
+      {
+        loc: 'https://www.rainbowpolypack.com/assets/optimized/rpet-recycling.webp',
+        title: 'Food-grade rPET recycling process for recycled PET bottle preforms in India',
+      },
+    ],
+  };
+
+  const lastmodDefault = '2026-12-26';
+  const urls = SEO_ROUTES.map((route) => {
+    const imgs = [];
+    if (route.productSchema?.image) {
+      imgs.push({
+        loc: route.productSchema.image,
+        title: route.productSchema.name,
+      });
+    } else if (route.article?.image) {
+      imgs.push({
+        loc: route.article.image,
+        title: route.article.imageTitle || route.article.headline,
+      });
+    }
+    if (extraImages[route.path]) {
+      for (const extra of extraImages[route.path]) {
+        if (!imgs.some((i) => i.loc === extra.loc)) imgs.push(extra);
+      }
+    }
+    const imageXml = imgs
+      .map(
+        (img) =>
+          `\n    <image:image>\n      <image:loc>${escapeHtml(img.loc)}</image:loc>\n      <image:title>${escapeHtml(img.title)}</image:title>\n    </image:image>`,
+      )
+      .join('');
+    const lastmod =
+      route.path === '/privacy' || route.path === '/terms' ? '2026-12-21' : lastmodDefault;
+    return `  <url>\n    <loc>${escapeHtml(route.canonical)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>${imageXml}\n  </url>`;
+  }).join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`;
+  fs.writeFileSync(path.join(rootDir, 'public', 'sitemap.xml'), xml, 'utf8');
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xml, 'utf8');
+  console.log(`[sitemap] Wrote ${SEO_ROUTES.length} routes with image sitemap entries.`);
 }
 
 /**
