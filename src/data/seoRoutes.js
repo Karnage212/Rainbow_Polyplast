@@ -730,27 +730,14 @@ export function buildGraphForRoute(route) {
   }
 
   if (route.productSchema) {
-    const productId = `${route.canonical}#product`;
-    webPageNode.mainEntity = { '@id': productId };
-    graph.push({
-      '@type': 'Product',
-      '@id': productId,
-      name: route.productSchema.name,
-      description: route.productSchema.description,
-      image: route.productSchema.image,
-      category: route.productSchema.category,
-      material: route.productSchema.material,
-      url: route.canonical,
-      brand: {
-        '@type': 'Brand',
-        name: COMPANY_INFO.name,
-      },
-      additionalProperty: route.productSchema.properties.map((prop) => ({
-        '@type': 'PropertyValue',
-        name: prop.name,
-        value: prop.value,
-      })),
-    });
+    // B2B quote-based pages have no public price, review, or aggregateRating,
+    // so emit valid ItemPage markup with primaryImageOfPage instead of an
+    // incomplete Product node (which triggers GSC Product snippet errors).
+    webPageNode['@type'] = 'ItemPage';
+    webPageNode.primaryImageOfPage = {
+      '@type': 'ImageObject',
+      url: route.productSchema.image,
+    };
   }
 
   if (route.path === '/products') {
