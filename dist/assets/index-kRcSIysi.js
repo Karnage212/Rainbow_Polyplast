@@ -401,6 +401,11 @@ import{a as re}from"./rolldown-runtime-DS2seoW7.js";import{a as oe,c as ie,i as 
 
           <!-- Interactive Showcase: Anatomy of Precision -->
           <div className="cv-auto bg-slate-50 w-full py-24 md:py-32 relative overflow-hidden">
+            <!-- Full-bleed radial rainbow glow (fades completely before viewport edges on all screen sizes) -->
+            <div
+              className="absolute inset-0 w-full h-full pointer-events-none opacity-25 z-0"
+              style=${{background:"radial-gradient(ellipse 48% 36% at 50% 45%, rgba(73,50,107,0.7) 0%, rgba(3,149,68,0.55) 36%, rgba(254,241,17,0.28) 66%, transparent 100%)"}}
+            ></div>
             <div className="max-w-7xl mx-auto px-6 relative z-10">
               <div className="text-center mb-16 md:mb-24">
                 <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight"><${B} text="Anatomy of Precision" /></h2>
@@ -408,11 +413,6 @@ import{a as re}from"./rolldown-runtime-DS2seoW7.js";import{a as oe,c as ie,i as 
               </div>
               
               <div className="relative max-w-6xl mx-auto flex flex-col md:flex-row md:justify-center md:items-center mt-12 md:mt-24 mb-12 md:mb-24 min-h-[70vh] md:min-h-[85vh]">
-                <!-- Lightweight Radial Rainbow Glow -->
-                <div
-                  className="absolute inset-0 w-full h-full pointer-events-none opacity-25"
-                  style=${{background:"radial-gradient(circle at 42% 50%, rgba(73,50,107,0.75) 0%, rgba(3,149,68,0.65) 28%, rgba(254,241,17,0.35) 50%, transparent 72%)"}}
-                ></div>
                 
                 <${u.div} 
                   className="relative z-10 h-[75vh] md:h-[85vh] w-auto mb-4 md:mb-0 origin-center will-change-transform flex justify-center items-center pointer-events-none" 
