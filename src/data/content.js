@@ -31,12 +31,13 @@ export const PRODUCT_GROUPS = [
         height: 1607,
       },
     ],
-    imageAlt: 'Clear virgin CTC 29/21mm PET preforms in 15g, 24g, and 26g weights',
+    imageAlt: 'Clear virgin CTC 29/21mm PET preforms in 15g, 22.5g, 24g, and 26g weights',
     imgWidth: 1200,
     imgHeight: 896,
     isFlagship: true,
     variants: [
       { weight: '15', usage: '250ml to 500ml', apps: 'Edible Oils, Syrups, Honey, Soy Sauce' },
+      { weight: '22.5', usage: 'On Request', apps: 'Edible Oils, Syrups, Honey, Soy Sauce' },
       { weight: '24', usage: '1000ml (1L)', apps: 'Edible Oils, Syrups, Honey, Soy Sauce' },
       { weight: '26', usage: '1000ml (1L) premium', apps: 'Edible Oils, Syrups, Honey, Soy Sauce' },
     ],
@@ -108,7 +109,7 @@ export const PRODUCT_GROUPS = [
 export const SITE_COPY = {
   global: {
     trial_desc:
-      'Test our preform quality on your own blowing line before bulk orders. Includes 5 pieces each of 15g, 24g, and 26g CTC 29/21mm PET preforms, dispatched within 48 hours from Chhatral, Gujarat.',
+      'Test our preform quality on your own blowing line before bulk orders. Includes 5 pieces each of 15g, 22.5g, 24g, and 26g CTC 29/21mm PET preforms, dispatched within 48 hours from Chhatral, Gujarat.',
     about_desc_1:
       "Rainbow Polypack builds on the Rainbow Group's 35+ year heritage across spice and commodity exports, confectionery manufacturing, and now polymer packaging. That background keeps our operations focused on reliable schedules, clear pricing, and steady batch quality.",
     about_desc_2:
@@ -128,7 +129,7 @@ export const SITE_COPY = {
       heading: 'Supplying Ahmedabad, Gujarat and Pan-India',
       paragraphs: [
         'With our manufacturing unit in Dharti Apollo Industrial Park, Chhatral, Kalol (Gandhinagar district) and head office in Bodakdev, Ahmedabad, we support bottling lines across Ahmedabad, Gandhinagar, Surat, Vadodara, Rajkot, and nationwide.',
-        'Our core CTC 29/21mm range covers 15g, 24g, and 26g weights with matching 3.2g HDPE caps, alongside 26/22 short neck water preforms and 73mm and 82mm wide-mouth options.',
+        'Our core CTC 29/21mm range covers 15g, 22.5g, 24g, and 26g weights with matching 3.2g HDPE caps, alongside 26/22 short neck water preforms and 73mm and 82mm wide-mouth options.',
       ],
       links: [
         { path: '/ctc-29-21mm-preforms', label: 'CTC 29/21mm Preforms' },
@@ -144,7 +145,7 @@ export const SITE_COPY = {
       },
       {
         q: 'Which weights do you offer in CTC 29/21mm PET preforms?',
-        a: '15g for 250ml to 500ml bottles, 24g for 1000ml (1L) bottles, and 26g for premium 1000ml (1L) bottles. All three suit edible oils, syrups, honey, and soy sauce and pair with our 3.2g HDPE caps.',
+        a: '15g for 250ml to 500ml bottles, 22.5g (usage confirmed on request), 24g for 1000ml (1L) bottles, and 26g for premium 1000ml (1L) bottles. All four suit edible oils, syrups, honey, and soy sauce and pair with our 3.2g HDPE caps.',
       },
       {
         q: 'Where are you located and which areas do you serve?',
@@ -152,7 +153,7 @@ export const SITE_COPY = {
       },
       {
         q: 'How quickly can I get samples for line trials?',
-        a: 'Our Trial Sample Box holds 5 pieces each of the 15g, 24g, and 26g CTC 29/21mm preforms and dispatches within 48 hours from Chhatral, Gujarat. For other neck sizes or caps, mention the SKU in your enquiry.',
+        a: 'Our Trial Sample Box holds 5 pieces each of the 15g, 22.5g, 24g, and 26g CTC 29/21mm preforms and dispatches within 48 hours from Chhatral, Gujarat. For other neck sizes or caps, mention the SKU in your enquiry.',
       },
     ],
   },
@@ -165,7 +166,7 @@ export const SITE_COPY = {
       {
         path: '/ctc-29-21mm-preforms',
         label: 'CTC 29/21mm Preforms',
-        description: '15g, 24g, and 26g for edible oils, syrups, honey, and soy sauce.',
+        description: '15g, 22.5g, 24g, and 26g for edible oils, syrups, honey, and soy sauce.',
         cta: 'View details',
       },
       {
@@ -207,7 +208,7 @@ export const SITE_COPY = {
   },
   enquiry: {
     h1: 'Request a Quote or Trial Sample Box',
-    lead: 'Share your neck finish, weight, and delivery city for pricing, or request our CTC 29/21mm Trial Sample Box (5 pcs each of 15g, 24g, and 26g).',
+    lead: 'Share your neck finish, weight, and delivery city for pricing, or request our CTC 29/21mm Trial Sample Box (5 pcs each of 15g, 22.5g, 24g, and 26g).',
   },
 };
 
@@ -216,13 +217,13 @@ export const NECK_PAGES = {
     groupId: 'ctc-29-21',
     path: '/ctc-29-21mm-preforms',
     h1: 'CTC 29/21mm PET Preforms',
-    lead: 'Hot runner CTC 29/21mm PET preforms in 15g, 24g, and 26g for edible oils, syrups, honey, and soy sauce bottles. Dispatched from Chhatral, Kalol near Ahmedabad with 48-hour trial samples.',
-    imageAlt: 'Clear virgin CTC 29/21mm PET preforms in 15g, 24g, and 26g weights',
+    lead: 'Hot runner CTC 29/21mm PET preforms in 15g, 22.5g, 24g, and 26g for edible oils, syrups, honey, and soy sauce bottles. Dispatched from Chhatral, Kalol near Ahmedabad with 48-hour trial samples.',
+    imageAlt: 'Clear virgin CTC 29/21mm PET preforms in 15g, 22.5g, 24g, and 26g weights',
     sections: [
       {
         heading: 'Designed for Edible Oil and Viscous Liquids',
         paragraphs: [
-          'The CTC 29/21mm neck finish is built for edible oils, syrups, honey, and soy sauce. The 15g preform fits 250ml to 500ml retail bottles, the 24g preform covers standard 1000ml (1L) packs, and the 26g option adds extra wall margin for premium 1L bottles.',
+          'The CTC 29/21mm neck finish is built for edible oils, syrups, honey, and soy sauce. Our range covers 15g for 250ml to 500ml retail bottles, 22.5g for lightweight requirements (usage confirmed on request), 24g for standard 1000ml (1L) packs, and 26g for extra wall margin on premium 1L bottles.',
           'All standard CTC 29/21mm lots use 100% virgin PET on 100% hot runner moulds, eliminating runner scrap and supporting clear, consistent bottles across long runs.',
         ],
       },
@@ -236,17 +237,17 @@ export const NECK_PAGES = {
         heading: 'Gujarat Dispatch and 48-Hour Trials',
         paragraphs: [
           'Manufactured at Dharti Apollo Industrial Park in Chhatral, Kalol (Gandhinagar, near Ahmedabad), we supply edible oil and food packers across Ahmedabad, Gandhinagar, Surat, Vadodara, Rajkot, and pan-India.',
-          'Order the Trial Sample Box (5 pieces each of 15g, 24g, and 26g) to test clarity, neck fit, and blowing performance on your own line within days.',
+          'Order the Trial Sample Box (5 pieces each of 15g, 22.5g, 24g, and 26g) to test clarity, neck fit, and blowing performance on your own line within days.',
         ],
       },
     ],
     specs: [
       { label: 'Neck Finish', value: 'CTC 29/21mm' },
-      { label: 'Weights', value: '15g (250ml to 500ml), 24g (1L), 26g (1L premium)' },
+      { label: 'Weights', value: '15g (250ml to 500ml), 22.5g (on request), 24g (1L), 26g (1L premium)' },
       { label: 'Applications', value: 'Edible Oils, Syrups, Honey, Soy Sauce' },
       { label: 'Resin & Tooling', value: '100% Virgin PET, 100% Hot Runner Moulds (rPET on request)' },
       { label: 'Quality Checks', value: 'Polariscope, thickness, and routine visual checks' },
-      { label: 'Sample Box', value: '5 pcs each of 15g, 24g, 26g dispatched in 48 hours' },
+      { label: 'Sample Box', value: '5 pcs each of 15g, 22.5g, 24g, 26g dispatched in 48 hours' },
     ],
     faqs: [
       {
@@ -263,14 +264,14 @@ export const NECK_PAGES = {
       },
       {
         q: 'How do I get samples or enquire about rPET blends?',
-        a: "Our Trial Sample Box (5 pcs each of 15g, 24g, and 26g) dispatches within 48 hours from Chhatral, Gujarat. Made-to-order food-grade rPET blends can also be discussed for FY 2025-26 to 2028-29 EPR requirements.",
+        a: "Our Trial Sample Box (5 pcs each of 15g, 22.5g, 24g, and 26g) dispatches within 48 hours from Chhatral, Gujarat. Made-to-order food-grade rPET blends can also be discussed for FY 2025-26 to 2028-29 EPR requirements.",
       },
     ],
     ctaHeading: 'Test CTC 29/21mm Preforms on Your Line',
     ctaBody:
-      'Request the Trial Sample Box (5 pcs each of 15g, 24g, and 26g), dispatched within 48 hours from Chhatral, Gujarat.',
+      'Request the Trial Sample Box (5 pcs each of 15g, 22.5g, 24g, and 26g), dispatched within 48 hours from Chhatral, Gujarat.',
     whatsappText:
-      'Hello Rainbow Polypack, I would like a quote and Trial Sample Box details for CTC 29/21mm PET preforms (15g / 24g / 26g).',
+      'Hello Rainbow Polypack, I would like a quote and Trial Sample Box details for CTC 29/21mm PET preforms (15g / 22.5g / 24g / 26g).',
     relatedLinks: [
       {
         path: '/ctc-29-21mm-hdpe-caps',
@@ -339,7 +340,7 @@ export const NECK_PAGES = {
       {
         path: '/ctc-29-21mm-preforms',
         label: 'CTC 29/21mm PET Preforms',
-        note: '15g, 24g, and 26g range for edible oil and viscous liquid bottles.',
+        note: '15g, 22.5g, 24g, and 26g range for edible oil and viscous liquid bottles.',
       },
       {
         path: '/products',
@@ -492,7 +493,7 @@ export const NECK_PAGES = {
       {
         heading: 'Matched Closure for CTC 29/21mm Bottles',
         paragraphs: [
-          'Our 3.2g HDPE caps are sized to pair with our 15g, 24g, and 26g CTC 29/21mm PET preforms for edible oils, syrups, honey, and soy sauce containers.',
+          'Our 3.2g HDPE caps are sized to pair with our 15g, 22.5g, 24g, and 26g CTC 29/21mm PET preforms for edible oils, syrups, honey, and soy sauce containers.',
           'Coordinating preforms and closures through Rainbow Polypack simplifies procurement and keeps repeat order scheduling under one point of contact across Gujarat and pan-India.',
         ],
       },
@@ -506,14 +507,14 @@ export const NECK_PAGES = {
     specs: [
       { label: 'Closure Type', value: 'CTC 29/21mm HDPE Caps & Closures' },
       { label: 'Weight', value: '3.2g' },
-      { label: 'Compatibility', value: 'Fits 15g, 24g, and 26g CTC 29/21mm preforms' },
+      { label: 'Compatibility', value: 'Fits 15g, 22.5g, 24g, and 26g CTC 29/21mm preforms' },
       { label: 'Applications', value: 'Edible Oils, Syrups, Honey, Soy Sauce' },
       { label: 'Dispatch Base', value: 'Chhatral, Kalol, Gandhinagar, Gujarat - 382729' },
     ],
     faqs: [
       {
         q: 'Which preforms fit these 3.2g HDPE caps?',
-        a: 'They fit our CTC 29/21mm neck finish preforms in 15g (250ml to 500ml), 24g (1L), and 26g (1L premium).',
+        a: 'They fit our CTC 29/21mm neck finish preforms in 15g (250ml to 500ml), 22.5g (on request), 24g (1L), and 26g (1L premium).',
       },
       {
         q: 'Can I order caps together with preforms?',
@@ -533,7 +534,7 @@ export const NECK_PAGES = {
       {
         path: '/ctc-29-21mm-preforms',
         label: 'CTC 29/21mm PET Preforms',
-        note: 'Matched 15g, 24g, and 26g preforms.',
+        note: 'Matched 15g, 22.5g, 24g, and 26g preforms.',
       },
       {
         path: '/products',

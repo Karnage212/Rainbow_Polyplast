@@ -709,7 +709,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
       const videoParallax = useTransform(scrollY, [0, 1000], ['0%', '15%']);
       const [openGroupId, setOpenGroupId] = useState(null);
       const [openFaqIdx, setOpenFaqIdx] = useState(0);
-      const waKitText = encodeURIComponent("Hello Rainbow Polypack Team, I am interested in claiming the Rainbow Polypack Trial Sample Box (CTC 29/21mm set: 5 pcs each of 15g, 24g, 26g).");
+      const waKitText = encodeURIComponent("Hello Rainbow Polypack Team, I am interested in claiming the Rainbow Polypack Trial Sample Box (CTC 29/21mm set: 5 pcs each of 15g, 22.5g, 24g, 26g).");
       const waKitLink = `https://wa.me/918735817667?text=${waKitText}`;
 
       useEffect(() => {

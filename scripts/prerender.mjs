@@ -59,7 +59,7 @@ function renderFallbackHtml(route) {
       ? `<section aria-label="Product Series" style="margin-top:28px;">
           <h2 style="font-size:20px;margin:0 0 12px;">Product Series</h2>
           <ul style="line-height:1.8;padding-left:20px;margin:0;">
-            <li><a href="/ctc-29-21mm-preforms" style="color:#039544;text-decoration:underline;">CTC 29/21mm PET Preforms (15g, 24g, 26g)</a></li>
+            <li><a href="/ctc-29-21mm-preforms" style="color:#039544;text-decoration:underline;">CTC 29/21mm PET Preforms (15g, 22.5g, 24g, 26g)</a></li>
             <li><a href="/26-22-short-neck-preforms" style="color:#039544;text-decoration:underline;">26/22 Short Neck PET Preforms (6.6g, 10.2g)</a></li>
             <li><a href="/82mm-wide-mouth-preforms" style="color:#039544;text-decoration:underline;">82mm Wide-Mouth PET Preforms (60g)</a></li>
             <li><a href="/73mm-wide-mouth-preforms" style="color:#039544;text-decoration:underline;">73mm Wide-Mouth PET Preforms (26g, 29g, 34g)</a></li>
