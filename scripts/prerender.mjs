@@ -292,6 +292,7 @@ function writeImageSitemap() {
 function pruneUnusedDistAssets() {
   const distAssetsDir = path.join(distDir, 'assets');
   const keepPaths = new Set([
+    path.join(distAssetsDir, 'mobile-bg.mp4'),
     path.join(distAssetsDir, 'frames', 'preform_mould_frames_1080p_webp', 'fram00001.webp'),
   ]);
   const keepDirs = new Set([path.join(distAssetsDir, 'optimized')]);

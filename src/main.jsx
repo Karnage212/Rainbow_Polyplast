@@ -730,54 +730,39 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
         const saveData = Boolean(navigator.connection && navigator.connection.saveData);
         if (reduced || saveData) return;
 
-        let observer;
-        let idleId;
-        const startObserving = () => {
-          const el = videoSectionRef.current;
-          if (!el || !('IntersectionObserver' in window)) {
-            setShouldLoadVideo(true);
-            return;
-          }
-          observer = new IntersectionObserver(
-            (entries) => {
-              if (entries.some((entry) => entry.isIntersecting)) {
-                setShouldLoadVideo(true);
-                observer.disconnect();
-              }
-            },
-            { rootMargin: '400px 0px' }
-          );
-          observer.observe(el);
-        };
-
-        const schedule = () => {
-          if ('requestIdleCallback' in window) {
-            idleId = window.requestIdleCallback(startObserving, { timeout: 1500 });
-          } else {
-            idleId = window.setTimeout(startObserving, 150);
-          }
-        };
-
-        if (document.readyState === 'complete') {
-          schedule();
-        } else {
-          window.addEventListener('load', schedule, { once: true });
+        const el = videoSectionRef.current;
+        if (!el || !('IntersectionObserver' in window)) {
+          setShouldLoadVideo(true);
+          return;
         }
-
-        return () => {
-          window.removeEventListener('load', schedule);
-          if (observer) observer.disconnect();
-          if (idleId !== undefined) {
-            if ('cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
-            else window.clearTimeout(idleId);
-          }
-        };
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              setShouldLoadVideo(true);
+              observer.disconnect();
+            }
+          },
+          { rootMargin: '800px 0px' }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
       }, []);
 
       useEffect(() => {
-        if (shouldLoadVideo && mobileVideoRef.current) {
-          mobileVideoRef.current.play().catch(() => {});
-        }
+        if (!shouldLoadVideo) return;
+        const tryPlay = () => {
+          const v = mobileVideoRef.current;
+          if (v && v.paused) {
+            v.play().catch(() => {});
+          }
+        };
+        tryPlay();
+        window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+        window.addEventListener('click', tryPlay, { once: true, passive: true });
+        return () => {
+          window.removeEventListener('touchstart', tryPlay);
+          window.removeEventListener('click', tryPlay);
+        };
       }, [shouldLoadVideo]);
 
       return html`
@@ -815,13 +800,13 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
             >
               <video 
                 ref=${mobileVideoRef}
-                src=${shouldLoadVideo ? "/assets/optimized/mobile-bg.mp4" : undefined}
+                src=${shouldLoadVideo ? "/assets/mobile-bg.mp4" : undefined}
                 muted 
                 autoPlay 
                 loop 
                 playsInline 
                 disablePictureInPicture
-                preload="none"
+                preload=${shouldLoadVideo ? "auto" : "none"}
                 poster="/assets/frames/preform_mould_frames_1080p_webp/fram00001.webp"
                 aria-hidden="true"
                 className="w-full h-full object-cover"
