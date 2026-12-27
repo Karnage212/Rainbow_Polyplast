@@ -117,7 +117,7 @@ export const SEO_ROUTES = [
   {
     path: '/',
     pageType: 'WebPage',
-    title: 'CTC 29/21mm & Oil Preform Manufacturer Ahmedabad | Rainbow Polypack',
+    title: 'CTC 29/21mm & Oil Preforms Ahmedabad | Rainbow Polypack',
     description:
       'PET & oil bottle preform manufacturer in Chhatral near Ahmedabad, Gujarat. CTC 29/21mm (15g, 22.5g, 24g, 26g), water preforms, wide-mouth SKUs & HDPE caps.',
     canonical: `${SITE_ORIGIN}/`,
@@ -125,7 +125,7 @@ export const SEO_ROUTES = [
     changefreq: 'weekly',
     h1: 'Premium PET Preform Manufacturing',
     fallbackSummary:
-      'High-performance CTC 29/21mm oil bottle PET preforms, water bottle preforms, wide-mouth options, and HDPE oil bottle caps supplied from Chhatral, Kalol near Ahmedabad across Gujarat and India.',
+      'CTC 29/21mm oil bottle PET preforms made in Chhatral, near Ahmedabad. We also supply water preforms, wide-mouth SKUs, and matching HDPE caps across India.',
     specs: [
       'CTC 29/21mm Oil Bottle PET Preforms: 15g, 22.5g, 24g, 26g',
       'Other series: 26/22 water bottle preforms (6.6g, 10.2g), 82mm (60g), 73mm (26g, 29g, 34g), and 3.2g CTC 29/21mm HDPE oil bottle caps',
@@ -165,7 +165,7 @@ export const SEO_ROUTES = [
   {
     path: '/ctc-29-21mm-preforms',
     pageType: 'WebPage',
-    title: 'CTC 29/21mm Oil Bottle PET Preforms (15g to 26g) | Rainbow Polypack',
+    title: 'CTC 29/21mm Oil Bottle PET Preforms | Rainbow Polypack',
     description:
       '15g, 22.5g, 24g & 26g CTC 29/21mm oil bottle PET preforms for 500ml & 1L edible oil, syrup, honey & soy sauce bottles. Gujarat supply, 48-hr samples.',
     canonical: `${SITE_ORIGIN}/ctc-29-21mm-preforms`,
@@ -383,7 +383,7 @@ export const SEO_ROUTES = [
   {
     path: '/26-22-short-neck-preforms',
     pageType: 'WebPage',
-    title: '26/22 Short Neck Water Bottle PET Preforms | Rainbow Polypack',
+    title: '26/22 Short Neck Water Preforms | Rainbow Polypack',
     description:
       'Lightweight 6.6g & 10.2g 26/22 short neck water bottle PET preforms for 150ml to 500ml drinking water bottles, supplied across Gujarat and India.',
     canonical: `${SITE_ORIGIN}/26-22-short-neck-preforms`,
@@ -488,7 +488,7 @@ export const SEO_ROUTES = [
   {
     path: '/73mm-wide-mouth-preforms',
     pageType: 'WebPage',
-    title: '73mm Wide-Mouth PET Preforms (26g, 29g, 34g) | Rainbow Polypack',
+    title: '73mm Wide-Mouth PET Preforms | Rainbow Polypack',
     description:
       '73mm wide-mouth PET preforms in 26g, 29g & 34g supplied from Gujarat across India. Request bulk quotes and container fitment review.',
     canonical: `${SITE_ORIGIN}/73mm-wide-mouth-preforms`,
@@ -659,7 +659,7 @@ export const SEO_ROUTES = [
   {
     path: '/edible-oil-pet-preforms',
     pageType: 'WebPage',
-    title: 'Edible & Cooking Oil Bottle PET Preforms Guide | Rainbow Polypack',
+    title: 'Edible Oil Bottle PET Preforms Guide | Rainbow Polypack',
     description:
       'Choose 15g, 22.5g, 24g or 26g CTC 29/21mm oil bottle PET preforms for 250ml, 500ml & 1L cooking oil bottles with matched 3.2g HDPE caps in Gujarat.',
     canonical: `${SITE_ORIGIN}/edible-oil-pet-preforms`,
@@ -713,7 +713,7 @@ export const SEO_ROUTES = [
   {
     path: '/rpet-preforms-india',
     pageType: 'WebPage',
-    title: 'rPET Preforms & India EPR Guide (FY25 to FY29) | Rainbow Polypack',
+    title: 'rPET Preforms & India EPR Guide | Rainbow Polypack',
     description:
       'Guide to recycled PET (rPET) preforms, virgin vs rPET blends & India FY 2025-26 to 2028-29 EPR planning for Gujarat and pan-India packaging buyers.',
     canonical: `${SITE_ORIGIN}/rpet-preforms-india`,
@@ -868,6 +868,7 @@ export function buildGraphForRoute(route) {
       'PET preform manufacturer in Chhatral, Kalol, Gandhinagar near Ahmedabad, Gujarat, offering CTC 29/21mm preforms and packaging closures.',
     telephone: COMPANY_INFO.telephone,
     email: COMPANY_INFO.email,
+    hasMap: 'https://share.google/04f4z2t1hMWEV6C8B',
     address: {
       '@type': 'PostalAddress',
       streetAddress: COMPANY_INFO.factory.streetAddress,
@@ -1060,21 +1061,6 @@ export function buildGraphForRoute(route) {
         position: idx + 1,
         name: item.productSchema.name,
         url: item.canonical,
-      })),
-    });
-  }
-
-  if (route.faqs && route.faqs.length > 0) {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${route.canonical}#faq`,
-      mainEntity: route.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
       })),
     });
   }

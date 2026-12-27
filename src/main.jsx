@@ -393,6 +393,12 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                       <span className="group-hover:text-white transition-colors">+91 87358 17667</span>
                     </a>
                   </li>
+                  <li className="flex items-center group cursor-pointer">
+                    <a href="https://share.google/04f4z2t1hMWEV6C8B" target="_blank" rel="noopener noreferrer" className="flex items-center group cursor-pointer text-slate-300 text-sm" aria-label="Rainbow Polypack on Google Business Profile">
+                      <svg className="w-5 h-5 mr-3 text-brand-green shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                      <span className="group-hover:text-white transition-colors">View on Google Business</span>
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -2133,6 +2139,7 @@ ${message}`);
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 mb-6 tracking-tight">${SITE_COPY.manufacturing.h1}</h1>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Last updated: December 26, 2026 | Reviewed by Rainbow Polypack Technical Team</p>
               <p className="text-slate-600 text-lg md:text-xl max-w-2xl mx-auto">${SITE_COPY.manufacturing.lead}</p>
             </div>
 
@@ -2206,7 +2213,8 @@ ${message}`);
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
               <div className="lg:col-span-7">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-black tracking-tight leading-[1.12] mb-5">${guide.h1}</h1>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-black tracking-tight leading-[1.12] mb-4">${guide.h1}</h1>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Last updated: December 26, 2026 | Reviewed by Rainbow Polypack Technical Team</p>
                 <p className="text-base md:text-lg text-slate-700 leading-relaxed font-medium mb-7">${guide.lead}</p>
                 <div className="flex flex-wrap gap-3">
                   <${Link} to="/enquiry" className="px-7 py-3.5 bg-brand-green text-white rounded-lg font-bold text-sm hover:bg-brand-black transition-colors shadow-lg shadow-brand-green/20">Request a Quote<//>

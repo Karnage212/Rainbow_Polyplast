@@ -124,7 +124,7 @@ export const SITE_COPY = {
   home: {
     h1Line1: 'Premium PET Preform',
     h1Line2: 'Manufacturing',
-    lead: 'High-performance CTC 29/21mm oil bottle PET preforms, water bottle preforms, and matching HDPE caps supplied from Chhatral, Kalol near Ahmedabad across Gujarat and India.',
+    lead: 'CTC 29/21mm oil bottle PET preforms made in Chhatral, near Ahmedabad. We also supply water preforms, wide-mouth SKUs, and matching HDPE caps across India.',
     gujaratSection: {
       heading: 'Supplying Ahmedabad, Gujarat and Pan-India',
       paragraphs: [
