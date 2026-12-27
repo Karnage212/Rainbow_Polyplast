@@ -1898,6 +1898,28 @@ ${message}`);
                 `}
               </div>
             <//>
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+              <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-brand-green mb-2">Head Office (Ahmedabad)</h2>
+                <p className="text-sm text-slate-700 font-medium leading-relaxed mb-3">
+                  A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev, Ahmedabad-380054, Gujarat
+                </p>
+                <a href="https://maps.google.com/?q=Salister+Bodakdev+Ahmedabad" target="_blank" rel="noopener noreferrer" className="text-xs font-extrabold uppercase tracking-wider text-brand-black hover:text-brand-green transition-colors">Open in Google Maps</a>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-brand-green mb-2">Manufacturing Unit (Chhatral, Gandhinagar)</h2>
+                <p className="text-sm text-slate-700 font-medium leading-relaxed mb-3">
+                  Plot No. B-1/1, Dharti Apollo Industrial Park, Chhatral, Gandhinagar, Gujarat - 382729
+                </p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Dharti+Apollo+Industrial+Park+Chhatral+Kalol+Gandhinagar+Gujarat+382729" target="_blank" rel="noopener noreferrer" className="text-xs font-extrabold uppercase tracking-wider text-brand-black hover:text-brand-green transition-colors">Open in Google Maps</a>
+              </div>
+            </div>
+            <div className="mt-6 text-center text-sm font-medium text-slate-600 flex flex-wrap justify-center gap-x-5 gap-y-2">
+              <a href="tel:+918735817667" className="hover:text-brand-green transition-colors font-bold text-slate-800">+91 87358 17667</a>
+              <a href="mailto:info@rainbowpolypack.com" className="hover:text-brand-green transition-colors font-bold text-slate-800">info@rainbowpolypack.com</a>
+              <a href="https://share.google/04f4z2t1hMWEV6C8B" target="_blank" rel="noopener noreferrer" className="hover:text-brand-green transition-colors font-bold text-brand-green">Google Business Profile</a>
+            </div>
           <//>
         </div>
       `;

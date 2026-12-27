@@ -117,9 +117,9 @@ export const SEO_ROUTES = [
   {
     path: '/',
     pageType: 'WebPage',
-    title: 'CTC 29/21mm & Oil Preforms Ahmedabad | Rainbow Polypack',
+    title: 'PET Preform Manufacturer Ahmedabad | Rainbow Polypack',
     description:
-      'PET & oil bottle preform manufacturer in Chhatral near Ahmedabad, Gujarat. CTC 29/21mm (15g, 22.5g, 24g, 26g), water preforms, wide-mouth SKUs & HDPE caps.',
+      'PET preform manufacturer in Ahmedabad & Chhatral, Gujarat. CTC 29/21mm oil bottle preforms (15g, 22.5g, 24g, 26g), water preforms & HDPE caps.',
     canonical: `${SITE_ORIGIN}/`,
     priority: '1.0',
     changefreq: 'weekly',
@@ -288,7 +288,7 @@ export const SEO_ROUTES = [
     changefreq: 'monthly',
     h1: '35+ Years of Rainbow Group Heritage in Polymer Packaging',
     fallbackSummary:
-      "Rainbow Polypack builds on the Rainbow Group's 35+ year heritage across spice and commodity exports, confectionery manufacturing, and polymer packaging. Operating from Dharti Apollo Industrial Park, Chhatral, Kalol, Gandhinagar, Gujarat - 382729 with our head office in Bodakdev, Ahmedabad.",
+      "Rainbow Polypack builds on the Rainbow Group's 35+ year heritage across spice and commodity exports, confectionery manufacturing, and polymer packaging. Operating from Plot No. B-1/1, Dharti Apollo Industrial Park, Chhatral, Gandhinagar, Gujarat - 382729 with our head office in Bodakdev, Ahmedabad.",
     specs: [
       'Head Office: A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev, Ahmedabad-380054, Gujarat',
       'Factory: Plot No. B-1/1, Dharti Apollo Industrial Park, Chhatral, Gandhinagar, Gujarat - 382729',
@@ -895,7 +895,11 @@ export function buildGraphForRoute(route) {
       { '@type': 'City', name: 'Kalol' },
       { '@type': 'City', name: 'Gandhinagar' },
       { '@type': 'City', name: 'Santej' },
+      { '@type': 'City', name: 'Rakanpur' },
+      { '@type': 'City', name: 'Changodar' },
       { '@type': 'City', name: 'Sanand' },
+      { '@type': 'City', name: 'Odhav' },
+      { '@type': 'City', name: 'Naroda' },
       { '@type': 'City', name: 'Mehsana' },
       { '@type': 'City', name: 'Kadi' },
       { '@type': 'City', name: 'Palanpur' },

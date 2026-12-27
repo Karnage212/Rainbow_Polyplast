@@ -128,7 +128,7 @@ export const SITE_COPY = {
     gujaratSection: {
       heading: 'Supplying Ahmedabad, Gujarat and Pan-India',
       paragraphs: [
-        'With our manufacturing unit in Dharti Apollo Industrial Park, Chhatral, Gandhinagar (near Kalol and Ahmedabad) and head office in Bodakdev, Ahmedabad, we supply bottling lines across Ahmedabad, Gandhinagar, Sanand, Mehsana, Kadi, Surat, Vadodara, Rajkot, and nationwide.',
+        'With our head office in Bodakdev, Ahmedabad and manufacturing unit at Dharti Apollo Industrial Park, Chhatral, Gandhinagar, we support bottling lines across Ahmedabad industrial belts including Santej, Rakanpur, Changodar, Sanand, Naroda, and Odhav, as well as Kalol, Kadi, Mehsana, Surat, Vadodara, Rajkot, and nationwide.',
         'Our core CTC 29/21mm oil bottle preform range covers 15g, 22.5g, 24g, and 26g weights with matching 3.2g HDPE oil bottle caps, alongside 26/22 short neck water bottle preforms and 73mm and 82mm wide-mouth options.',
       ],
       links: [
@@ -563,7 +563,7 @@ export const NECK_PAGES = {
       { label: 'Weight', value: '3.2g' },
       { label: 'Compatibility', value: 'Fits 15g, 22.5g, 24g, and 26g CTC 29/21mm preforms' },
       { label: 'Applications', value: 'Edible Oils, Syrups, Honey, Soy Sauce' },
-      { label: 'Dispatch Base', value: 'Chhatral, Kalol, Gandhinagar, Gujarat - 382729' },
+      { label: 'Dispatch Base', value: 'Chhatral, Gandhinagar, Gujarat - 382729' },
     ],
     faqs: [
       {
