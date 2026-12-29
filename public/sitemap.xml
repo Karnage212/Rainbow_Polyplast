@@ -149,4 +149,14 @@
       <image:title>Clear PET preform showing neck finish, wall profile, and base geometry</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.rainbowpolypack.com/pet-preform-blow-molding-troubleshooting</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.rainbowpolypack.com/assets/optimized/pet-preform-hero.webp</image:loc>
+      <image:title>PET preform diagnostic reference for two-stage reheat stretch blow molding</image:title>
+    </image:image>
+  </url>
 </urlset>

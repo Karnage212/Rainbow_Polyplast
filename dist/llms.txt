@@ -32,6 +32,7 @@
 - [Edible & Cooking Oil Bottle PET Preforms Guide](https://www.rainbowpolypack.com/edible-oil-pet-preforms): Weight and bottle size reference table for 15g, 22.5g, 24g, and 26g CTC 29/21mm oil bottle preforms paired with 3.2g HDPE caps.
 - [rPET Preforms & India EPR Guide](https://www.rainbowpolypack.com/rpet-preforms-india): Virgin PET vs. made-to-order food-grade rPET blends and FY 2025-26 to 2028-29 EPR planning overview.
 - [PET Preform Weight & Neck Size Guide](https://www.rainbowpolypack.com/pet-preform-weight-guide): How to read neck codes (29/21mm, 26/22), ISBM blowing overview, and 5-point line trial checklist.
+- [PET Preform Blow Molding Troubleshooting Guide](https://www.rainbowpolypack.com/pet-preform-blow-molding-troubleshooting): 15-defect shop-floor diagnostic chart for two-stage RSBM lines with search, category filters, and printable A4 PDF layout.
 
 ## Quality & Dispatch
 

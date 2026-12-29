@@ -10,6 +10,10 @@ import {
 } from '../src/data/seoRoutes.js';
 import { NECK_PAGES, PRODUCT_GROUPS, SITE_COPY } from '../src/data/content.js';
 import { GUIDE_PAGES } from '../src/data/guides.js';
+import {
+  TROUBLESHOOTING_CONTENT,
+  TROUBLESHOOTING_ROUTE,
+} from '../src/data/troubleshooting.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -25,6 +29,7 @@ const GUIDE_NAV_LINKS = [
   { label: 'Edible Oil Preforms Guide', path: '/edible-oil-pet-preforms' },
   { label: 'rPET & EPR Guide', path: '/rpet-preforms-india' },
   { label: 'Preform Weight & Neck Guide', path: '/pet-preform-weight-guide' },
+  { label: 'Troubleshooting', path: TROUBLESHOOTING_ROUTE },
 ];
 
 function escapeHtml(value) {
@@ -167,6 +172,27 @@ function renderRouteBodyHtml(route) {
       </section>
       ${renderFaqsHtml(guide.faqs)}
       ${renderRelatedLinksHtml(guide.relatedLinks)}`;
+  }
+
+  if (route.path === TROUBLESHOOTING_ROUTE) {
+    const tc = TROUBLESHOOTING_CONTENT;
+    const rows = tc.defects.map((d) => [
+      d.number,
+      `${d.defect} (${d.category})`,
+      d.rootCauses,
+      d.correctiveActions,
+      d.qualityCheck,
+    ]);
+    return `<p style="font-size:16px;line-height:1.65;margin:0 0 12px;color:#334155;">${escapeHtml(tc.subtitle)}</p>
+      <p style="font-size:15px;line-height:1.65;margin:0 0 18px;color:#1e293b;">${escapeHtml(tc.summary)}</p>
+      <section style="margin-top:20px;">
+        <h2 style="font-size:20px;margin:0 0 10px;">Common blowing defects and fixes</h2>
+        ${renderTable(
+          ['#', 'Defect', 'Why it happens', 'How to fix it', 'Preform check'],
+          rows,
+        )}
+      </section>
+      ${renderFaqsHtml(tc.faqs, 'Common questions')}`;
   }
 
   if (route.path === '/') {
@@ -554,7 +580,11 @@ function writeImageSitemap() {
       )
       .join('');
     const lastmod =
-      route.path === '/privacy' || route.path === '/terms' ? '2026-12-21' : lastmodDefault;
+      route.path === TROUBLESHOOTING_ROUTE
+        ? '2026-12-29'
+        : route.path === '/privacy' || route.path === '/terms'
+          ? '2026-12-21'
+          : lastmodDefault;
     return `  <url>\n    <loc>${escapeHtml(route.canonical)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>${imageXml}\n  </url>`;
   }).join('\n');
 

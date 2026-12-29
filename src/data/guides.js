@@ -69,6 +69,7 @@ export const GUIDE_PAGES = {
       { path: '/ctc-29-21mm-hdpe-caps', label: 'CTC 29/21mm HDPE Caps (3.2g)', note: 'Matching oil bottle closures for CTC 29/21mm.' },
       { path: '/pet-preform-weight-guide', label: 'PET Preform Weight Guide', note: 'Compare every neck finish and weight across our range.' },
       { path: '/rpet-preforms-india', label: 'rPET & EPR Guide', note: 'Plan made-to-order food-grade rPET blends for EPR rules.' },
+      { path: '/pet-preform-blow-molding-troubleshooting', label: 'Blow Molding Troubleshooting', note: '15-defect shop-floor diagnostic chart for RSBM lines.' },
     ],
   },
   'rpet-preforms-india': {
@@ -135,6 +136,7 @@ export const GUIDE_PAGES = {
       { path: '/ctc-29-21mm-preforms', label: 'CTC 29/21mm Preforms', note: 'Flagship oil bottle preforms available in virgin PET.' },
       { path: '/manufacturing', label: 'Manufacturing & Quality', note: 'Overview of hot runner moulding and checks.' },
       { path: '/enquiry', label: 'Request a Quote', note: 'Share your rPET target percentage and volume.' },
+      { path: '/pet-preform-blow-molding-troubleshooting', label: 'Blow Molding Troubleshooting', note: '15-defect shop-floor diagnostic chart for RSBM lines.' },
     ],
   },
   'pet-preform-weight-guide': {
@@ -203,6 +205,7 @@ export const GUIDE_PAGES = {
       { path: '/edible-oil-pet-preforms', label: 'Edible Oil Preforms Guide', note: '15g to 26g CTC 29/21mm selection for oil bottles.' },
       { path: '/26-22-short-neck-preforms', label: '26/22 Short Neck Preforms', note: '6.6g and 10.2g drinking water bottle preforms.' },
       { path: '/ctc-29-21mm-preforms', label: 'CTC 29/21mm Preforms', note: 'Specs, gallery, and 48-hour sample box.' },
+      { path: '/pet-preform-blow-molding-troubleshooting', label: 'Blow Molding Troubleshooting', note: '15-defect shop-floor diagnostic chart for RSBM lines.' },
     ],
   },
 };

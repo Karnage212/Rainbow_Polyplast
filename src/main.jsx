@@ -6,7 +6,12 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
     import htm from 'htm';
     import { PRODUCT_GROUPS, SITE_COPY, NECK_PAGES } from './data/content.js';
     import { GUIDE_PAGES } from './data/guides.js';
-    import { SEO_ROUTES_BY_PATH, buildGraphForRoute } from './data/seoRoutes.js';
+    import {
+      TROUBLESHOOTING_CATEGORIES,
+      TROUBLESHOOTING_CONTENT,
+      TROUBLESHOOTING_ROUTE,
+    } from './data/troubleshooting.js';
+    import { COMPANY_INFO, SEO_ROUTES_BY_PATH, buildGraphForRoute } from './data/seoRoutes.js';
     const html = htm.bind(React.createElement);
 
     function updateSEO(path) {
@@ -358,6 +363,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                   <li><${Link} to="/edible-oil-pet-preforms" className="hover:text-brand-green transition-colors">Edible Oil Preforms Guide<//></li>
                   <li><${Link} to="/rpet-preforms-india" className="hover:text-brand-green transition-colors">rPET & EPR Guide<//></li>
                   <li><${Link} to="/pet-preform-weight-guide" className="hover:text-brand-green transition-colors">Preform Weight & Neck Guide<//></li>
+                  <li><${Link} to=${TROUBLESHOOTING_ROUTE} className="hover:text-brand-green transition-colors">Troubleshooting<//></li>
                 </ul>
               </div>
               <div className="md:col-span-3">
@@ -402,89 +408,132 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                 </ul>
               </div>
             </div>
-            <div className="border-t border-brand-black mt-16 pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-slate-300">
-              <p>© ${new Date().getFullYear()} Rainbow Polypack. All rights reserved.</p>
-              <div className="flex space-x-6 mt-4 md:mt-0">
-                <${Link} to="/privacy" className="hover:text-white transition-colors cursor-pointer">${t("privacy_policy")}<//>
-                <${Link} to="/terms" className="hover:text-white transition-colors cursor-pointer">${t("terms_service")}<//>
+            <div className="mt-16">
+              <div className="h-px w-full brand-hairline opacity-45" aria-hidden="true"></div>
+              <div className="pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-slate-300">
+                <p>© ${new Date().getFullYear()} Rainbow Polypack. All rights reserved.</p>
+                <div className="flex space-x-6 mt-4 md:mt-0">
+                  <${Link} to="/privacy" className="hover:text-white transition-colors cursor-pointer">${t("privacy_policy")}<//>
+                  <${Link} to="/terms" className="hover:text-white transition-colors cursor-pointer">${t("terms_service")}<//>
+                </div>
               </div>
             </div>
           </div>
         </footer>
       `;
     }
+    function ScrollProgressBar() {
+      const { scrollYProgress } = useScroll();
+      const scaleX = useSpring(scrollYProgress, {
+        stiffness: 280,
+        damping: 36,
+        restDelta: 0.001,
+      });
+      return html`
+        <${motion.div}
+          aria-hidden="true"
+          className="no-print pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] origin-left brand-hairline will-change-transform"
+          style=${{ scaleX }}
+        />
+      `;
+    }
+
     function CustomCursor() {
       const [isVisible, setIsVisible] = useState(false);
       const [isHovering, setIsHovering] = useState(false);
+      const [isPressed, setIsPressed] = useState(false);
+      const isVisibleRef = useRef(false);
+      const isHoveringRef = useRef(false);
       const cursorX = useMotionValue(-100);
       const cursorY = useMotionValue(-100);
-      const rafRef = useRef(null);
-      
+      const ringX = useSpring(cursorX, { stiffness: 420, damping: 32, mass: 0.4 });
+      const ringY = useSpring(cursorY, { stiffness: 420, damping: 32, mass: 0.4 });
+
       useEffect(() => {
         const isDesktopFinePointer = () =>
           window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches;
 
         const moveCursor = (e) => {
           if (!isDesktopFinePointer()) {
-            setIsVisible(false);
+            if (isVisibleRef.current) {
+              isVisibleRef.current = false;
+              setIsVisible(false);
+            }
             return;
           }
-          if (rafRef.current) cancelAnimationFrame(rafRef.current);
-          rafRef.current = requestAnimationFrame(() => {
-            cursorX.set(e.clientX);
-            cursorY.set(e.clientY);
+          cursorX.set(e.clientX);
+          cursorY.set(e.clientY);
+          if (!isVisibleRef.current) {
+            isVisibleRef.current = true;
             setIsVisible(true);
-          });
-          setIsHovering(!!e.target?.closest?.('a, button, select, input, .cursor-pointer'));
+          }
+          const hovering = Boolean(e.target?.closest?.('a, button, select, input, textarea, [role="tab"], .cursor-pointer'));
+          if (hovering !== isHoveringRef.current) {
+            isHoveringRef.current = hovering;
+            setIsHovering(hovering);
+          }
         };
-        const handleMouseLeave = () => setIsVisible(false);
+        const handleDown = () => setIsPressed(true);
+        const handleUp = () => setIsPressed(false);
+        const handleMouseLeave = () => {
+          isVisibleRef.current = false;
+          setIsVisible(false);
+          setIsPressed(false);
+        };
         const handleMouseEnter = () => {
-          if (isDesktopFinePointer()) setIsVisible(true);
+          if (isDesktopFinePointer()) {
+            isVisibleRef.current = true;
+            setIsVisible(true);
+          }
         };
         const handleResize = () => {
           if (!isDesktopFinePointer()) {
+            isVisibleRef.current = false;
+            isHoveringRef.current = false;
             setIsVisible(false);
             setIsHovering(false);
+            setIsPressed(false);
           }
         };
         window.addEventListener('pointermove', moveCursor, { passive: true });
+        window.addEventListener('pointerdown', handleDown, { passive: true });
+        window.addEventListener('pointerup', handleUp, { passive: true });
         window.addEventListener('resize', handleResize);
         window.addEventListener('blur', handleMouseLeave);
         document.documentElement.addEventListener('mouseleave', handleMouseLeave);
         document.documentElement.addEventListener('mouseenter', handleMouseEnter);
         return () => {
           window.removeEventListener('pointermove', moveCursor);
+          window.removeEventListener('pointerdown', handleDown);
+          window.removeEventListener('pointerup', handleUp);
           window.removeEventListener('resize', handleResize);
           window.removeEventListener('blur', handleMouseLeave);
           document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
           document.documentElement.removeEventListener('mouseenter', handleMouseEnter);
-          if (rafRef.current) cancelAnimationFrame(rafRef.current);
         };
       }, []);
-      
+
+      const ringScale = isPressed ? 0.85 : (isHovering ? 1.45 : 1);
+
       return html`
-        <div className="hidden lg:block pointer-events-none z-[100] fixed inset-0">
+        <div className="no-print hidden lg:block pointer-events-none z-[100] fixed inset-0">
           <${motion.div}
-            className="w-2 h-2 bg-white rounded-full fixed top-0 left-0 -ml-1 -mt-1 shadow-[0_0_10px_rgba(255,255,255,0.8)] will-change-transform"
-            style=${{
-              x: cursorX,
-              y: cursorY,
-              opacity: isVisible ? 1 : 0
-            }}
-          />
-          <${motion.div}
-            className="w-8 h-8 border rounded-full fixed top-0 left-0 -ml-4 -mt-4 will-change-transform"
+            className="w-2 h-2 bg-white mix-blend-difference rounded-full fixed top-0 left-0 -ml-1 -mt-1 will-change-transform"
             style=${{
               x: cursorX,
               y: cursorY,
               opacity: isVisible ? 1 : 0,
-              boxShadow: isVisible ? '2px 2px 10px rgba(255, 0, 128, 0.4), -2px -2px 10px rgba(0, 255, 255, 0.4), 2px -2px 10px rgba(255, 255, 0, 0.4), -2px 2px 10px rgba(0, 255, 0, 0.4)' : 'none'
             }}
-            animate=${{
-              scale: isHovering ? 1.5 : 1,
-              borderColor: isHovering ? '#039544' : 'rgba(255, 255, 255, 0.4)'
+          />
+          <${motion.div}
+            className="w-8 h-8 cursor-brand-ring fixed top-0 left-0 -ml-4 -mt-4 will-change-transform"
+            style=${{
+              x: ringX,
+              y: ringY,
+              opacity: isVisible ? (isHovering ? 0.95 : 0.72) : 0,
             }}
-            transition=${{ duration: 0.15, ease: "easeOut" }}
+            animate=${{ scale: ringScale }}
+            transition=${{ type: 'spring', stiffness: 460, damping: 30, mass: 0.35 }}
           />
         </div>
       `;
@@ -545,26 +594,27 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
         { path: '/about', label: t("nav_about") },
         { path: '/products', label: "Products" },
         { path: '/sustainability', label: "Sustainability" },
-        { path: '/manufacturing', label: "Manufacturing" }
+        { path: '/manufacturing', label: "Manufacturing" },
+        { path: TROUBLESHOOTING_ROUTE, label: "Troubleshooting" }
       ];
 
       const isProductActive = location.pathname === '/products' || productGroups.some(g => g.path === location.pathname);
 
       return html`
         <header className=${`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-sm shadow-md border-b border-slate-200 py-2' : 'bg-white/90 py-3'}`}>
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between min-h-[3.5rem] md:min-h-[4.25rem]">
+          <div className="max-w-7xl mx-auto px-6 lg:px-6 xl:px-8 flex items-center justify-between min-h-[3.5rem] md:min-h-[4.25rem] gap-4">
             <${Link}
               to="/"
               onClick=${() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Rainbow Polypack Home"
               className="cursor-pointer transition-transform duration-300 hover:scale-[1.02] shrink-0"
             >
-              <img src="/assets/optimized/logo-full.webp" width="1000" height="279" className=${`hidden md:block w-auto object-contain transition-all duration-300 ${scrolled ? 'h-9' : 'h-12'}`} alt="Rainbow Polypack Logo" onError=${(e) => { e.target.onerror = null; e.target.style.display = 'none'; }} />
+              <img src="/assets/optimized/logo-full.webp" width="1000" height="279" className=${`hidden md:block w-auto object-contain transition-all duration-300 ${scrolled ? 'h-9' : 'h-10 xl:h-12'}`} alt="Rainbow Polypack Logo" onError=${(e) => { e.target.onerror = null; e.target.style.display = 'none'; }} />
               <img src="/assets/optimized/icon-rp-256.webp" width="256" height="162" className=${`block md:hidden w-auto object-contain transition-all duration-300 ${scrolled ? 'h-9' : 'h-11'}`} alt="Rainbow Polypack Logo" onError=${(e) => { e.target.onerror = null; e.target.style.display = 'none'; }} />
             <//>
 
             <!-- Desktop Inline Links -->
-            <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
+            <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0">
               ${links.map(link => {
                 const isActive = link.path === '/products'
                   ? isProductActive
@@ -574,7 +624,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                     <div
                       key=${link.path}
                       ref=${productsMenuRef}
-                      className="relative py-2"
+                      className="relative py-2 shrink-0"
                       onMouseEnter=${() => setProductsOpen(true)}
                       onMouseLeave=${() => setProductsOpen(false)}
                       onBlur=${(e) => {
@@ -588,7 +638,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                         onClick=${closeProductsMenu}
                         aria-haspopup="menu"
                         aria-expanded=${productsOpen}
-                        className=${`relative inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wider transition-colors ${isActive ? 'text-brand-green' : 'text-slate-800 hover:text-slate-900'}`}
+                        className=${`relative inline-flex items-center gap-1 text-xs xl:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${isActive ? 'text-brand-green' : 'text-slate-800 hover:text-slate-900'}`}
                       >
                         ${link.label}
                         <svg className=${`w-3.5 h-3.5 opacity-70 transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`} aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7"></path></svg>
@@ -617,7 +667,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                   key=${link.path}
                   to=${link.path}
                   onClick=${() => { setProductsOpen(false); window.scrollTo(0, 0); }}
-                  className=${`group relative text-sm font-bold uppercase tracking-wider transition-colors ${isActive ? 'text-brand-green' : 'text-slate-800 hover:text-slate-900'}`}
+                  className=${`group relative text-xs xl:text-sm font-bold uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors ${isActive ? 'text-brand-green' : 'text-slate-800 hover:text-slate-900'}`}
                 >
                   ${link.label}
                   <div className=${`absolute -bottom-1 left-0 h-0.5 rounded-full transition-all duration-300 ${isActive ? 'w-full bg-brand-green' : 'w-0 group-hover:w-full bg-gradient-to-r from-[#49326B] via-[#039544] to-[#fef111]'}`}></div>
@@ -626,7 +676,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
               <${Link} 
                 to="/enquiry" 
                 onClick=${() => { setProductsOpen(false); window.scrollTo(0, 0); }}
-                className="bg-brand-green text-white rounded-lg px-6 py-2.5 font-bold text-sm tracking-wider uppercase hover:bg-white hover:text-brand-green transition-all shadow-lg shadow-brand-green/30 border border-transparent hover:border-brand-green shrink-0"
+                className="bg-brand-green text-white rounded-lg px-4 xl:px-6 py-2 xl:py-2.5 font-bold text-xs xl:text-sm tracking-wider uppercase whitespace-nowrap hover:bg-white hover:text-brand-green transition-all shadow-lg shadow-brand-green/30 border border-transparent hover:border-brand-green shrink-0"
               >
                 ${t("nav_enquiry")}
               <//>
@@ -654,6 +704,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
               </button>
             </div>
           </div>
+          <${ScrollProgressBar} />
         </header>
 
         <!-- Mobile Open Menu Dropdown -->
@@ -2093,8 +2144,6 @@ ${message}`);
     }
 
     function ManufacturingPage() {
-      const { scrollYProgress } = useScroll();
-
       useEffect(() => {
         window.scrollTo(0, 0);
         updateSEO("/manufacturing");
@@ -2154,10 +2203,6 @@ ${message}`);
 
       return html`
         <div className="bg-slate-50 w-full min-h-screen pt-32 pb-24 md:pt-40 font-sans">
-          <${motion.div} 
-            style=${{ scaleX: scrollYProgress }} 
-            className="fixed top-0 left-0 right-0 h-1.5 z-[100] origin-left bg-gradient-to-r from-[#49326B] via-[#039544] to-[#fef111]"
-          ><//>
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 mb-6 tracking-tight">${SITE_COPY.manufacturing.h1}</h1>
@@ -2318,6 +2363,305 @@ ${message}`);
       `;
     }
 
+    function TroubleshootingPage() {
+      const tc = TROUBLESHOOTING_CONTENT;
+      const [query, setQuery] = useState('');
+      const [activeCategory, setActiveCategory] = useState('All');
+
+      useEffect(() => {
+        window.scrollTo(0, 0);
+        updateSEO(TROUBLESHOOTING_ROUTE);
+      }, []);
+
+      const normalizedQuery = query.trim().toLowerCase();
+
+      const searchMatchedDefects = useMemo(() => {
+        if (!normalizedQuery) return tc.defects;
+        return tc.defects.filter((d) =>
+          `${d.number} ${d.defect} ${d.category} ${d.rootCauses} ${d.correctiveActions} ${d.qualityCheck}`
+            .toLowerCase()
+            .includes(normalizedQuery),
+        );
+      }, [normalizedQuery]);
+
+      const categoryCounts = useMemo(() => {
+        const counts = { All: searchMatchedDefects.length };
+        for (const cat of TROUBLESHOOTING_CATEGORIES) {
+          if (cat !== 'All') counts[cat] = 0;
+        }
+        for (const d of searchMatchedDefects) {
+          counts[d.category] = (counts[d.category] || 0) + 1;
+        }
+        return counts;
+      }, [searchMatchedDefects]);
+
+      const filteredDefects = useMemo(() => {
+        if (activeCategory === 'All') return searchMatchedDefects;
+        return searchMatchedDefects.filter((d) => d.category === activeCategory);
+      }, [searchMatchedDefects, activeCategory]);
+
+      const categoryDotColor = (category) => {
+        if (category === 'Wall & Clarity') return '#039544';
+        if (category === 'Base & Gate') return '#D4A800';
+        if (category === 'Neck & Shoulder') return '#49326B';
+        return '#E5332E';
+      };
+
+      return html`
+        <div className="troubleshooting-print-shell pt-28 pb-24 md:pt-36 bg-white min-h-screen overflow-x-clip">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+            <!-- Print-Only Header (A4 Shop-Floor PDF) -->
+            <div className="print-only pb-3 mb-4">
+              <div className="brand-hairline" style=${{ height: '3px', width: '100%', marginBottom: '10px' }}></div>
+              <div style=${{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', paddingBottom: '10px', borderBottom: '1.5px solid #0B0B0C' }}>
+                <div style=${{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <img src="/assets/optimized/logo-full.webp" alt="Rainbow Polypack" width="1000" height="279" loading="eager" decoding="sync" style=${{ height: '34px', width: 'auto', display: 'block' }} />
+                  <div style=${{ borderLeft: '1px solid #cbd5e1', paddingLeft: '12px' }}>
+                    <h2 style=${{ fontSize: '13pt', fontWeight: 800, margin: 0, color: '#0B0B0C' }}>${tc.h1}</h2>
+                    <p style=${{ fontSize: '8pt', margin: '2px 0 0', color: '#475569' }}>${tc.subtitle}</p>
+                  </div>
+                </div>
+                <div style=${{ fontSize: '7.5pt', lineHeight: 1.45, textAlign: 'right', color: '#1e293b', maxWidth: '330px' }}>
+                  <div><strong>Factory:</strong> ${COMPANY_INFO.factory.full}</div>
+                  <div><strong>Head Office:</strong> ${COMPANY_INFO.headOffice.full}</div>
+                  <div><strong>Phone:</strong> ${COMPANY_INFO.telephone} | <strong>Email:</strong> ${COMPANY_INFO.email}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen View -->
+            <div className="no-print">
+              <nav aria-label="Breadcrumb" className="text-xs text-slate-500 mb-5 flex items-center gap-2 font-medium">
+                <${Link} to="/" className="hover:text-brand-black transition-colors">Home<//>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page" className="text-slate-800">Troubleshooting</span>
+              </nav>
+
+              <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-slate-200 mb-8">
+                <div className="max-w-2xl">
+                  <div className="w-10 h-[3px] brand-hairline mb-4" aria-hidden="true"></div>
+                  <h1 className="text-3xl sm:text-4xl font-black text-brand-black tracking-tight leading-[1.15] mb-3">${tc.h1}</h1>
+                  <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-2">${tc.subtitle}</p>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">${tc.summary}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick=${() => window.print()}
+                  className="group inline-flex items-center justify-center gap-2 self-start sm:self-end px-4 py-2.5 bg-white border border-slate-300 rounded-md text-sm font-semibold text-brand-black hover:border-brand-black hover:bg-slate-50 transition-colors cursor-pointer shrink-0 focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
+                >
+                  <svg className="w-4 h-4 text-slate-600 group-hover:text-brand-green transition-colors" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 10v6m0 0l-3-3m3 3l3-3M5 20h14a1 1 0 001-1v-4H4v4a1 1 0 001 1zM17 4H7a2 2 0 00-2 2v5h14V6a2 2 0 00-2-2z"></path></svg>
+                  ${tc.printButton}
+                </button>
+              </header>
+
+              <!-- Plain Underline Tabs & Minimal Search Line -->
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 mb-6">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2" role="tablist" aria-label="Filter defects by area">
+                  ${TROUBLESHOOTING_CATEGORIES.map((cat) => {
+                    const isSelected = activeCategory === cat;
+                    const count = categoryCounts[cat] ?? 0;
+                    return html`
+                      <button
+                        key=${cat}
+                        type="button"
+                        role="tab"
+                        aria-selected=${isSelected}
+                        onClick=${() => setActiveCategory(cat)}
+                        className=${`relative pb-3 -mb-px text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:text-brand-green ${
+                          isSelected ? 'text-brand-black' : 'text-slate-500 hover:text-brand-black'
+                        }`}
+                      >
+                        ${cat} <span className="font-mono text-xs text-slate-400 ml-0.5">${count}</span>
+                        ${isSelected && html`
+                          <${motion.span}
+                            layoutId="ts-tab-underline"
+                            transition=${{ type: 'spring', stiffness: 460, damping: 38 }}
+                            className="absolute left-0 right-0 bottom-0 h-[2px] brand-hairline"
+                            aria-hidden="true"
+                          />
+                        `}
+                      </button>
+                    `;
+                  })}
+                </div>
+
+                <div className="ts-search-line w-full lg:w-64 pb-2.5">
+                  <svg className="w-4 h-4 text-slate-400 absolute left-0 top-1.5 pointer-events-none" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                  <input
+                    type="search"
+                    value=${query}
+                    onInput=${(e) => setQuery(e.currentTarget.value)}
+                    onChange=${(e) => setQuery(e.currentTarget.value)}
+                    placeholder=${tc.searchPlaceholder}
+                    aria-label="Search defects"
+                    className="w-full pl-6 pr-6 py-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                  />
+                  ${query && html`
+                    <button
+                      type="button"
+                      onClick=${() => setQuery('')}
+                      aria-label="Clear search"
+                      className="absolute right-0 top-0.5 text-slate-400 hover:text-brand-black text-base leading-none cursor-pointer px-1"
+                    >
+                      ×
+                    </button>
+                  `}
+                </div>
+              </div>
+
+              <!-- Results -->
+              ${filteredDefects.length === 0 ? html`
+                <div className="py-16 text-center border-b border-slate-200">
+                  <p className="text-base font-semibold text-brand-black mb-1">No matching defects found.</p>
+                  <p className="text-sm text-slate-500 mb-4">Try a simpler word like white, bottom, neck, or smell.</p>
+                  <button
+                    type="button"
+                    onClick=${() => { setQuery(''); setActiveCategory('All'); }}
+                    className="text-sm font-semibold text-brand-green underline underline-offset-4 cursor-pointer"
+                  >
+                    Show all 15 defects
+                  </button>
+                </div>
+              ` : html`
+                <!-- Desktop Hairline Ledger Table -->
+                <div className="hidden md:block">
+                  <table className="w-full table-fixed text-left border-collapse">
+                    <thead>
+                      <tr className="text-[11px] uppercase tracking-wider text-slate-500">
+                        <th className="sticky top-[85px] z-20 bg-white/95 backdrop-blur-sm w-[5%] py-3 pl-3 pr-3 font-semibold border-b-2 border-brand-black">#</th>
+                        <th className="sticky top-[85px] z-20 bg-white/95 backdrop-blur-sm w-[22%] py-3 px-3 font-semibold border-b-2 border-brand-black">Defect</th>
+                        <th className="sticky top-[85px] z-20 bg-white/95 backdrop-blur-sm w-[26%] py-3 px-3 font-semibold border-b-2 border-brand-black">Why it happens</th>
+                        <th className="sticky top-[85px] z-20 bg-slate-50/95 backdrop-blur-sm w-[25%] py-3 px-3.5 font-semibold border-b-2 border-brand-black text-slate-800">How to fix it</th>
+                        <th className="sticky top-[85px] z-20 bg-white/95 backdrop-blur-sm w-[22%] py-3 pl-3 font-semibold border-b-2 border-brand-black">Preform check</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-sm leading-relaxed align-top divide-y divide-slate-200 border-b border-slate-200">
+                      ${filteredDefects.map((item) => html`
+                        <tr key=${item.number} className="group hover:bg-slate-50/60 transition-colors duration-150">
+                          <td className="py-5 pr-3 pl-3 font-mono text-xs text-slate-400 border-l-2 border-transparent group-hover:border-brand-green transition-colors duration-150">${item.number}</td>
+                          <td className="py-5 px-3">
+                            <p className="font-bold text-brand-black leading-snug">${item.defect}</p>
+                            <p className="text-xs text-slate-500 mt-1.5 inline-flex items-center gap-1.5">
+                              <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style=${{ backgroundColor: categoryDotColor(item.category) }} aria-hidden="true"></span>
+                              <span>${item.category}</span>
+                            </p>
+                          </td>
+                          <td className="py-5 px-3 text-slate-700">${item.rootCauses}</td>
+                          <td className="py-5 px-3.5 text-slate-900 bg-slate-50/55 group-hover:bg-emerald-50/35 transition-colors duration-150">${item.correctiveActions}</td>
+                          <td className="py-5 pl-3 text-slate-600">${item.qualityCheck}</td>
+                        </tr>
+                      `)}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Mobile Flat Hairline List -->
+                <div className="md:hidden divide-y divide-slate-200 border-t border-b border-slate-200">
+                  ${filteredDefects.map((item) => html`
+                    <article key=${item.number} className="py-5">
+                      <div className="flex items-baseline gap-2.5 mb-2.5">
+                        <span className="font-mono text-xs text-slate-400 shrink-0">${item.number}</span>
+                        <div className="min-w-0">
+                          <h3 className="text-base font-bold text-brand-black leading-snug">${item.defect}</h3>
+                          <p className="text-xs text-slate-500 mt-1 inline-flex items-center gap-1.5">
+                            <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style=${{ backgroundColor: categoryDotColor(item.category) }} aria-hidden="true"></span>
+                            <span>${item.category}</span>
+                          </p>
+                        </div>
+                      </div>
+                      <dl className="pl-7 space-y-2.5 text-[15px] leading-relaxed">
+                        <div>
+                          <dt className="text-xs font-semibold text-slate-500">Why it happens</dt>
+                          <dd className="text-slate-700">${item.rootCauses}</dd>
+                        </div>
+                        <div className="bg-slate-50/80 border-l-2 border-brand-green pl-3 py-2 pr-2">
+                          <dt className="text-xs font-semibold text-slate-700">How to fix it</dt>
+                          <dd className="text-slate-900">${item.correctiveActions}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-semibold text-slate-500">Preform check</dt>
+                          <dd className="text-slate-600">${item.qualityCheck}</dd>
+                        </div>
+                      </dl>
+                    </article>
+                  `)}
+                </div>
+              `}
+
+              <!-- Plain Hairline FAQ Section -->
+              <section className="mt-16 max-w-3xl">
+                <div className="w-8 h-[3px] brand-hairline mb-3" aria-hidden="true"></div>
+                <h2 className="text-2xl font-black text-brand-black tracking-tight mb-6">Common questions</h2>
+                <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
+                  ${tc.faqs.map((faq, idx) => html`
+                    <div key=${idx} className="py-5 flex gap-4 items-baseline">
+                      <span className="font-mono text-xs text-slate-400 shrink-0">0${idx + 1}</span>
+                      <div>
+                        <h3 className="text-base font-bold text-brand-black mb-1.5">${faq.q}</h3>
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">${faq.a}</p>
+                      </div>
+                    </div>
+                  `)}
+                </div>
+              </section>
+            </div>
+
+            <!-- Print-Only Full 15-Defect Matrix + FAQs -->
+            <div className="print-only">
+              <table className="print-table">
+                <thead>
+                  <tr>
+                    <th style=${{ width: '4%' }}>#</th>
+                    <th style=${{ width: '21%' }}>Defect</th>
+                    <th style=${{ width: '27%' }}>Why it happens</th>
+                    <th style=${{ width: '26%' }}>How to fix it</th>
+                    <th style=${{ width: '22%' }}>Preform check</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${tc.defects.map((item) => html`
+                    <tr key=${'print-' + item.number}>
+                      <td style=${{ fontWeight: 700, fontFamily: 'JetBrains Mono, monospace' }}>${item.number}</td>
+                      <td>
+                        <div style=${{ fontWeight: 700, marginBottom: '2px' }}>${item.defect}</div>
+                        <div style=${{ fontSize: '7pt', color: '#475569', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <span style=${{ display: 'inline-block', width: '5px', height: '5px', borderRadius: '9999px', backgroundColor: categoryDotColor(item.category) }}></span>
+                          <span>${item.category}</span>
+                        </div>
+                      </td>
+                      <td>${item.rootCauses}</td>
+                      <td style=${{ backgroundColor: '#f8fafc' }}>${item.correctiveActions}</td>
+                      <td>${item.qualityCheck}</td>
+                    </tr>
+                  `)}
+                </tbody>
+              </table>
+
+              <div style=${{ marginTop: '14px' }}>
+                <div style=${{ fontSize: '10pt', fontWeight: 800, borderBottom: '1px solid #0B0B0C', paddingBottom: '3px', marginBottom: '8px' }}>Common questions</div>
+                ${tc.faqs.map((faq, idx) => html`
+                  <div key=${'pfaq-' + idx} className="print-keep-together" style=${{ marginBottom: '7px' }}>
+                    <div style=${{ fontSize: '8.5pt', fontWeight: 700 }}>0${idx + 1}. ${faq.q}</div>
+                    <div style=${{ fontSize: '8pt', lineHeight: 1.4, color: '#334155', marginTop: '1px' }}>${faq.a}</div>
+                  </div>
+                `)}
+              </div>
+
+              <div className="print-keep-together" style=${{ marginTop: '16px', paddingTop: '8px', borderTop: '1px solid #cbd5e1', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '7pt', color: '#475569' }}>
+                <div style=${{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <img src="/assets/optimized/icon-rp-256.webp" alt="RP" width="256" height="162" loading="eager" decoding="sync" style=${{ height: '14px', width: 'auto', display: 'block' }} />
+                  <strong style=${{ color: '#0B0B0C' }}>Rainbow Polypack</strong>
+                  <span>| rainbowpolypack.com</span>
+                </div>
+                <div>${COMPANY_INFO.telephone} | ${COMPANY_INFO.email}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function NotFoundPage() {
       useEffect(() => {
         window.scrollTo(0, 0);
@@ -2369,6 +2713,9 @@ ${message}`);
                   <${Route} path="/edible-oil-pet-preforms" element=${html`<${GuidePage} slug="edible-oil-pet-preforms" />`} />
                   <${Route} path="/rpet-preforms-india" element=${html`<${GuidePage} slug="rpet-preforms-india" />`} />
                   <${Route} path="/pet-preform-weight-guide" element=${html`<${GuidePage} slug="pet-preform-weight-guide" />`} />
+                  <${Route} path=${TROUBLESHOOTING_ROUTE} element=${html`<${TroubleshootingPage} />`} />
+                  <${Route} path="/troubleshooting" element=${html`<${Navigate} to=${TROUBLESHOOTING_ROUTE} replace />`} />
+                  <${Route} path="/guides/pet-preform-blow-molding-troubleshooting" element=${html`<${Navigate} to=${TROUBLESHOOTING_ROUTE} replace />`} />
                   <${Route} path="/manufacturing" element=${html`<${ManufacturingPage} />`} />
                   <${Route} path="/about" element=${html`<${AboutUs} />`} />
                   <${Route} path="/sustainability" element=${html`<${Sustainability} />`} />
@@ -2381,7 +2728,7 @@ ${message}`);
                 <//>
               </main>
               <${Footer} />
-              <${MagneticButton} aria-label="Contact us on WhatsApp" onClick=${() => window.open(waLink, '_blank', 'noopener,noreferrer')} className="fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] group border border-[#25D366]/20 cursor-pointer">
+              <${MagneticButton} aria-label="Contact us on WhatsApp" onClick=${() => window.open(waLink, '_blank', 'noopener,noreferrer')} className="no-print fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] group border border-[#25D366]/20 cursor-pointer">
                 <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
                 </svg>

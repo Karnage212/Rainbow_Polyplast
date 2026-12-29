@@ -817,6 +817,61 @@ export const SEO_ROUTES = [
       dateModified: '2026-12-26',
     },
   },
+  {
+    path: '/pet-preform-blow-molding-troubleshooting',
+    pageType: 'WebPage',
+    title: 'PET Preform Blow Molding Troubleshooting Guide (15 Defects & Fixes) | Rainbow Polypack',
+    description:
+      'Shop-floor troubleshooting chart for 2-stage PET stretch blow molding. Fix pearlescence, thermal haze, off-center gates, base blow-outs, and low top-load strength.',
+    canonical: `${SITE_ORIGIN}/pet-preform-blow-molding-troubleshooting`,
+    priority: '0.88',
+    changefreq: 'monthly',
+    h1: 'PET Preform Blow Molding Troubleshooting Guide',
+    fallbackSummary:
+      'Most bottle defects come from oven heat, air pressure, or the preform itself. Look up 15 common PET blow molding problems, plain causes, simple fixes, and what to check on the preform.',
+    specs: [
+      '15 common two-stage PET blow molding defects grouped into Wall & Clarity, Base & Gate, Neck & Shoulder, and Strength & Sensory',
+      'Plain shop-floor search, simple category tabs, and a clean printable A4 PDF layout',
+    ],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      {
+        name: 'Troubleshooting',
+        path: '/pet-preform-blow-molding-troubleshooting',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why do PET bottles turn white or cloudy when blown?',
+        answer:
+          'White pearly marks mean the preform was stretched too cold (usually below 90°C). Chalky cloudy spots mean it got too hot in the oven (above 115°C). Adjusting lamp heat and cooling airflow clears both.',
+      },
+      {
+        question: 'Why is the small dot on the bottom off-center?',
+        answer:
+          'Pre-blow air may be starting too early or too hard before the rod holds the tip in the middle. A stuck oven spinner or uneven preform wall thickness can also pull the bottom sideways.',
+      },
+      {
+        question: 'How can I tell if a defect comes from my machine or the preform?',
+        answer:
+          'Turn a few suspect preforms 90 degrees or move them to another cavity. If the mark moves with the preform, check the batch. If it stays in the same spot, check that oven holder or mould.',
+      },
+      {
+        question: 'Which preform weight works best for 1 litre oil bottles?',
+        answer:
+          'For 1000ml (1L) CTC 29/21mm oil bottles, 22.5g suits lighter retail packs and 24g works as the everyday standard. Choose 26g when you want stiffer sides and stronger stacking support.',
+      },
+    ],
+    emitFaqSchema: true,
+    productSchema: null,
+    lcpImage: '/assets/optimized/pet-preform-hero.webp',
+    article: {
+      headline: 'PET Preform Blow Molding Troubleshooting Guide',
+      image: `${SITE_ORIGIN}/assets/optimized/pet-preform-hero.webp`,
+      imageTitle: 'PET preform diagnostic reference for two-stage reheat stretch blow molding',
+      dateModified: '2026-12-29',
+    },
+  },
 ];
 
 export const SEO_ROUTES_BY_PATH = Object.fromEntries(
@@ -1050,6 +1105,21 @@ export function buildGraphForRoute(route) {
       publisher: { '@id': organizationId },
       mainEntityOfPage: { '@id': pageId },
       inLanguage: 'en-IN',
+    });
+  }
+
+  if (route.emitFaqSchema && route.faqs && route.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${route.canonical}#faq`,
+      mainEntity: route.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
     });
   }
 

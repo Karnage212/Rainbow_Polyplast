@@ -10,6 +10,16 @@
       "source": "/quote",
       "destination": "/enquiry",
       "permanent": true
+    },
+    {
+      "source": "/troubleshooting",
+      "destination": "/pet-preform-blow-molding-troubleshooting",
+      "permanent": true
+    },
+    {
+      "source": "/guides/pet-preform-blow-molding-troubleshooting",
+      "destination": "/pet-preform-blow-molding-troubleshooting",
+      "permanent": true
     }
   ],
   "headers": [
