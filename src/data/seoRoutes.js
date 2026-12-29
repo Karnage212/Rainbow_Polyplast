@@ -49,7 +49,11 @@ export const COMPANY_INFO = {
     'Kalol',
     'Gandhinagar',
     'Santej',
+    'Rakanpur',
+    'Changodar',
     'Sanand',
+    'Odhav',
+    'Naroda',
     'Mehsana',
     'Kadi',
     'Palanpur',
@@ -239,7 +243,7 @@ export const SEO_ROUTES = [
   {
     path: '/products',
     pageType: 'CollectionPage',
-    title: 'PET Preforms & HDPE Caps Catalog | Rainbow Polypack',
+    title: 'Products | Rainbow Polypack',
     description:
       'Browse PET bottle preforms by neck finish: CTC 29/21mm oil preforms (15g to 26g), 26/22 water preforms, 73mm & 82mm wide-mouth, plus 3.2g oil bottle caps.',
     canonical: `${SITE_ORIGIN}/products`,

@@ -2383,6 +2383,25 @@ ${message}`);
       `;
     }
 
+    // Internal technical synonyms for troubleshooting search (no visible copy or UI changes).
+    const TROUBLESHOOTING_SEARCH_ALIASES = {
+      '01': ['short shot', 'underblown', 'incomplete fill', 'unblown'],
+      '02': ['blow-out', 'blowout', 'puncture', 'pierce', 'piercing', 'gate tear', 'base tear', 'rupture'],
+      '03': ['pearlescence', 'pearlescent', 'stress whitening', 'cold stretch', 'blush', 'milky', 'whitening'],
+      '04': ['crystallization', 'crystallisation', 'thermal crystallization', 'haze', 'thermal haze', 'hazy', 'foggy', 'opaque'],
+      '05': ['off-center gate', 'off-centre gate', 'gate shift', 'eccentric gate', 'base shift', 'concentricity'],
+      '06': ['choke', 'collar fold', 'ringing', 'neck ring', 'crease', 'finish distortion', 'shoulder dent'],
+      '07': ['heavy base', 'thick base', 'excess base weight', 'material distribution', 'understretched base'],
+      '08': ['embossing', 'rib definition', 'panel definition', 'unformed ribs', 'venting'],
+      '09': ['banana', 'banana bottle', 'skew', 'skewed', 'asymmetric', 'warped', 'lean', 'crooked', 'eccentric'],
+      '10': ['scratch', 'internal scratch', 'drag line', 'drag mark', 'die line', 'striation', 'rod mark'],
+      '11': ['drop-impact', 'drop test', 'impact failure', 'shatter', 'cracking', 'iv drop', 'hydrolysis'],
+      '12': ['crater', 'cratering', 'orange peel', 'bubble', 'contamination', 'black speck', 'fisheye', 'fish eye', 'pinhole'],
+      '13': ['acetaldehyde', 'aa', 'odor', 'odour', 'off-taste', 'off-odor', 'flavor', 'flavour', 'sensory'],
+      '14': ['thin wall', 'panel sink', 'low rigidity', 'wall thickness', 'squeeze'],
+      '15': ['top-load', 'topload', 'axial load', 'column strength', 'crush strength', 'shoulder collapse', 'neck warp'],
+    };
+
     function TroubleshootingPage() {
       const tc = TROUBLESHOOTING_CONTENT;
       const [query, setQuery] = useState('');
@@ -2397,11 +2416,21 @@ ${message}`);
 
       const searchMatchedDefects = useMemo(() => {
         if (!normalizedQuery) return tc.defects;
-        return tc.defects.filter((d) =>
-          `${d.number} ${d.defect} ${d.category} ${d.rootCauses} ${d.correctiveActions} ${d.qualityCheck}`
-            .toLowerCase()
-            .includes(normalizedQuery),
-        );
+        const normalize = (value) => value.toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+        const queryNorm = normalize(normalizedQuery);
+        return tc.defects.filter((d) => {
+          const text = `${d.number} ${d.defect} ${d.category} ${d.rootCauses} ${d.correctiveActions} ${d.qualityCheck}`.toLowerCase();
+          if (text.includes(normalizedQuery)) return true;
+          if (queryNorm && normalize(text).includes(queryNorm)) return true;
+          const aliases = TROUBLESHOOTING_SEARCH_ALIASES[d.number] || [];
+          return aliases.some((alias) => {
+            if (alias.length <= 2) {
+              return normalizedQuery === alias || queryNorm === alias;
+            }
+            if (queryNorm.length < 3) return false;
+            return alias.includes(normalizedQuery) || normalize(alias).includes(queryNorm);
+          });
+        });
       }, [normalizedQuery]);
 
       const categoryCounts = useMemo(() => {
