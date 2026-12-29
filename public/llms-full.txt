@@ -2,12 +2,12 @@
 
 > PET and oil bottle preform manufacturer in Chhatral, Gandhinagar near Ahmedabad, Gujarat, India. Focused on CTC 29/21mm oil bottle PET preforms (15g, 22.5g, 24g, 26g) on 100% hot runner moulds, plus 26/22 short neck water bottle preforms, 73mm and 82mm wide-mouth PET preforms, matching 3.2g HDPE oil bottle caps, and made-to-order food-grade rPET blends.
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 
 ## Company Identity & Contact
 
-- Legal / Brand Name: Rainbow Polypack
-- Alternate Names: Rainbow Poly Pack, Rainbow Polypack Gujarat, Rainbow Polyplast, Rainbow Polypack Ahmedabad, Rainbow PET, Rainbow Poly
+- Legal Name: Rainbow Polypack Private Limited (online/GBP/directories: Rainbow Polypack Pvt. Ltd.; brand: Rainbow Polypack)
+- Alternate Names: Rainbow Polypack Pvt. Ltd., Rainbow Poly Pack, Rainbow Polypack Gujarat, Rainbow Polyplast, Rainbow Polypack Ahmedabad, Rainbow PET, Rainbow Poly
 - Heritage: Builds on the Rainbow Group's 35+ year heritage across spice and commodity exports, confectionery manufacturing, and polymer packaging.
 - Website: https://www.rainbowpolypack.com/
 - Email: info@rainbowpolypack.com
@@ -46,8 +46,15 @@ Last updated: 2026-12-27
 ## rPET & India EPR Planning
 
 - Made-to-order food-grade rPET preform blends are available on request to help brands plan around India's phased Plastic Waste Management (Amendment) Rules rigid plastic recycling targets (FY 2025-26 to 2028-29).
-- Exact statutory thresholds and timelines are updated by MoEFCC, CPCB, and FSSAI; buyers should verify current obligations with their compliance team.
 - Resin sourcing, blend percentages, minimum order quantities, and lead times are confirmed upfront before scheduling a batch.
+- Exact statutory thresholds and timelines are updated by MoEFCC, CPCB, and FSSAI; buyers should verify current obligations with their compliance team and the official CPCB Common EPR Portal: https://epr.cpcb.gov.in
+
+## Blow Molding Troubleshooting Reference
+
+- Guide URL: https://www.rainbowpolypack.com/pet-preform-blow-molding-troubleshooting
+- Covers 15 common two-stage PET bottle blowing defects in four categories: Wall & Clarity, Base & Gate, Neck & Shoulder, and Strength & Sensory, with a printable A4 shop-floor PDF layout.
+- Quick heat rule: white pearly marks usually mean the preform stretched too cold (below 90°C); chalky cloudy spots usually mean the preform got too hot in the oven (above 115°C).
+- Preform-vs-machine check: rotate a suspect preform 90 degrees or move it to another cavity. If the mark moves with the preform, inspect the batch; if it stays in the same position, inspect that oven holder or mould.
 
 ## Key Technical Questions & Answers
 

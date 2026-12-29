@@ -35,7 +35,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
         }
       };
       updateMeta('description', route.description);
-      updateMeta('robots', 'index, follow');
+      updateMeta('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
       updateMeta('og:url', route.canonical, true);
       updateMeta('og:title', route.title, true);
       updateMeta('og:description', route.description, true);
@@ -1984,7 +1984,7 @@ ${message}`);
             <h1 className="text-4xl font-black text-brand-black mb-4 tracking-tight">Privacy Policy</h1>
             <p className="text-xs text-slate-700 font-bold tracking-wider uppercase mb-8">Effective Date: July 7, 2026</p>
             <div className="space-y-6 text-sm font-medium leading-relaxed text-slate-600">
-              <p>At Rainbow Polypack, we prioritize the confidentiality of our B2B procurement partners and technical inquiries. This Privacy Policy outlines how we collect, store, and safeguard your corporate data and structural requirements.</p>
+              <p>At Rainbow Polypack Private Limited ("Rainbow Polypack"), we prioritize the confidentiality of our B2B procurement partners and technical inquiries. This Privacy Policy outlines how we collect, store, and safeguard your corporate data and structural requirements.</p>
               
               <h2 className="text-xl font-black text-brand-black pt-4">1. Information Collection</h2>
               <p>We collect operational data provided explicitly through our Smart RFQ system and direct communications, including your full name, corporate email address, company registration indicators, logistical dispatch addresses, and custom structural or resin specifications.</p>
@@ -2008,7 +2008,7 @@ ${message}`);
             <h1 className="text-4xl font-black text-brand-black mb-4 tracking-tight">Terms of Service</h1>
             <p className="text-xs text-slate-700 font-bold tracking-wider uppercase mb-8">Last Updated: July 7, 2026</p>
             <div className="space-y-6 text-sm font-medium leading-relaxed text-slate-600">
-              <p>Welcome to the official business-to-business digital portal of Rainbow Polypack. By interacting with our technical interfaces, transmitting manufacturing blueprints, or requesting batch sample testing kits, you agree to comply with the industrial terms outlined below.</p>
+              <p>Welcome to the official business-to-business digital portal of Rainbow Polypack Private Limited ("Rainbow Polypack"). By interacting with our technical interfaces, transmitting manufacturing blueprints, or requesting batch sample testing kits, you agree to comply with the industrial terms outlined below.</p>
               
               <h2 className="text-xl font-black text-brand-black pt-4">1. Industrial Quotations & Orders</h2>
               <p>All manufacturing price estimates provided via our technical team or automated tools remain valid for exactly 30 calendar days due to raw PET resin price volatility. Formal purchase orders (PO) are subject to material availability and final production queue approval at our Chhatral, Kalol, Gandhinagar, Gujarat facility.</p>
@@ -2206,7 +2206,7 @@ ${message}`);
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 mb-6 tracking-tight">${SITE_COPY.manufacturing.h1}</h1>
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Last updated: December 26, 2026 | Reviewed by Rainbow Polypack Technical Team</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Last updated: December 29, 2026 | Reviewed by Rainbow Polypack Technical Team</p>
               <p className="text-slate-600 text-lg md:text-xl max-w-2xl mx-auto">${SITE_COPY.manufacturing.lead}</p>
             </div>
 
@@ -2250,6 +2250,7 @@ ${message}`);
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
                 <${Link} to="/ctc-29-21mm-preforms" className="px-6 py-3 bg-brand-green text-white rounded-lg font-bold text-sm hover:bg-brand-black transition-colors">CTC 29/21mm Preforms<//>
+                <${Link} to="/pet-preform-blow-molding-troubleshooting" className="px-6 py-3 bg-white border border-slate-200 text-slate-800 rounded-lg font-bold text-sm hover:border-brand-green hover:text-brand-green transition-colors">Blow Molding Troubleshooting<//>
                 <${Link} to="/products" className="px-6 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-lg font-bold text-sm hover:border-brand-green hover:text-brand-green transition-colors">All Products<//>
               </div>
             </div>
@@ -2273,7 +2274,7 @@ ${message}`);
             <nav aria-label="Breadcrumb" className="text-sm text-slate-600 mb-6 flex flex-wrap items-center gap-2 font-medium">
               <${Link} to="/" className="hover:text-brand-green transition-colors">Home<//>
               <span aria-hidden="true">/</span>
-              <${Link} to="/products" className="hover:text-brand-green transition-colors">Products<//>
+              <${Link} to=${guide.parentCrumb ? guide.parentCrumb.path : '/products'} className="hover:text-brand-green transition-colors">${guide.parentCrumb ? guide.parentCrumb.label : 'Products'}<//>
               <span aria-hidden="true">/</span>
               <span aria-current="page" className="text-slate-900 font-bold">${guide.h1}</span>
             </nav>
@@ -2281,8 +2282,8 @@ ${message}`);
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
               <div className="lg:col-span-7">
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-black tracking-tight leading-[1.12] mb-4">${guide.h1}</h1>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Last updated: December 26, 2026 | Reviewed by Rainbow Polypack Technical Team</p>
-                <p className="text-base md:text-lg text-slate-700 leading-relaxed font-medium mb-7">${guide.lead}</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Last updated: ${guide.lastUpdated || 'December 26, 2026'} | Reviewed by Rainbow Polypack Technical Team</p>
+                <p className="direct-answer-summary text-base md:text-lg text-slate-700 leading-relaxed font-medium mb-7">${guide.lead}</p>
                 <div className="flex flex-wrap gap-3">
                   <${Link} to="/enquiry" className="px-7 py-3.5 bg-brand-green text-white rounded-lg font-bold text-sm hover:bg-brand-black transition-colors shadow-lg shadow-brand-green/20">Request a Quote<//>
                   <${Link} to="/ctc-29-21mm-preforms" className="px-6 py-3.5 bg-white border border-slate-200 text-slate-800 rounded-lg font-bold text-sm hover:border-brand-green hover:text-brand-green transition-colors">CTC 29/21mm Preforms<//>
@@ -2334,6 +2335,20 @@ ${message}`);
                 </section>
               `)}
             </div>
+
+            ${guide.references && guide.references.length > 0 && html`
+              <section className="mb-12 bg-slate-50 border border-slate-200 rounded-xl p-6">
+                <h2 className="text-lg font-black text-brand-black mb-3">Official References</h2>
+                <ul className="space-y-2 text-sm text-slate-700">
+                  ${guide.references.map((ref) => html`
+                    <li key=${ref.url}>
+                      <a href=${ref.url} target="_blank" rel="noopener noreferrer" className="text-brand-green font-bold underline underline-offset-2 hover:text-brand-black transition-colors">${ref.label}</a>
+                      ${ref.note ? html`<span>: ${ref.note}</span>` : null}
+                    </li>
+                  `)}
+                </ul>
+              </section>
+            `}
 
             <div className="bg-brand-black text-white rounded-2xl p-8 md:p-10 mb-12 flex flex-col md:flex-row items-center justify-between gap-6">
               <div>
@@ -2443,7 +2458,7 @@ ${message}`);
                   <div className="w-10 h-[3px] brand-hairline mb-4" aria-hidden="true"></div>
                   <h1 className="text-3xl sm:text-4xl font-black text-brand-black tracking-tight leading-[1.15] mb-3">${tc.h1}</h1>
                   <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-2">${tc.subtitle}</p>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">${tc.summary}</p>
+                  <p className="direct-answer-summary text-sm sm:text-base text-slate-600 leading-relaxed">${tc.summary}</p>
                 </div>
                 <button
                   type="button"
@@ -2456,8 +2471,8 @@ ${message}`);
               </header>
 
               <!-- Plain Underline Tabs & Minimal Search Line -->
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 mb-6">
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2" role="tablist" aria-label="Filter defects by area">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:border-b lg:border-slate-200 mb-6">
+                <div className="flex flex-nowrap overflow-x-auto no-scrollbar lg:overflow-visible items-center gap-x-5 sm:gap-x-6 border-b border-slate-200 lg:border-b-0" role="tablist" aria-label="Filter defects by area">
                   ${TROUBLESHOOTING_CATEGORIES.map((cat) => {
                     const isSelected = activeCategory === cat;
                     const count = categoryCounts[cat] ?? 0;
@@ -2468,7 +2483,7 @@ ${message}`);
                         role="tab"
                         aria-selected=${isSelected}
                         onClick=${() => setActiveCategory(cat)}
-                        className=${`relative pb-3 -mb-px text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:text-brand-green ${
+                        className=${`relative shrink-0 pb-3 -mb-px text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:text-brand-green ${
                           isSelected ? 'text-brand-black' : 'text-slate-500 hover:text-brand-black'
                         }`}
                       >
@@ -2486,7 +2501,7 @@ ${message}`);
                   })}
                 </div>
 
-                <div className="ts-search-line w-full lg:w-64 pb-2.5">
+                <div className="ts-search-line w-full lg:w-64 pb-2.5 border-b border-slate-200 lg:border-b-0">
                   <svg className="w-4 h-4 text-slate-400 absolute left-0 top-1.5 pointer-events-none" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                   <input
                     type="search"
@@ -2511,6 +2526,7 @@ ${message}`);
               </div>
 
               <!-- Results -->
+              <h2 className="sr-only">Common blowing defects and fixes</h2>
               ${filteredDefects.length === 0 ? html`
                 <div className="py-16 text-center border-b border-slate-200">
                   <p className="text-base font-semibold text-brand-black mb-1">No matching defects found.</p>
@@ -2716,6 +2732,7 @@ ${message}`);
                   <${Route} path=${TROUBLESHOOTING_ROUTE} element=${html`<${TroubleshootingPage} />`} />
                   <${Route} path="/troubleshooting" element=${html`<${Navigate} to=${TROUBLESHOOTING_ROUTE} replace />`} />
                   <${Route} path="/guides/pet-preform-blow-molding-troubleshooting" element=${html`<${Navigate} to=${TROUBLESHOOTING_ROUTE} replace />`} />
+                  <${Route} path="/pet-blow-moulding-troubleshooting" element=${html`<${Navigate} to=${TROUBLESHOOTING_ROUTE} replace />`} />
                   <${Route} path="/manufacturing" element=${html`<${ManufacturingPage} />`} />
                   <${Route} path="/about" element=${html`<${AboutUs} />`} />
                   <${Route} path="/sustainability" element=${html`<${Sustainability} />`} />

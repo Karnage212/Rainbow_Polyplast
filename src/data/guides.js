@@ -70,11 +70,14 @@ export const GUIDE_PAGES = {
       { path: '/pet-preform-weight-guide', label: 'PET Preform Weight Guide', note: 'Compare every neck finish and weight across our range.' },
       { path: '/rpet-preforms-india', label: 'rPET & EPR Guide', note: 'Plan made-to-order food-grade rPET blends for EPR rules.' },
       { path: '/pet-preform-blow-molding-troubleshooting', label: 'Blow Molding Troubleshooting', note: '15-defect shop-floor diagnostic chart for RSBM lines.' },
+      { path: '/manufacturing', label: 'Manufacturing & Quality', note: 'Hot runner moulding, polariscope, and wall-thickness checks.' },
     ],
   },
   'rpet-preforms-india': {
     slug: 'rpet-preforms-india',
     path: '/rpet-preforms-india',
+    lastUpdated: 'December 29, 2026',
+    parentCrumb: { path: '/sustainability', label: 'Sustainability' },
     h1: 'rPET Preforms & India EPR Guide (FY 2025-26 to 2028-29)',
     lead: 'Practical overview of recycled PET (rPET) preforms, virgin vs. rPET trade-offs, and how brands across Gujarat and India can plan made-to-order food-grade rPET batches around phased EPR rules.',
     image: '/assets/optimized/rpet-recycling.webp',
@@ -131,12 +134,20 @@ export const GUIDE_PAGES = {
     ],
     ctaHeading: 'Plan an rPET Preform Trial or Batch',
     ctaBody: 'Discuss neck finish, blend percentage, resin availability, and lead times with our team in Ahmedabad and Chhatral.',
+    references: [
+      {
+        label: 'CPCB Common EPR Portal',
+        url: 'https://epr.cpcb.gov.in',
+        note: 'Official Central Pollution Control Board portal for India plastic packaging EPR obligations.',
+      },
+    ],
     relatedLinks: [
       { path: '/sustainability', label: 'Sustainability', note: 'Our hot runner zero-waste approach and rPET position.' },
       { path: '/ctc-29-21mm-preforms', label: 'CTC 29/21mm Preforms', note: 'Flagship oil bottle preforms available in virgin PET.' },
       { path: '/manufacturing', label: 'Manufacturing & Quality', note: 'Overview of hot runner moulding and checks.' },
       { path: '/enquiry', label: 'Request a Quote', note: 'Share your rPET target percentage and volume.' },
       { path: '/pet-preform-blow-molding-troubleshooting', label: 'Blow Molding Troubleshooting', note: '15-defect shop-floor diagnostic chart for RSBM lines.' },
+      { path: '/pet-preform-weight-guide', label: 'PET Preform Weight Guide', note: 'Compare neck codes and weights across virgin and planned rPET runs.' },
     ],
   },
   'pet-preform-weight-guide': {
@@ -206,6 +217,7 @@ export const GUIDE_PAGES = {
       { path: '/26-22-short-neck-preforms', label: '26/22 Short Neck Preforms', note: '6.6g and 10.2g drinking water bottle preforms.' },
       { path: '/ctc-29-21mm-preforms', label: 'CTC 29/21mm Preforms', note: 'Specs, gallery, and 48-hour sample box.' },
       { path: '/pet-preform-blow-molding-troubleshooting', label: 'Blow Molding Troubleshooting', note: '15-defect shop-floor diagnostic chart for RSBM lines.' },
+      { path: '/rpet-preforms-india', label: 'rPET & EPR Guide', note: 'Plan made-to-order food-grade rPET blends for FY 2025-26 to 2028-29 EPR.' },
     ],
   },
 };

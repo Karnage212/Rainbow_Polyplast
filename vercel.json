@@ -20,6 +20,11 @@
       "source": "/guides/pet-preform-blow-molding-troubleshooting",
       "destination": "/pet-preform-blow-molding-troubleshooting",
       "permanent": true
+    },
+    {
+      "source": "/pet-blow-moulding-troubleshooting",
+      "destination": "/pet-preform-blow-molding-troubleshooting",
+      "permanent": true
     }
   ],
   "headers": [

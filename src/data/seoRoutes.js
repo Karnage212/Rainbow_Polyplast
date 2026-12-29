@@ -14,8 +14,9 @@ export const OG_IMAGE_HEIGHT = 630;
 
 export const COMPANY_INFO = {
   name: 'Rainbow Polypack',
-  legalName: 'Rainbow Polypack',
+  legalName: 'Rainbow Polypack Private Limited',
   alternateName: [
+    'Rainbow Polypack Pvt. Ltd.',
     'Rainbow Poly Pack',
     'Rainbow Polypack Gujarat',
     'Rainbow Polyplast',
@@ -238,7 +239,7 @@ export const SEO_ROUTES = [
   {
     path: '/products',
     pageType: 'CollectionPage',
-    title: 'Products | Rainbow Polypack',
+    title: 'PET Preforms & HDPE Caps Catalog | Rainbow Polypack',
     description:
       'Browse PET bottle preforms by neck finish: CTC 29/21mm oil preforms (15g to 26g), 26/22 water preforms, 73mm & 82mm wide-mouth, plus 3.2g oil bottle caps.',
     canonical: `${SITE_ORIGIN}/products`,
@@ -760,7 +761,7 @@ export const SEO_ROUTES = [
       headline: 'rPET Preforms & India EPR Guide (FY 2025-26 to 2028-29)',
       image: `${SITE_ORIGIN}/assets/optimized/rpet-recycling.webp`,
       imageTitle: 'Food-grade rPET recycling workflow for recycled PET bottle preforms in India',
-      dateModified: '2026-12-26',
+      dateModified: '2026-12-29',
     },
   },
   {
@@ -820,9 +821,9 @@ export const SEO_ROUTES = [
   {
     path: '/pet-preform-blow-molding-troubleshooting',
     pageType: 'WebPage',
-    title: 'PET Preform Blow Molding Troubleshooting Guide (15 Defects & Fixes) | Rainbow Polypack',
+    title: 'PET Preform Blow Molding Troubleshooting | Rainbow Polypack',
     description:
-      'Shop-floor troubleshooting chart for 2-stage PET stretch blow molding. Fix pearlescence, thermal haze, off-center gates, base blow-outs, and low top-load strength.',
+      'Simple shop-floor guide to fix 15 common PET bottle blowing defects: white marks, cloudy spots, off-center bottoms, soft walls, and weak necks. Printable A4.',
     canonical: `${SITE_ORIGIN}/pet-preform-blow-molding-troubleshooting`,
     priority: '0.88',
     changefreq: 'monthly',
@@ -862,13 +863,12 @@ export const SEO_ROUTES = [
           'For 1000ml (1L) CTC 29/21mm oil bottles, 22.5g suits lighter retail packs and 24g works as the everyday standard. Choose 26g when you want stiffer sides and stronger stacking support.',
       },
     ],
-    emitFaqSchema: true,
     productSchema: null,
-    lcpImage: '/assets/optimized/pet-preform-hero.webp',
     article: {
       headline: 'PET Preform Blow Molding Troubleshooting Guide',
       image: `${SITE_ORIGIN}/assets/optimized/pet-preform-hero.webp`,
       imageTitle: 'PET preform diagnostic reference for two-stage reheat stretch blow molding',
+      datePublished: '2026-12-29',
       dateModified: '2026-12-29',
     },
   },
@@ -1004,6 +1004,10 @@ export function buildGraphForRoute(route) {
       'Recycled PET bottle preforms',
       'EPR ready rPET blends',
       'Hot runner PET preform moulding',
+      'PET preform manufacturing',
+      'PET bottle blowing',
+      'PET blow molding troubleshooting',
+      'Stretch blow molding defects',
     ],
     contactPoint: {
       '@type': 'ContactPoint',
@@ -1094,33 +1098,24 @@ export function buildGraphForRoute(route) {
   }
 
   if (route.article) {
-    graph.push({
+    const articleNode = {
       '@type': 'TechArticle',
       '@id': `${route.canonical}#article`,
       headline: route.article.headline,
       description: route.description,
       image: route.article.image,
+      ...(route.article.datePublished ? { datePublished: route.article.datePublished } : {}),
       dateModified: route.article.dateModified,
       author: { '@id': organizationId },
       publisher: { '@id': organizationId },
       mainEntityOfPage: { '@id': pageId },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.direct-answer-summary'],
+      },
       inLanguage: 'en-IN',
-    });
-  }
-
-  if (route.emitFaqSchema && route.faqs && route.faqs.length > 0) {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${route.canonical}#faq`,
-      mainEntity: route.faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    });
+    };
+    graph.push(articleNode);
   }
 
   if (route.path === '/products') {

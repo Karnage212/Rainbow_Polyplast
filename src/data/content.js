@@ -128,6 +128,7 @@ export const SITE_COPY = {
     gujaratSection: {
       heading: 'Supplying Ahmedabad, Gujarat and Pan-India',
       paragraphs: [
+        'A PET preform is an injection moulded test-tube-shaped intermediate part that bottlers reheat and stretch blow into clear plastic bottles. Rainbow Polypack runs 100% hot runner moulds (0% runner waste), using 100% virgin PET resin across its standard catalog, with polariscope, wall-thickness, and routine visual checks before packing. Made-to-order food-grade rPET blends are available on request for FY 2025-26 to 2028-29 EPR planning, and our Trial Sample Box holds 5 pcs each of 15g, 22.5g, 24g, and 26g CTC 29/21mm preforms dispatched within 48 hours.',
         'With our head office in Bodakdev, Ahmedabad and manufacturing unit at Dharti Apollo Industrial Park, Chhatral, Gandhinagar, we support bottling lines across Ahmedabad industrial belts including Santej, Rakanpur, Changodar, Sanand, Naroda, and Odhav, as well as Kalol, Kadi, Mehsana, Surat, Vadodara, Rajkot, and nationwide.',
         'Our core CTC 29/21mm oil bottle preform range covers 15g, 22.5g, 24g, and 26g weights with matching 3.2g HDPE oil bottle caps, alongside 26/22 short neck water bottle preforms and 73mm and 82mm wide-mouth options.',
       ],
@@ -136,6 +137,10 @@ export const SITE_COPY = {
         { path: '/26-22-short-neck-preforms', label: '26/22 Short Neck' },
         { path: '/ctc-29-21mm-hdpe-caps', label: '3.2g HDPE Caps' },
         { path: '/manufacturing', label: 'Quality & Process' },
+        { path: '/edible-oil-pet-preforms', label: 'Edible Oil Guide' },
+        { path: '/rpet-preforms-india', label: 'rPET & EPR Guide' },
+        { path: '/pet-preform-weight-guide', label: 'Weight & Neck Guide' },
+        { path: '/pet-preform-blow-molding-troubleshooting', label: 'Blow Molding Troubleshooting' },
       ],
     },
     faqs: [
@@ -341,6 +346,21 @@ export const NECK_PAGES = {
         path: '/sustainability',
         label: 'Sustainability & rPET',
         note: 'Zero runner waste and made-to-order food-grade rPET options.',
+      },
+      {
+        path: '/edible-oil-pet-preforms',
+        label: 'Edible Oil Preforms Guide',
+        note: 'Bottle size to gram weight chart for 250ml, 500ml, and 1L cooking oil.',
+      },
+      {
+        path: '/pet-preform-blow-molding-troubleshooting',
+        label: 'Blow Molding Troubleshooting',
+        note: '15-defect shop-floor guide with plain fixes and printable A4 PDF.',
+      },
+      {
+        path: '/pet-preform-weight-guide',
+        label: 'Weight & Neck Size Guide',
+        note: 'How to read neck codes and run a 5-point line trial checklist.',
       },
     ],
   },

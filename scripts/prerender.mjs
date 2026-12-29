@@ -157,14 +157,24 @@ function renderRouteBodyHtml(route) {
 
   if (guide) {
     const imgHtml = `<img src="${escapeHtml(guide.image)}" alt="${escapeHtml(guide.imageAlt)}" width="${guide.imageWidth}" height="${guide.imageHeight}" loading="eager" style="max-width:480px;width:100%;height:auto;border-radius:12px;margin:16px 0;" />`;
-    return `<p style="font-size:13px;color:#475569;margin:0 0 10px;">Last updated: December 26, 2026 | Reviewed by Rainbow Polypack Technical Team</p>
+    const refsHtml =
+      guide.references && guide.references.length > 0
+        ? `<section style="margin-top:26px;padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;"><h2 style="font-size:18px;margin:0 0 8px;">Official References</h2><ul style="line-height:1.7;padding-left:20px;margin:0;color:#1e293b;">${guide.references
+            .map(
+              (r) =>
+                `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" style="color:#039544;text-decoration:underline;font-weight:700;">${escapeHtml(r.label)}</a>${r.note ? `: ${escapeHtml(r.note)}` : ''}</li>`,
+            )
+            .join('')}</ul></section>`
+        : '';
+    return `<p style="font-size:13px;color:#475569;margin:0 0 10px;">Last updated: ${escapeHtml(guide.lastUpdated || 'December 26, 2026')} | Reviewed by Rainbow Polypack Technical Team</p>
       ${imgHtml}
-      <p style="font-size:17px;line-height:1.65;margin:0 0 18px;color:#334155;">${escapeHtml(guide.lead)}</p>
+      <p class="direct-answer-summary" style="font-size:17px;line-height:1.65;margin:0 0 18px;color:#334155;">${escapeHtml(guide.lead)}</p>
       <section style="margin-top:24px;">
         <h2 style="font-size:22px;margin:0 0 10px;">${escapeHtml(guide.tableHeading)}</h2>
         ${renderTable(guide.tableHeaders, guide.tableRows)}
       </section>
       ${renderSectionsHtml(guide.sections)}
+      ${refsHtml}
       <section style="margin-top:28px;padding:18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
         <h2 style="font-size:20px;margin:0 0 8px;">${escapeHtml(guide.ctaHeading)}</h2>
         <p style="font-size:15px;line-height:1.6;margin:0 0 10px;color:#334155;">${escapeHtml(guide.ctaBody)}</p>
@@ -184,7 +194,7 @@ function renderRouteBodyHtml(route) {
       d.qualityCheck,
     ]);
     return `<p style="font-size:16px;line-height:1.65;margin:0 0 12px;color:#334155;">${escapeHtml(tc.subtitle)}</p>
-      <p style="font-size:15px;line-height:1.65;margin:0 0 18px;color:#1e293b;">${escapeHtml(tc.summary)}</p>
+      <p class="direct-answer-summary" style="font-size:15px;line-height:1.65;margin:0 0 18px;color:#1e293b;">${escapeHtml(tc.summary)}</p>
       <section style="margin-top:20px;">
         <h2 style="font-size:20px;margin:0 0 10px;">Common blowing defects and fixes</h2>
         ${renderTable(
@@ -266,7 +276,7 @@ function renderRouteBodyHtml(route) {
   }
 
   if (route.path === '/manufacturing') {
-    return `<p style="font-size:13px;color:#475569;margin:0 0 10px;">Last updated: December 26, 2026 | Reviewed by Rainbow Polypack Technical Team</p>
+    return `<p style="font-size:13px;color:#475569;margin:0 0 10px;">Last updated: December 29, 2026 | Reviewed by Rainbow Polypack Technical Team</p>
       <img src="/assets/optimized/pet-preform-hero.webp" alt="Precision PET preform core geometry" width="1400" height="781" loading="eager" style="max-width:440px;width:100%;height:auto;margin:14px 0;" />
       <p style="font-size:17px;line-height:1.65;margin:0 0 18px;color:#334155;">${escapeHtml(SITE_COPY.manufacturing.lead)}</p>
       <section style="margin-top:22px;">
@@ -282,6 +292,8 @@ function renderRouteBodyHtml(route) {
       ${renderRelatedLinksHtml(
         [
           { path: '/ctc-29-21mm-preforms', label: 'CTC 29/21mm Oil Bottle PET Preforms' },
+          { path: '/pet-preform-blow-molding-troubleshooting', label: 'Blow Molding Troubleshooting Guide' },
+          { path: '/edible-oil-pet-preforms', label: 'Edible Oil PET Preforms Guide' },
           { path: '/pet-preform-weight-guide', label: 'PET Preform Weight & Neck Size Guide' },
           { path: '/products', label: 'All Products' },
         ],
@@ -357,9 +369,9 @@ function renderFallbackHtml(route) {
         ${renderRouteBodyHtml(route)}
       </main>
       <footer style="border-top:1px solid #e2e8f0;margin-top:40px;padding-top:20px;font-size:14px;line-height:1.7;color:#475569;">
-        <p style="margin:0 0 6px;"><strong>Factory:</strong> <a href="${FACTORY_MAPS_URL}" style="color:#0B0B0C;text-decoration:underline;">${escapeHtml(COMPANY_INFO.factory.full)}</a></p>
-        <p style="margin:0 0 6px;"><strong>Head Office:</strong> <a href="${HQ_MAPS_URL}" style="color:#0B0B0C;text-decoration:underline;">${escapeHtml(COMPANY_INFO.headOffice.full)}</a></p>
-        <p style="margin:0 0 6px;"><strong>Phone:</strong> <a href="tel:+918735817667" style="color:#0B0B0C;">${escapeHtml(COMPANY_INFO.telephone)}</a> | <strong>Email:</strong> <a href="mailto:${escapeHtml(COMPANY_INFO.email)}" style="color:#0B0B0C;">${escapeHtml(COMPANY_INFO.email)}</a> | <a href="${GBP_URL}" style="color:#039544;text-decoration:underline;">Google Business Profile</a></p>
+        <p style="margin:0 0 6px;"><strong>Factory:</strong> <a href="${FACTORY_MAPS_URL}" rel="noopener noreferrer" style="color:#0B0B0C;text-decoration:underline;">${escapeHtml(COMPANY_INFO.factory.full)}</a></p>
+        <p style="margin:0 0 6px;"><strong>Head Office:</strong> <a href="${HQ_MAPS_URL}" rel="noopener noreferrer" style="color:#0B0B0C;text-decoration:underline;">${escapeHtml(COMPANY_INFO.headOffice.full)}</a></p>
+        <p style="margin:0 0 6px;"><strong>Phone:</strong> <a href="tel:+918735817667" style="color:#0B0B0C;">${escapeHtml(COMPANY_INFO.telephone)}</a> | <strong>Email:</strong> <a href="mailto:${escapeHtml(COMPANY_INFO.email)}" style="color:#0B0B0C;">${escapeHtml(COMPANY_INFO.email)}</a> | <a href="${GBP_URL}" rel="noopener noreferrer" style="color:#039544;text-decoration:underline;">Google Business Profile</a></p>
         <p style="margin:10px 0 6px;"><strong>Guides:</strong> ${guideLinks}</p>
         <p style="margin:8px 0 0;"><a href="/privacy" style="color:#475569;text-decoration:underline;margin-right:16px;">Privacy Policy</a><a href="/terms" style="color:#475569;text-decoration:underline;">Terms of Service</a></p>
       </footer>
@@ -479,9 +491,69 @@ function writeNotFoundPage(template) {
   );
   out = replaceOrThrow(
     out,
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+    '<meta name="description" content="The page you requested could not be found on rainbowpolypack.com.">',
+    '404 description',
+  );
+  out = replaceOrThrow(
+    out,
     /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
     '<meta name="robots" content="noindex, follow">',
     '404 robots',
+  );
+  out = replaceOrThrow(
+    out,
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/i,
+    '',
+    '404 canonical removal',
+  );
+  out = replaceOrThrow(
+    out,
+    /<link\s+rel="preload"\s+as="image"\s+href="[^"]*"\s*\/?>\s*/i,
+    '',
+    '404 image preload removal',
+  );
+  out = replaceOrThrow(
+    out,
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>\s*/i,
+    '',
+    '404 og:url removal',
+  );
+  out = replaceOrThrow(
+    out,
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+    '<meta property="og:title" content="Page Not Found | Rainbow Polypack">',
+    '404 og:title',
+  );
+  out = replaceOrThrow(
+    out,
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+    '<meta property="og:description" content="The page you requested could not be found on rainbowpolypack.com.">',
+    '404 og:description',
+  );
+  out = replaceOrThrow(
+    out,
+    /<meta\s+(?:name|property)="twitter:url"\s+content="[^"]*"\s*\/?>\s*/i,
+    '',
+    '404 twitter:url removal',
+  );
+  out = replaceOrThrow(
+    out,
+    /<meta\s+(?:name|property)="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+    '<meta name="twitter:title" content="Page Not Found | Rainbow Polypack">',
+    '404 twitter:title',
+  );
+  out = replaceOrThrow(
+    out,
+    /<meta\s+(?:name|property)="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+    '<meta name="twitter:description" content="The page you requested could not be found on rainbowpolypack.com.">',
+    '404 twitter:description',
+  );
+  out = replaceOrThrow(
+    out,
+    /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/i,
+    '',
+    '404 json-ld removal',
   );
   out = replaceOrThrow(
     out,
@@ -579,12 +651,21 @@ function writeImageSitemap() {
           `\n    <image:image>\n      <image:loc>${escapeHtml(img.loc)}</image:loc>\n      <image:title>${escapeHtml(img.title)}</image:title>\n    </image:image>`,
       )
       .join('');
-    const lastmod =
-      route.path === TROUBLESHOOTING_ROUTE
-        ? '2026-12-29'
-        : route.path === '/privacy' || route.path === '/terms'
-          ? '2026-12-21'
-          : lastmodDefault;
+    const updatedToday = new Set([
+      '/',
+      '/products',
+      '/about',
+      '/manufacturing',
+      '/sustainability',
+      '/ctc-29-21mm-preforms',
+      '/edible-oil-pet-preforms',
+      '/pet-preform-weight-guide',
+      '/rpet-preforms-india',
+      '/privacy',
+      '/terms',
+      TROUBLESHOOTING_ROUTE,
+    ]);
+    const lastmod = updatedToday.has(route.path) ? '2026-12-29' : lastmodDefault;
     return `  <url>\n    <loc>${escapeHtml(route.canonical)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>${imageXml}\n  </url>`;
   }).join('\n');
 
