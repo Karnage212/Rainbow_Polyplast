@@ -73,8 +73,7 @@ import{a as ce}from"./rolldown-runtime-DS2seoW7.js";import{a as me,c as pe,i as 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
               <div className="md:col-span-4">
                 <div className="flex items-center mb-8 relative">
-                  <div className="absolute inset-0 bg-white/10 blur-2xl rounded-full scale-150 pointer-events-none"></div>
-                  <img src="/assets/optimized/logo-full.webp" width="1000" height="279" loading="lazy" className="w-48 md:w-56 h-auto object-contain drop-shadow-md relative z-10" alt="Rainbow Polypack Logo" onError=${t=>{t.target.onerror=null,t.target.style.display="none"}} />
+                  <img src="/assets/optimized/logo-full-white.svg" width="1000" height="316" loading="lazy" className="w-52 md:w-60 h-auto object-contain relative z-10" alt="Rainbow Polypack Logo" onError=${t=>{t.target.onerror=null,t.target.style.display="none"}} />
                 </div>
                 <p className="text-slate-300 mb-8 max-w-md leading-relaxed text-base md:text-lg font-medium">
                   ${e("footer_desc")}
