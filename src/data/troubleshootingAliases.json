@@ -1,0 +1,165 @@
+{
+  "01": [
+    "short shot",
+    "shortshot",
+    "underblown",
+    "under blown",
+    "incomplete fill",
+    "unblown",
+    "incomplete blow"
+  ],
+  "02": [
+    "blow out",
+    "blowout",
+    "puncture",
+    "pierce",
+    "piercing",
+    "gate tear",
+    "base tear",
+    "tear",
+    "rupture",
+    "burst"
+  ],
+  "03": [
+    "pearlescence",
+    "pearlescent",
+    "stress whitening",
+    "cold stretch",
+    "blush",
+    "milky",
+    "whitening",
+    "crazing"
+  ],
+  "04": [
+    "crystallization",
+    "crystallisation",
+    "crystallized",
+    "crystallised",
+    "thermal crystallization",
+    "haze",
+    "thermal haze",
+    "hazy",
+    "foggy",
+    "opaque",
+    "chalky",
+    "clouding"
+  ],
+  "05": [
+    "off center gate",
+    "off centre gate",
+    "off centre",
+    "offcenter",
+    "offcentre",
+    "gate shift",
+    "eccentric gate",
+    "base shift",
+    "concentricity"
+  ],
+  "06": [
+    "choke",
+    "choking",
+    "collar fold",
+    "neck fold",
+    "ringing",
+    "neck ring",
+    "crease",
+    "finish distortion",
+    "shoulder dent"
+  ],
+  "07": [
+    "heavy base",
+    "thick base",
+    "excess base weight",
+    "material distribution",
+    "understretched base"
+  ],
+  "08": [
+    "embossing",
+    "rib definition",
+    "panel definition",
+    "unformed ribs",
+    "venting"
+  ],
+  "09": [
+    "banana",
+    "banana bottle",
+    "skew",
+    "skewed",
+    "asymmetric",
+    "warped",
+    "lean",
+    "crooked",
+    "eccentric"
+  ],
+  "10": [
+    "scratch",
+    "internal scratch",
+    "drag line",
+    "drag mark",
+    "die line",
+    "striation",
+    "rod mark"
+  ],
+  "11": [
+    "drop impact",
+    "drop impact test",
+    "drop impact failure",
+    "drop test",
+    "impact failure",
+    "shatter",
+    "cracking",
+    "stress crack",
+    "iv",
+    "iv drop",
+    "hydrolysis",
+    "drying"
+  ],
+  "12": [
+    "crater",
+    "cratering",
+    "orange peel",
+    "bubble",
+    "contamination",
+    "black speck",
+    "fisheye",
+    "fish eye",
+    "pinhole"
+  ],
+  "13": [
+    "acetaldehyde",
+    "aa",
+    "aa level",
+    "high aa",
+    "odor",
+    "odour",
+    "off taste",
+    "off odor",
+    "off odour",
+    "off flavor",
+    "off flavour",
+    "flavor",
+    "flavour",
+    "sensory"
+  ],
+  "14": [
+    "thin wall",
+    "panel sink",
+    "panelling",
+    "paneling",
+    "low rigidity",
+    "wall thickness",
+    "squeeze"
+  ],
+  "15": [
+    "top load",
+    "topload",
+    "low top load",
+    "top load failure",
+    "axial load",
+    "column strength",
+    "crush strength",
+    "shoulder collapse",
+    "neck warp",
+    "stacking"
+  ]
+}

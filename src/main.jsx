@@ -11,6 +11,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
       TROUBLESHOOTING_CONTENT,
       TROUBLESHOOTING_ROUTE,
     } from './data/troubleshooting.js';
+    import troubleshootingAliases from './data/troubleshootingAliases.json';
     import { COMPANY_INFO, SEO_ROUTES_BY_PATH, buildGraphForRoute } from './data/seoRoutes.js';
     const html = htm.bind(React.createElement);
 
@@ -2383,23 +2384,110 @@ ${message}`);
       `;
     }
 
-    // Internal technical synonyms for troubleshooting search (no visible copy or UI changes).
-    const TROUBLESHOOTING_SEARCH_ALIASES = {
-      '01': ['short shot', 'underblown', 'incomplete fill', 'unblown'],
-      '02': ['blow-out', 'blowout', 'puncture', 'pierce', 'piercing', 'gate tear', 'base tear', 'rupture'],
-      '03': ['pearlescence', 'pearlescent', 'stress whitening', 'cold stretch', 'blush', 'milky', 'whitening'],
-      '04': ['crystallization', 'crystallisation', 'thermal crystallization', 'haze', 'thermal haze', 'hazy', 'foggy', 'opaque'],
-      '05': ['off-center gate', 'off-centre gate', 'gate shift', 'eccentric gate', 'base shift', 'concentricity'],
-      '06': ['choke', 'collar fold', 'ringing', 'neck ring', 'crease', 'finish distortion', 'shoulder dent'],
-      '07': ['heavy base', 'thick base', 'excess base weight', 'material distribution', 'understretched base'],
-      '08': ['embossing', 'rib definition', 'panel definition', 'unformed ribs', 'venting'],
-      '09': ['banana', 'banana bottle', 'skew', 'skewed', 'asymmetric', 'warped', 'lean', 'crooked', 'eccentric'],
-      '10': ['scratch', 'internal scratch', 'drag line', 'drag mark', 'die line', 'striation', 'rod mark'],
-      '11': ['drop-impact', 'drop test', 'impact failure', 'shatter', 'cracking', 'iv drop', 'hydrolysis'],
-      '12': ['crater', 'cratering', 'orange peel', 'bubble', 'contamination', 'black speck', 'fisheye', 'fish eye', 'pinhole'],
-      '13': ['acetaldehyde', 'aa', 'odor', 'odour', 'off-taste', 'off-odor', 'flavor', 'flavour', 'sensory'],
-      '14': ['thin wall', 'panel sink', 'low rigidity', 'wall thickness', 'squeeze'],
-      '15': ['top-load', 'topload', 'axial load', 'column strength', 'crush strength', 'shoulder collapse', 'neck warp'],
+    // Internal technical synonyms are kept in troubleshootingAliases.json (not scanned by Tailwind)
+    // so operators can search technical terms without changing visible copy or UI.
+    const tokenizeSearchWords = (value) =>
+      value
+        .toLowerCase()
+        .replace(/(\d)mm\b/g, '$1 mm')
+        .replace(/[-_]+/g, ' ')
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean);
+
+    const stemSearchWord = (word) => {
+      if (word.length <= 3) return word;
+      return word
+        .replace(/(ization|isation|izing|ising|ized|ised|ize|ise)$/, 'iz')
+        .replace(/(ies)$/, 'y')
+        .replace(/(ing|es|ed|s)$/, '')
+        .replace(/e$/, '');
+    };
+
+    const containsPhrase = (haystack, needle) => {
+      const len = needle.length;
+      for (let i = 0; i <= haystack.length - len; i += 1) {
+        let allMatch = true;
+        for (let j = 0; j < len; j += 1) {
+          if (haystack[i + j] !== needle[j]) {
+            allMatch = false;
+            break;
+          }
+        }
+        if (allMatch) return true;
+      }
+      return false;
+    };
+
+    const TROUBLESHOOTING_SEARCH_INDEX = TROUBLESHOOTING_CONTENT.defects.map((d) => {
+      const rawText = `${d.number} ${d.defect} ${d.category} ${d.rootCauses} ${d.correctiveActions} ${d.qualityCheck}`.toLowerCase();
+      const visibleStemSeq = tokenizeSearchWords(rawText).map(stemSearchWord);
+      const visibleStems = new Set(visibleStemSeq);
+      const aliasPhrases = (troubleshootingAliases[d.number] || [])
+        .map((alias) => tokenizeSearchWords(alias).map(stemSearchWord))
+        .filter((tokens) => tokens.length > 0)
+        .sort((a, b) => b.length - a.length);
+      return { defect: d, rawText, visibleStemSeq, visibleStems, aliasPhrases };
+    });
+
+    const MULTIWORD_ALIAS_PHRASES = (() => {
+      const seen = new Set();
+      const list = [];
+      for (const entry of TROUBLESHOOTING_SEARCH_INDEX) {
+        for (const phrase of entry.aliasPhrases) {
+          if (phrase.length < 2) continue;
+          const key = phrase.join(' ');
+          if (seen.has(key)) continue;
+          seen.add(key);
+          list.push(phrase);
+        }
+      }
+      return list.sort((a, b) => b.length - a.length);
+    })();
+
+    const matchesTroubleshootingEntry = (entry, normalizedQuery, queryStems) => {
+      if (entry.rawText.includes(normalizedQuery)) return true;
+      if (queryStems.length === 0) return false;
+      const locked = new Array(queryStems.length).fill(false);
+      const covered = new Array(queryStems.length).fill(false);
+
+      // Treat known multi-word technical phrases (e.g. "blow-out", "top-load") as contiguous
+      // so separate words like "pre-blow" + "puffs out" do not cause false positives.
+      for (const phrase of MULTIWORD_ALIAS_PHRASES) {
+        const len = phrase.length;
+        for (let i = 0; i <= queryStems.length - len; i += 1) {
+          let overlapsLocked = false;
+          let allMatch = true;
+          for (let j = 0; j < len; j += 1) {
+            if (locked[i + j]) {
+              overlapsLocked = true;
+              break;
+            }
+            if (queryStems[i + j] !== phrase[j]) {
+              allMatch = false;
+              break;
+            }
+          }
+          if (overlapsLocked || !allMatch) continue;
+          for (let j = 0; j < len; j += 1) locked[i + j] = true;
+          const phraseKey = phrase.join(' ');
+          const hasPhrase =
+            entry.aliasPhrases.some((ap) => ap.length === len && ap.join(' ') === phraseKey) ||
+            containsPhrase(entry.visibleStemSeq, phrase);
+          if (hasPhrase) {
+            for (let j = 0; j < len; j += 1) covered[i + j] = true;
+          }
+        }
+      }
+
+      for (let i = 0; i < queryStems.length; i += 1) {
+        if (locked[i]) continue;
+        const token = queryStems[i];
+        const hasSingleAlias = entry.aliasPhrases.some((ap) => ap.length === 1 && ap[0] === token);
+        if (hasSingleAlias || entry.visibleStems.has(token)) {
+          covered[i] = true;
+        }
+      }
+      return covered.every(Boolean);
     };
 
     function TroubleshootingPage() {
@@ -2416,21 +2504,10 @@ ${message}`);
 
       const searchMatchedDefects = useMemo(() => {
         if (!normalizedQuery) return tc.defects;
-        const normalize = (value) => value.toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
-        const queryNorm = normalize(normalizedQuery);
-        return tc.defects.filter((d) => {
-          const text = `${d.number} ${d.defect} ${d.category} ${d.rootCauses} ${d.correctiveActions} ${d.qualityCheck}`.toLowerCase();
-          if (text.includes(normalizedQuery)) return true;
-          if (queryNorm && normalize(text).includes(queryNorm)) return true;
-          const aliases = TROUBLESHOOTING_SEARCH_ALIASES[d.number] || [];
-          return aliases.some((alias) => {
-            if (alias.length <= 2) {
-              return normalizedQuery === alias || queryNorm === alias;
-            }
-            if (queryNorm.length < 3) return false;
-            return alias.includes(normalizedQuery) || normalize(alias).includes(queryNorm);
-          });
-        });
+        const queryStems = tokenizeSearchWords(normalizedQuery).map(stemSearchWord);
+        return TROUBLESHOOTING_SEARCH_INDEX
+          .filter((entry) => matchesTroubleshootingEntry(entry, normalizedQuery, queryStems))
+          .map((entry) => entry.defect);
       }, [normalizedQuery]);
 
       const categoryCounts = useMemo(() => {
