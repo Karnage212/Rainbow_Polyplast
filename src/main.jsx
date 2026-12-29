@@ -378,7 +378,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                     <svg className="w-5 h-5 mr-3 text-brand-green shrink-0 mt-1" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                     <div className="flex flex-col">
                       <span className="text-white font-bold text-sm mb-1 tracking-wide">Head Office</span>
-                      <a href="https://maps.google.com/?q=Salister+Bodakdev+Ahmedabad" target="_blank" rel="noopener noreferrer" className="text-sm group-hover:text-white transition-colors leading-relaxed text-slate-300">
+                      <a href="https://maps.app.goo.gl/b6xtRw3YEf3AXXCd7" target="_blank" rel="noopener noreferrer" className="text-sm group-hover:text-white transition-colors leading-relaxed text-slate-300">
                         A/602, Salister, Bh. Rajpath Club,<br/>Rajpath-Rangoli Road, Bodakdev,<br/>Ahmedabad-380054, Gujarat
                       </a>
                     </div>
@@ -387,7 +387,7 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
                     <svg className="w-5 h-5 mr-3 text-brand-green shrink-0 mt-1" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     <div className="flex flex-col">
                       <span className="text-white font-bold text-sm mb-1 tracking-wide">Manufacturing Unit</span>
-                      <a href="https://www.google.com/maps/search/?api=1&query=Dharti+Apollo+Industrial+Park+Chhatral+Kalol+Gandhinagar+Gujarat+382729" target="_blank" rel="noopener noreferrer" className="text-sm group-hover:text-white transition-colors leading-relaxed text-slate-300">
+                      <a href="https://www.google.com/maps/search/?api=1&query=23.2786878,72.4235609" target="_blank" rel="noopener noreferrer" className="text-sm group-hover:text-white transition-colors leading-relaxed text-slate-300">
                         Plot No. B-1/1,<br/>Dharti Apollo Industrial Park, Chhatral,<br/>Gandhinagar, Gujarat - 382729
                       </a>
                     </div>
@@ -1961,14 +1961,14 @@ ${message}`);
                 <p className="text-sm text-slate-700 font-medium leading-relaxed mb-3">
                   A/602, Salister, Bh. Rajpath Club, Rajpath-Rangoli Road, Bodakdev, Ahmedabad-380054, Gujarat
                 </p>
-                <a href="https://maps.google.com/?q=Salister+Bodakdev+Ahmedabad" target="_blank" rel="noopener noreferrer" className="text-xs font-extrabold uppercase tracking-wider text-brand-black hover:text-brand-green transition-colors">Open in Google Maps</a>
+                <a href="https://maps.app.goo.gl/b6xtRw3YEf3AXXCd7" target="_blank" rel="noopener noreferrer" className="text-xs font-extrabold uppercase tracking-wider text-brand-black hover:text-brand-green transition-colors">Open in Google Maps</a>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
                 <h2 className="text-sm font-extrabold uppercase tracking-wider text-brand-green mb-2">Manufacturing Unit (Chhatral, Gandhinagar)</h2>
                 <p className="text-sm text-slate-700 font-medium leading-relaxed mb-3">
                   Plot No. B-1/1, Dharti Apollo Industrial Park, Chhatral, Gandhinagar, Gujarat - 382729
                 </p>
-                <a href="https://www.google.com/maps/search/?api=1&query=Dharti+Apollo+Industrial+Park+Chhatral+Kalol+Gandhinagar+Gujarat+382729" target="_blank" rel="noopener noreferrer" className="text-xs font-extrabold uppercase tracking-wider text-brand-black hover:text-brand-green transition-colors">Open in Google Maps</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=23.2786878,72.4235609" target="_blank" rel="noopener noreferrer" className="text-xs font-extrabold uppercase tracking-wider text-brand-black hover:text-brand-green transition-colors">Open in Google Maps</a>
               </div>
             </div>
             <div className="mt-6 text-center text-sm font-medium text-slate-600 flex flex-wrap justify-center gap-x-5 gap-y-2">

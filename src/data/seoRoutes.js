@@ -927,7 +927,12 @@ export function buildGraphForRoute(route) {
       'PET preform manufacturer in Chhatral, Kalol, Gandhinagar near Ahmedabad, Gujarat, offering CTC 29/21mm preforms and packaging closures.',
     telephone: COMPANY_INFO.telephone,
     email: COMPANY_INFO.email,
-    hasMap: 'https://share.google/04f4z2t1hMWEV6C8B',
+    hasMap: 'https://www.google.com/maps/search/?api=1&query=23.2786878,72.4235609',
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 23.2786878,
+      longitude: 72.4235609,
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: COMPANY_INFO.factory.streetAddress,
@@ -939,6 +944,7 @@ export function buildGraphForRoute(route) {
     location: {
       '@type': 'Place',
       name: 'Rainbow Polypack Head Office',
+      hasMap: 'https://maps.app.goo.gl/b6xtRw3YEf3AXXCd7',
       address: {
         '@type': 'PostalAddress',
         streetAddress: COMPANY_INFO.headOffice.streetAddress,

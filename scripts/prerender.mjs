@@ -21,9 +21,8 @@ const distDir = path.join(rootDir, 'dist');
 const templatePath = path.join(distDir, 'index.html');
 
 const GBP_URL = 'https://share.google/04f4z2t1hMWEV6C8B';
-const FACTORY_MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Dharti+Apollo+Industrial+Park+Chhatral+Kalol+Gandhinagar+Gujarat+382729';
-const HQ_MAPS_URL = 'https://maps.google.com/?q=Salister+Bodakdev+Ahmedabad';
+const FACTORY_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=23.2786878,72.4235609';
+const HQ_MAPS_URL = 'https://maps.app.goo.gl/b6xtRw3YEf3AXXCd7';
 
 const GUIDE_NAV_LINKS = [
   { label: 'Edible Oil Preforms Guide', path: '/edible-oil-pet-preforms' },
