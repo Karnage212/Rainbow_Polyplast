@@ -14,38 +14,43 @@ import React, { useEffect, useState, useRef, useMemo, createContext, useContext 
     import { COMPANY_INFO, SEO_ROUTES_BY_PATH, buildGraphForRoute } from './data/seoRoutes.js';
     const html = htm.bind(React.createElement);
 
+    function setMetaTag(name, content, isProperty = false) {
+      const attr = isProperty ? 'property' : 'name';
+      let tag = document.querySelector(`meta[${attr}="${name}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attr, name);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    }
+
     function updateSEO(path) {
       const route = SEO_ROUTES_BY_PATH[path];
       if (!route) return;
       document.title = route.title;
-      const canonicalLink = document.querySelector('link[rel="canonical"]');
-      if (canonicalLink) {
-        canonicalLink.setAttribute('href', route.canonical);
+      let canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
       }
-      const updateMeta = (name, content, isProperty = false) => {
-        const attr = isProperty ? 'property' : 'name';
-        let tag = document.querySelector(`meta[${attr}="${name}"]`);
-        if (tag) {
-          tag.setAttribute('content', content);
-        } else {
-          tag = document.createElement('meta');
-          tag.setAttribute(attr, name);
-          tag.setAttribute('content', content);
-          document.head.appendChild(tag);
-        }
-      };
-      updateMeta('description', route.description);
-      updateMeta('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
-      updateMeta('og:url', route.canonical, true);
-      updateMeta('og:title', route.title, true);
-      updateMeta('og:description', route.description, true);
-      updateMeta('twitter:url', route.canonical);
-      updateMeta('twitter:title', route.title);
-      updateMeta('twitter:description', route.description);
-      const schemaScript = document.querySelector('script[type="application/ld+json"]');
-      if (schemaScript) {
-        schemaScript.textContent = JSON.stringify(buildGraphForRoute(route));
+      canonicalLink.setAttribute('href', route.canonical);
+      setMetaTag('description', route.description);
+      setMetaTag('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+      setMetaTag('og:url', route.canonical, true);
+      setMetaTag('og:title', route.title, true);
+      setMetaTag('og:description', route.description, true);
+      setMetaTag('twitter:url', route.canonical);
+      setMetaTag('twitter:title', route.title);
+      setMetaTag('twitter:description', route.description);
+      let schemaScript = document.querySelector('script[type="application/ld+json"]');
+      if (!schemaScript) {
+        schemaScript = document.createElement('script');
+        schemaScript.setAttribute('type', 'application/ld+json');
+        document.head.appendChild(schemaScript);
       }
+      schemaScript.textContent = JSON.stringify(buildGraphForRoute(route));
     }
     const productGroups = PRODUCT_GROUPS;
 
@@ -2681,14 +2686,20 @@ ${message}`);
     function NotFoundPage() {
       useEffect(() => {
         window.scrollTo(0, 0);
-        document.title = 'Page Not Found | Rainbow Polypack';
-        let tag = document.querySelector('meta[name="robots"]');
-        if (!tag) {
-          tag = document.createElement('meta');
-          tag.setAttribute('name', 'robots');
-          document.head.appendChild(tag);
-        }
-        tag.setAttribute('content', 'noindex, follow');
+        const notFoundTitle = 'Page Not Found | Rainbow Polypack';
+        const notFoundDesc = 'The page you requested could not be found on rainbowpolypack.com.';
+        document.title = notFoundTitle;
+        setMetaTag('robots', 'noindex, follow');
+        setMetaTag('description', notFoundDesc);
+        setMetaTag('og:title', notFoundTitle, true);
+        setMetaTag('og:description', notFoundDesc, true);
+        setMetaTag('twitter:title', notFoundTitle);
+        setMetaTag('twitter:description', notFoundDesc);
+        document.querySelector('link[rel="canonical"]')?.remove();
+        document.querySelector('meta[property="og:url"]')?.remove();
+        document.querySelector('meta[name="twitter:url"]')?.remove();
+        document.querySelector('meta[property="twitter:url"]')?.remove();
+        document.querySelector('script[type="application/ld+json"]')?.remove();
       }, []);
       return html`
         <div className="pt-40 pb-24 min-h-[70vh] bg-brand-white flex items-center justify-center px-6">
