@@ -166,7 +166,11 @@ function renderRouteBodyHtml(route) {
             )
             .join('')}</ul></section>`
         : '';
-    return `<p style="font-size:13px;color:#475569;margin:0 0 10px;">Last updated: ${escapeHtml(guide.lastUpdated || 'December 26, 2026')} | Reviewed by Rainbow Polypack Technical Team</p>
+    const bylineHtml =
+      guide.slug !== 'rpet-preforms-india'
+        ? `<p style="font-size:13px;color:#475569;margin:0 0 10px;">Last updated: ${escapeHtml(guide.lastUpdated || 'December 26, 2026')} | Reviewed by Rainbow Polypack Technical Team</p>`
+        : '';
+    return `${bylineHtml}
       ${imgHtml}
       <p class="direct-answer-summary" style="font-size:17px;line-height:1.65;margin:0 0 18px;color:#334155;">${escapeHtml(guide.lead)}</p>
       <section style="margin-top:24px;">

@@ -1496,7 +1496,7 @@ ${le}`);window.open(`https://wa.me/918735817667?text=${de}`,"_blank","noopener,n
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
               <div className="lg:col-span-7">
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-black tracking-tight leading-[1.12] mb-4">${t.h1}</h1>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Last updated: ${t.lastUpdated||"December 26, 2026"} | Reviewed by Rainbow Polypack Technical Team</p>
+                ${t.slug!=="rpet-preforms-india"&&a`<p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Last updated: ${t.lastUpdated||"December 26, 2026"} | Reviewed by Rainbow Polypack Technical Team</p>`}
                 <p className="direct-answer-summary text-base md:text-lg text-slate-700 leading-relaxed font-medium mb-7">${t.lead}</p>
                 <div className="flex flex-wrap gap-3">
                   <${m} to="/enquiry" className="px-7 py-3.5 bg-brand-green text-white rounded-lg font-bold text-sm hover:bg-brand-black transition-colors shadow-lg shadow-brand-green/20">Request a Quote<//>
